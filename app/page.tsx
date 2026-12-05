@@ -12,7 +12,7 @@ import TotalCapitalSection from "@/components/landing/TotalCapitalSection";
 import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import SecurityAuditModal from "@/components/landing/SecurityAuditModal";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ShieldCheck, Check, Star, FileCheck, MessageSquare } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Check, Star, FileCheck } from "lucide-react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 
@@ -42,18 +42,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#fafaf5] text-[#20281f] flex flex-col font-sans selection:bg-[#d1f18b] selection:text-[#20281f]">
-      
-      {/* Floating Support Desk Launcher */}
-      <Link
-        href="/contact"
-        className="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-[#20281f] text-white shadow-xl flex items-center space-x-2.5 text-xs font-semibold hover:bg-[#343e32] transition-all group cursor-pointer"
-      >
-        <div className="w-5 h-5 rounded-full bg-white/20 text-[#d1f18b] flex items-center justify-center">
-          <MessageSquare className="w-3 h-3" />
-        </div>
-        <span className="hidden sm:inline">24/7 Support Desk</span>
-      </Link>
-
       <Navbar />
 
       <main className="flex-1">
