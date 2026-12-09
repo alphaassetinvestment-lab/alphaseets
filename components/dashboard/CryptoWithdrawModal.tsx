@@ -136,18 +136,18 @@ export default function CryptoWithdrawModal({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-[#D6D2C9] hover:bg-[#1A1A22] transition-colors cursor-pointer"
         >
           <X className="w-4.5 h-4.5" />
         </button>
 
         {/* Modal Header */}
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-[#093A3E]/10 border border-[#093A3E]/20 flex items-center justify-center text-[#093A3E]">
-            <ArrowUpRight className="w-5 h-5 text-[#3AAFB9]" />
+          <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center text-[#F2D06B]">
+            <ArrowUpRight className="w-5 h-5 text-[#D4AF37]" />
           </div>
           <div>
-            <h3 className="text-lg font-extrabold text-[#001011]">Withdraw Crypto Asset</h3>
+            <h3 className="text-lg font-extrabold text-[#F5F2EA]">Withdraw Crypto Asset</h3>
             <p className="text-xs text-slate-400">Withdraw directly from your available cryptocurrency account</p>
           </div>
         </div>
@@ -171,13 +171,13 @@ export default function CryptoWithdrawModal({
                   }}
                   className={`p-2.5 rounded-xl border flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#093A3E] text-white border-[#093A3E] shadow-sm"
-                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                      ? "bg-[#19160E] text-white border-[#D4AF37]/30 shadow-sm"
+                      : "bg-[#111115] text-[#D6D2C9] border-[#25252E] hover:bg-[#141419]"
                   }`}
                 >
                   <CryptoCoinIcon
                     symbol={coin.symbol}
-                    className={`w-5 h-5 ${isSelected ? "text-[#3AAFB9]" : "text-slate-600"}`}
+                    className={`w-5 h-5 ${isSelected ? "text-[#D4AF37]" : "text-[#A8A49B]"}`}
                   />
                   <span className="text-[11px] font-black">{coin.symbol}</span>
                 </button>
@@ -187,17 +187,17 @@ export default function CryptoWithdrawModal({
         </div>
 
         {/* Available Balance Stat */}
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 flex items-center justify-between">
+        <div className="bg-[#141419] border border-[#25252E] rounded-2xl p-4 mb-5 flex items-center justify-between">
           <div>
             <span className="text-[10px] font-bold uppercase text-slate-400 block">Available {selectedSymbol} Balance</span>
-            <span className="text-lg font-black font-mono text-[#001011]">
+            <span className="text-lg font-black font-mono text-[#F5F2EA]">
               {availableBal.toFixed(4)} {selectedSymbol}
             </span>
           </div>
           <button
             type="button"
             onClick={handleMax}
-            className="py-1 px-3 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-[#093A3E] shadow-2xs transition-all cursor-pointer"
+            className="py-1 px-3 rounded-lg bg-[#111115] border border-[#25252E] hover:bg-[#1A1A22] text-xs font-bold text-[#F2D06B] shadow-2xs transition-all cursor-pointer"
           >
             Max All
           </button>
@@ -219,15 +219,15 @@ export default function CryptoWithdrawModal({
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder={`0.00 ${selectedSymbol}`}
-                className="w-full py-2.5 pl-3 pr-20 rounded-xl border border-slate-200 font-mono text-sm font-bold text-[#001011] focus:outline-none focus:border-[#3AAFB9]"
+                className="w-full py-2.5 pl-3 pr-20 rounded-xl border border-[#25252E] font-mono text-sm font-bold text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/50"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
                 {selectedSymbol}
               </div>
             </div>
             {numAmount > 0 && (
-              <p className="text-[11px] text-slate-500 font-medium mt-1">
-                Estimated USD: <span className="font-bold text-[#093A3E] font-mono">≈ ${approxUsd.toFixed(2)}</span>
+              <p className="text-[11px] text-[#A8A49B] font-medium mt-1">
+                Estimated USD: <span className="font-bold text-[#F2D06B] font-mono">≈ ${approxUsd.toFixed(2)}</span>
               </p>
             )}
           </div>
@@ -243,7 +243,7 @@ export default function CryptoWithdrawModal({
               value={destinationAddress}
               onChange={(e) => setDestinationAddress(e.target.value)}
               placeholder={`Enter valid ${currentAsset?.network || selectedSymbol} address`}
-              className="w-full py-2.5 px-3 rounded-xl border border-slate-200 font-mono text-xs text-[#001011] focus:outline-none focus:border-[#3AAFB9]"
+              className="w-full py-2.5 px-3 rounded-xl border border-[#25252E] font-mono text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/50"
             />
           </div>
 
@@ -261,14 +261,14 @@ export default function CryptoWithdrawModal({
                 value={destinationTag}
                 onChange={(e) => setDestinationTag(e.target.value)}
                 placeholder="e.g. 100492"
-                className="w-full py-2.5 px-3 rounded-xl border border-slate-200 font-mono text-xs text-[#001011] focus:outline-none focus:border-[#3AAFB9]"
+                className="w-full py-2.5 px-3 rounded-xl border border-[#25252E] font-mono text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/50"
               />
             </div>
           )}
 
           {/* Error Banner */}
           {error && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-400 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -278,16 +278,16 @@ export default function CryptoWithdrawModal({
           <button
             type="submit"
             disabled={loading || availableBal <= 0}
-            className="w-full py-3 rounded-xl bg-[#093A3E] hover:bg-[#001011] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#3AAFB9]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
                 <span>Processing Request...</span>
               </>
             ) : (
               <>
-                <ArrowUpRight className="w-4 h-4 text-[#3AAFB9]" />
+                <ArrowUpRight className="w-4 h-4 text-[#D4AF37]" />
                 <span>Confirm Withdrawal</span>
               </>
             )}

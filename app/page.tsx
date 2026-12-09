@@ -12,18 +12,18 @@ import TotalCapitalSection from "@/components/landing/TotalCapitalSection";
 import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import SecurityAuditModal from "@/components/landing/SecurityAuditModal";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ShieldCheck, Check, Star, FileCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Star, FileCheck, Landmark, Cpu, Shield, Lock } from "lucide-react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 
 export default function Home() {
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
   const [cms, setCms] = useState({
-    hero_badge: "AI-Controlled Financial Protocol",
-    hero_title: "Everyday capital,",
-    hero_title_highlight: "on AI Rails.",
-    hero_subtitle: "Alpha Assets is autonomous capital protection, collateralized credit loans, and weekly compounding yield—settled on non-custodial smart contracts with fees under a cent.",
-    hero_primary_cta: "Launch App & Connect Vault",
+    hero_badge: "Private AI Wealth Protocol",
+    hero_title: "Institutional capital,",
+    hero_title_highlight: "engineered in gold.",
+    hero_subtitle: "AlphaAssets delivers autonomous capital protection, collateralized credit facilities, and disciplined compounding yield—settled on non-custodial smart contracts with sub-cent execution.",
+    hero_primary_cta: "Launch Private Vault",
     hero_secondary_cta: "Read Security Audit",
   });
 
@@ -41,75 +41,69 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#fafaf5] text-[#20281f] flex flex-col font-sans selection:bg-[#d1f18b] selection:text-[#20281f]">
+    <div className="min-h-screen bg-[#0A0A0C] text-[#F5F2EA] flex flex-col font-sans selection:bg-[#D4AF37] selection:text-[#0A0A0C]">
       <Navbar />
 
       <main className="flex-1">
 
-        {/* ── 1. Hero Section (Stelsuite / PromptSip Style) ── */}
-        <section className="pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#e4e7dc] bg-[#fafaf5]">
-          <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-14 items-center">
+        {/* ── 1. Luxury Obsidian & Gold Hero Section ── */}
+        <section className="relative pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-[#25252E] overflow-hidden hm-hero-bg">
+          {/* Ambient Gold Radial Highlights */}
+          <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-[#D4AF37]/10 blur-[120px]" />
+          <div className="pointer-events-none absolute bottom-0 right-0 w-[420px] h-[420px] rounded-full bg-[#D4AF37]/5 blur-[110px]" />
 
-              {/* LEFT COLUMN: Narrative & CTAs */}
-              <div className="space-y-6">
+          <div className="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-12 lg:gap-14 items-center">
+
+              {/* LEFT COLUMN: Editorial Narrative & CTAs */}
+              <div className="space-y-7">
                 
-                {/* Stelsuite Eyebrow */}
-                <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-[#20281f]">
-                  <span className="text-[#86a951] text-sm">✳</span>
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#141419] border border-[#D4AF37]/30 text-[11px] font-bold tracking-[0.14em] uppercase text-[#F2D06B]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
                   <span>{cms.hero_badge} · Non-Custodial</span>
-                </p>
+                </div>
 
-                {/* Primary Hero Title with Squiggle */}
-                <h1 className="text-[clamp(44px,5.2vw,72px)] font-bold tracking-[-0.04em] leading-[1.04] text-[#20281f]">
-                  {cms.hero_title}<br />
-                  <span className="relative inline-block whitespace-nowrap">
+                <h1 className="text-[clamp(42px,5vw,68px)] font-bold tracking-[-0.035em] leading-[1.04] text-[#F5F2EA]">
+                  {cms.hero_title}
+                  <br />
+                  <span className="font-serif italic font-semibold hm-gradient-text">
                     {cms.hero_title_highlight}
-                    <svg
-                      viewBox="0 0 470 16"
-                      className="absolute -bottom-2 left-0 w-full h-[0.28em] overflow-visible pointer-events-none"
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 11 Q200 -2 466 9 M80 15 Q280 5 435 14"
-                        fill="none"
-                        stroke="#c4ee70"
-                        strokeWidth="6"
-                        strokeLinecap="round"
-                      />
-                    </svg>
                   </span>
                 </h1>
 
-                {/* Subtitle */}
-                <p className="text-base sm:text-lg text-[#60695b] max-w-xl leading-[1.6] font-normal">
+                <p className="text-base sm:text-lg text-[#A8A49B] max-w-xl leading-[1.65] font-normal">
                   {cms.hero_subtitle}
                 </p>
 
-                {/* Three Core Offering Checklist (Stelsuite style) */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#20281f] bg-white border border-[#dde2d1] p-2.5 rounded-[8px] shadow-2xs">
-                    <span className="text-sm">🏦</span>
-                    <span>1. Offer Loans</span>
+                {/* Three Core Pillars */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div className="flex items-center gap-2.5 text-xs font-semibold text-[#F5F2EA] bg-[#111115] border border-[#25252E] hover:border-[#D4AF37]/40 p-3 rounded-[10px] transition-colors">
+                    <span className="w-7 h-7 rounded-lg bg-[#D4AF37]/12 border border-[#D4AF37]/25 flex items-center justify-center text-[#D4AF37] shrink-0">
+                      <Landmark className="w-3.5 h-3.5" />
+                    </span>
+                    <span>Collateral Loans</span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#20281f] bg-white border border-[#dde2d1] p-2.5 rounded-[8px] shadow-2xs">
-                    <span className="text-sm">🤖</span>
-                    <span>2. AI Crypto Management</span>
+                  <div className="flex items-center gap-2.5 text-xs font-semibold text-[#F5F2EA] bg-[#111115] border border-[#25252E] hover:border-[#D4AF37]/40 p-3 rounded-[10px] transition-colors">
+                    <span className="w-7 h-7 rounded-lg bg-[#D4AF37]/12 border border-[#D4AF37]/25 flex items-center justify-center text-[#D4AF37] shrink-0">
+                      <Cpu className="w-3.5 h-3.5" />
+                    </span>
+                    <span>AI Management</span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#20281f] bg-white border border-[#dde2d1] p-2.5 rounded-[8px] shadow-2xs">
-                    <span className="text-sm">🛡️</span>
-                    <span>3. Crash Protection</span>
+                  <div className="flex items-center gap-2.5 text-xs font-semibold text-[#F5F2EA] bg-[#111115] border border-[#25252E] hover:border-[#D4AF37]/40 p-3 rounded-[10px] transition-colors">
+                    <span className="w-7 h-7 rounded-lg bg-[#D4AF37]/12 border border-[#D4AF37]/25 flex items-center justify-center text-[#D4AF37] shrink-0">
+                      <Shield className="w-3.5 h-3.5" />
+                    </span>
+                    <span>Crash Shield</span>
                   </div>
                 </div>
 
                 {/* Action CTA Buttons */}
-                <div className="pt-2 flex flex-wrap items-center gap-3">
+                <div className="pt-2 flex flex-wrap items-center gap-3.5">
                   <Link
                     href="/dashboard"
-                    className="min-h-[48px] px-6 rounded-[7px] bg-[#20281f] hover:bg-[#343e32] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer active:scale-95"
+                    className="min-h-[50px] px-7 rounded-[10px] bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-[0_8px_28px_rgba(212,175,55,0.28)] cursor-pointer active:scale-95 no-underline"
                   >
                     <span>{cms.hero_primary_cta}</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -117,105 +111,123 @@ export default function Home() {
 
                   <button
                     onClick={() => setIsAuditModalOpen(true)}
-                    className="min-h-[48px] px-6 rounded-[7px] border border-[#20281f30] hover:bg-[#eaece4] text-[#20281f] text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95"
+                    className="min-h-[50px] px-6 rounded-[10px] bg-[#141419] border border-[#D4AF37]/30 hover:border-[#D4AF37]/60 hover:bg-[#1B1B22] text-[#F5F2EA] text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95"
                   >
-                    <FileCheck className="w-4 h-4 text-[#416735]" />
+                    <FileCheck className="w-4 h-4 text-[#D4AF37]" />
                     <span>{cms.hero_secondary_cta}</span>
                   </button>
                 </div>
 
                 {/* Social Proof Stack */}
-                <div className="pt-4 border-t border-[#e4e7dc] flex flex-wrap items-center gap-4">
+                <div className="pt-5 border-t border-[#25252E] flex flex-wrap items-center gap-4">
                   <div className="flex -space-x-2.5 overflow-hidden">
                     {[
                       "/images/avatars/david.jpg",
                       "/images/avatars/sarah.jpg",
                       "/images/avatars/viktor.jpg",
                     ].map((src, idx) => (
-                      <div key={idx} className="relative inline-block w-8 h-8 rounded-full ring-2 ring-white overflow-hidden bg-zinc-200">
+                      <div key={idx} className="relative inline-block w-8 h-8 rounded-full ring-2 ring-[#0A0A0C] overflow-hidden bg-[#1C1C24] border border-[#D4AF37]/40">
                         <Image src={src} alt="Verified Vault Owner" fill sizes="32px" className="object-cover" />
                       </div>
                     ))}
                   </div>
 
-                  <div className="text-xs text-[#60695b]">
-                    <div className="flex items-center gap-1 text-amber-500 font-bold">
+                  <div className="text-xs text-[#A8A49B]">
+                    <div className="flex items-center gap-1 text-[#D4AF37] font-bold">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className="w-3.5 h-3.5 fill-current" />
                       ))}
-                      <span className="text-[#20281f] ml-1">4.9/5</span>
+                      <span className="text-[#F5F2EA] ml-1">4.9/5</span>
                     </div>
                     <div className="text-[11px] mt-0.5">
-                      Securing capital for <strong className="text-[#20281f]">124,500+ self-custodial vaults</strong> worldwide
+                      Securing capital for <strong className="text-[#F5F2EA]">124,500+ self-custodial vaults</strong> worldwide
                     </div>
                   </div>
                 </div>
 
               </div>
 
-              {/* RIGHT COLUMN: Stelsuite Browser Frame (Tilt L) */}
-              <div className="relative mt-8 lg:mt-0">
-                <div className="bg-white border border-[#dde2d1] rounded-[14px] overflow-hidden shadow-2xl shadow-black/5 transform transition-transform duration-300 hover:rotate-0 rotate-[-1.5deg]">
+              {/* RIGHT COLUMN: Institutional Private Vault Terminal */}
+              <div className="relative mt-6 lg:mt-0">
+                <div className="absolute -inset-1 rounded-[20px] bg-gradient-to-br from-[#D4AF37]/30 via-transparent to-[#B89225]/20 blur-xl opacity-70 pointer-events-none" />
+                <div className="relative bg-[#111115] border border-[#D4AF37]/30 rounded-[18px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
                   
-                  {/* Frame Bar */}
-                  <div className="bg-[#f4f7ec] border-b border-[#dde2d1] px-4 py-2.5 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#cbd4be]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#cbd4be]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#cbd4be]" />
-                      <span className="text-[11px] font-mono text-[#60695b] ml-2">alpha-assets.com/ai-escrow</span>
+                  {/* Terminal Header */}
+                  <div className="bg-[#16161C] border-b border-[#25252E] px-5 py-3.5 flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-2">
+                      <Lock className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      <span className="text-[11px] font-mono font-semibold text-[#A8A49B]">
+                        PRIVATE VAULT · #4819
+                      </span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#416735]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#416735] animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#F2D06B] bg-[#D4AF37]/12 border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
                       AI GUARD ACTIVE
                     </span>
                   </div>
 
-                  {/* Frame Content */}
-                  <div className="p-6 space-y-4">
+                  {/* Terminal Body */}
+                  <div className="p-6 space-y-5">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h4 className="font-bold text-[#20281f] text-base">Sovereign Vault #4819</h4>
-                        <p className="text-xs text-[#60695b]">100% Non-Custodial · Double-Entry Ledger</p>
+                        <p className="text-[11px] uppercase tracking-[0.12em] font-mono text-[#A8A49B]">
+                          Escrowed Treasury Balance
+                        </p>
+                        <p className="text-3xl sm:text-4xl font-bold font-mono text-[#F5F2EA] mt-1 tracking-tight">
+                          $124,500<span className="text-[#D4AF37]">.00</span>
+                        </p>
+                        <p className="text-[11px] font-mono text-[#6F6C65] mt-0.5">
+                          100% Non-Custodial · USDT / ATFC Reserve
+                        </p>
                       </div>
-                      <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#e3f2c9] text-[#416735]">
-                        Auto-Protected
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+                        +18.4% YTD
                       </span>
                     </div>
 
-                    <div className="rounded-[10px] p-4 bg-[#f4f7ec] border border-[#dfe6d2]">
-                      <span className="text-xs text-[#60695b] font-medium">Total Escrowed Capital Value</span>
-                      <p className="text-3xl font-bold font-mono text-[#20281f] mt-1">
-                        $124,500.00 <span className="text-xs font-mono font-normal text-[#60695b]">USDT / ATFC</span>
-                      </p>
-                    </div>
+                    {/* Gold Hairline Divider */}
+                    <div className="h-px bg-gradient-to-r from-transparent via-[#D4AF37]/35 to-transparent" />
 
-                    {/* Telemetry rows */}
-                    <ul className="space-y-2 text-xs">
-                      <li className="flex items-center justify-between p-2 rounded-lg bg-white border border-[#e4e7dc]">
-                        <span className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-full bg-[#eae6f2] text-[#5b4e8c] flex items-center justify-center font-bold text-xs">01</span>
-                          <span className="font-semibold text-[#20281f]">Collateral Loan Facility</span>
+                    {/* Telemetry Modules */}
+                    <ul className="space-y-2.5 text-xs">
+                      <li className="flex items-center justify-between p-3 rounded-[10px] bg-[#0D0D11] border border-[#25252E] hover:border-[#D4AF37]/30 transition-colors">
+                        <span className="flex items-center gap-2.5">
+                          <span className="w-6 h-6 rounded-md bg-[#D4AF37]/15 text-[#F2D06B] flex items-center justify-center font-mono font-bold text-[11px]">
+                            01
+                          </span>
+                          <span className="font-semibold text-[#F5F2EA]">Collateral Loan Facility</span>
                         </span>
-                        <span className="font-mono font-bold text-[#5b4e8c]">70% LTV Ready</span>
+                        <span className="font-mono font-bold text-[#F2D06B]">70% LTV Ready</span>
                       </li>
 
-                      <li className="flex items-center justify-between p-2 rounded-lg bg-white border border-[#e4e7dc]">
-                        <span className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-full bg-[#e3f2c9] text-[#416735] flex items-center justify-center font-bold text-xs">02</span>
-                          <span className="font-semibold text-[#20281f]">AI Crypto Management</span>
+                      <li className="flex items-center justify-between p-3 rounded-[10px] bg-[#0D0D11] border border-[#25252E] hover:border-[#D4AF37]/30 transition-colors">
+                        <span className="flex items-center gap-2.5">
+                          <span className="w-6 h-6 rounded-md bg-[#D4AF37]/15 text-[#F2D06B] flex items-center justify-center font-mono font-bold text-[11px]">
+                            02
+                          </span>
+                          <span className="font-semibold text-[#F5F2EA]">AI Crypto Management</span>
                         </span>
-                        <span className="font-mono font-bold text-[#416735]">Sub-Sec Rebalancing</span>
+                        <span className="font-mono font-bold text-emerald-400">Sub-Sec Rebalance</span>
                       </li>
 
-                      <li className="flex items-center justify-between p-2 rounded-lg bg-white border border-[#e4e7dc]">
-                        <span className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-full bg-[#efeee7] text-[#8a5a12] flex items-center justify-center font-bold text-xs">03</span>
-                          <span className="font-semibold text-[#20281f]">Crash Protection</span>
+                      <li className="flex items-center justify-between p-3 rounded-[10px] bg-[#0D0D11] border border-[#25252E] hover:border-[#D4AF37]/30 transition-colors">
+                        <span className="flex items-center gap-2.5">
+                          <span className="w-6 h-6 rounded-md bg-[#D4AF37]/15 text-[#F2D06B] flex items-center justify-center font-mono font-bold text-[11px]">
+                            03
+                          </span>
+                          <span className="font-semibold text-[#F5F2EA]">Downside Crash Shield</span>
                         </span>
-                        <span className="font-mono font-bold text-[#8a5a12]">0s Dip Swap</span>
+                        <span className="font-mono font-bold text-[#D4AF37]">0ms Dip Swap</span>
                       </li>
                     </ul>
+
+                    <div className="flex items-center justify-between pt-2 text-[11px] font-mono text-[#6F6C65]">
+                      <span className="flex items-center gap-1.5 text-[#A8A49B]">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+                        CertiK &amp; ERC-4337 Verified
+                      </span>
+                      <span className="text-[#D4AF37]">24/7 Live</span>
+                    </div>
                   </div>
 
                 </div>
@@ -225,18 +237,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Trust Ticker Rails Bar (Stelsuite style) ── */}
-        <div className="bg-[#f4f7ec] border-b border-[#dfe6d2]">
-          <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-[#60695b]">
-            <span className="text-[#20281f] font-bold tracking-[0.14em] uppercase">THREE SERVICES. ONE UNIFIED PROTOCOL.</span>
-            <span>⚡ AI Sub-Second Telemetry</span>
-            <span>🏦 Collateralized Credit Lending</span>
-            <span>🤖 AI Cryptocurrency Management System</span>
-            <span>🔒 100% Non-Custodial Escrow</span>
+        {/* ── Trust Rails Bar ── */}
+        <div className="bg-[#0D0D11] border-b border-[#25252E]">
+          <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs font-medium text-[#A8A49B]">
+            <span className="text-[#D4AF37] font-bold tracking-[0.14em] uppercase">
+              THREE SERVICES · ONE SOVEREIGN PROTOCOL
+            </span>
+            <span>AI Sub-Second Telemetry</span>
+            <span>Collateralized Credit Lending</span>
+            <span>Autonomous Portfolio Rebalancing</span>
+            <span>100% Non-Custodial Escrow</span>
           </div>
         </div>
 
-        {/* ── 2. Three Services (1. Offer Loans, 2. AI Cryptocurrency Management System, 3. Protection Against Liquidity) ── */}
+        {/* ── 2. Three Services ── */}
         <ServicesSection />
 
         {/* ── 3. TradingView Widget Ticker Tape ── */}
@@ -245,13 +259,13 @@ export default function Home() {
         {/* ── 4. AI Cryptocurrency Management System ── */}
         <AiCryptoManagementSection />
 
-        {/* ── 5. ATF Deposit (American Trust Fund Coin Showcase) ── */}
+        {/* ── 5. ATF Deposit ── */}
         <AtfcDepositSection />
 
         {/* ── 6. Affiliate / Referral Program ── */}
         <ReferralSection />
 
-        {/* ── 7. Total Investment Capital (Live Protocol Metrics) ── */}
+        {/* ── 7. Total Investment Capital ── */}
         <TotalCapitalSection />
 
         {/* ── 8. Testimonials ── */}
@@ -259,7 +273,7 @@ export default function Home() {
 
       </main>
 
-      {/* ── 9. Footer (Lime Callout Band + Clean Footer) ── */}
+      {/* ── 9. Footer ── */}
       <Footer />
 
       {/* Security Audit Modal */}

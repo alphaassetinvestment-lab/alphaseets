@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { HandCoins, TrendingUp, ShieldAlert, ArrowUpRight, Check } from "lucide-react";
+import { Landmark, Cpu, ShieldAlert, ArrowUpRight, Check } from "lucide-react";
 
 export default function ServicesSection() {
   const services = [
@@ -17,10 +17,7 @@ export default function ServicesSection() {
         "Company house loan eligibility for executive tiers",
         "Instant wallet disbursement upon collateral escrow",
       ],
-      bg: "#eae6f2",
-      borderColor: "#d8d0e7",
-      accent: "#5b4e8c",
-      iconText: "🏦",
+      icon: Landmark,
       footText: "Borrow Capital",
       ctaHref: "/dashboard",
     },
@@ -36,12 +33,10 @@ export default function ServicesSection() {
         "Algorithmic arbitrage and predictive liquidity routing",
         "100% Non-custodial execution with continuous telemetry",
       ],
-      bg: "#e3f2c9",
-      borderColor: "#cbe59d",
-      accent: "#416735",
-      iconText: "🤖",
+      icon: Cpu,
       footText: "Explore AI System",
       ctaHref: "/#ai-management",
+      featured: true,
     },
     {
       num: "03",
@@ -55,94 +50,96 @@ export default function ServicesSection() {
         "Zero-delay automated swap to USDC/USDT on dips",
         "100% Non-custodial with zero withdrawal permissions",
       ],
-      bg: "#efeee7",
-      borderColor: "#e0ded3",
-      accent: "#8a5a12",
-      iconText: "🛡️",
+      icon: ShieldAlert,
       footText: "Shield Liquidity",
       ctaHref: "/how-it-works",
     },
   ];
 
   return (
-    <section id="services" className="py-24 border-t border-[#e4e7dc] bg-[#fafaf5] text-[#20281f]">
+    <section id="services" className="py-24 border-t border-[#25252E] bg-[#0A0A0C] text-[#F5F2EA]">
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
         
         {/* Section Header */}
         <div className="mb-14 max-w-2xl">
-          <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-[#20281f] mb-3">
-            <span className="text-[#86a951] text-sm">✳</span>
-            <span>Three Core Services · One Set of Rails</span>
+          <p className="hm-section-label mb-4">
+            <span>Three Core Services · One Sovereign Rail</span>
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[#20281f] leading-[1.06]">
-            Three services, engineered for everyday capital.
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-[#F5F2EA] leading-[1.08]">
+            Three services, engineered for{" "}
+            <span className="font-serif italic font-semibold hm-gradient-text">discerning capital.</span>
           </h2>
-          <p className="text-base sm:text-lg text-[#60695b] mt-4 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-[#A8A49B] mt-4 leading-relaxed font-normal">
             From flexible collateral loans to high-yield investment compounding and autonomous crash protection, our AI platform manages your entire wealth lifecycle.
           </p>
         </div>
 
-        {/* 3-Card Grid (Stelsuite style: Ajo / StellarDrop / PromptSip) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-          {services.map((svc) => (
-            <div
-              key={svc.num}
-              style={{ backgroundColor: svc.bg, borderColor: svc.borderColor }}
-              className="flex flex-col justify-between rounded-[14px] border p-7 text-[#20281f] transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5"
-            >
-              <div>
-                {/* Header: Icon Box + Large Number */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-11 h-11 rounded-[10px] bg-white/80 border border-white flex items-center justify-center text-xl shadow-2xs">
-                    {svc.iconText}
-                  </div>
-                  <span className="font-mono text-sm font-bold text-[#60695b]">
-                    {svc.num}
-                  </span>
-                </div>
-
-                <div className="text-[11px] font-mono font-bold uppercase tracking-[0.12em] mb-1.5" style={{ color: svc.accent }}>
-                  {svc.badge}
-                </div>
-
-                <h3 className="text-2xl font-bold tracking-[-0.03em] text-[#20281f] mb-2 leading-snug">
-                  {svc.title}
-                </h3>
-
-                <p className="text-sm font-semibold text-[#20281f] mb-3 leading-snug">
-                  {svc.subtitle}
-                </p>
-
-                <p className="text-xs sm:text-[13px] text-[#60695b] leading-relaxed mb-6 font-normal">
-                  {svc.description}
-                </p>
-
-                {/* Features checklist */}
-                <div className="space-y-2 pt-3 border-t border-black/5 mb-6">
-                  {svc.features.map((feat, i) => (
-                    <div key={i} className="flex items-start gap-2 text-xs text-[#3d453b]">
-                      <div className="w-4 h-4 rounded-full bg-white flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold" style={{ color: svc.accent }}>
-                        ✓
-                      </div>
-                      <span className="leading-snug">{feat}</span>
+        {/* 3-Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {services.map((svc) => {
+            const Icon = svc.icon;
+            return (
+              <div
+                key={svc.num}
+                className={`flex flex-col justify-between rounded-[16px] border p-7 transition-all duration-200 hover:-translate-y-1 ${
+                  svc.featured
+                    ? "bg-gradient-to-b from-[#19160E] via-[#121216] to-[#111115] border-[#D4AF37]/45 shadow-[0_14px_40px_rgba(212,175,55,0.12)]"
+                    : "bg-[#111115] border-[#25252E] hover:border-[#D4AF37]/40 hover:shadow-[0_14px_34px_rgba(0,0,0,0.6)]"
+                }`}
+              >
+                <div>
+                  {/* Header: Icon Box + Large Number */}
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-11 h-11 rounded-[12px] bg-[#D4AF37]/12 border border-[#D4AF37]/30 flex items-center justify-center text-[#F2D06B]">
+                      <Icon className="w-5 h-5" />
                     </div>
-                  ))}
+                    <span className="font-mono text-sm font-bold text-[#D4AF37]/70">
+                      {svc.num}
+                    </span>
+                  </div>
+
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#D4AF37] mb-2">
+                    {svc.badge}
+                  </div>
+
+                  <h3 className="text-2xl font-bold tracking-[-0.025em] text-[#F5F2EA] mb-2 leading-snug">
+                    {svc.title}
+                  </h3>
+
+                  <p className="text-sm font-semibold text-[#E8E2D2] mb-3 leading-snug">
+                    {svc.subtitle}
+                  </p>
+
+                  <p className="text-xs sm:text-[13px] text-[#A8A49B] leading-relaxed mb-6 font-normal">
+                    {svc.description}
+                  </p>
+
+                  {/* Features checklist */}
+                  <div className="space-y-2.5 pt-4 border-t border-[#25252E] mb-6">
+                    {svc.features.map((feat, i) => (
+                      <div key={i} className="flex items-start gap-2.5 text-xs text-[#D6D2C9]">
+                        <div className="w-4 h-4 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center shrink-0 mt-0.5 text-[#F2D06B]">
+                          <Check className="w-2.5 h-2.5" />
+                        </div>
+                        <span className="leading-snug">{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Card Footer */}
+                <div className="pt-4 border-t border-[#25252E] flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em]">
+                  <Link
+                    href={svc.ctaHref}
+                    className="flex items-center gap-1.5 text-[#F2D06B] hover:text-[#FBF5E6] transition-colors no-underline"
+                  >
+                    <span>{svc.footText}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
-
-              {/* Stelsuite Card Footer with arrow */}
-              <div className="pt-4 border-t border-black/10 flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em]">
-                <Link
-                  href={svc.ctaHref}
-                  className="flex items-center gap-1.5 hover:underline"
-                  style={{ color: svc.accent }}
-                >
-                  <span>{svc.footText}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

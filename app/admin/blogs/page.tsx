@@ -105,8 +105,8 @@ export default function AdminBlogsPage() {
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Blog & News Articles CMS</h1>
-          <p className="text-xs text-slate-500 mt-1">Publish platform announcements, investment strategies, and market analysis articles.</p>
+          <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Blog & News Articles CMS</h1>
+          <p className="text-xs text-[#A8A49B] mt-1">Publish platform announcements, investment strategies, and market analysis articles.</p>
         </div>
 
         <button
@@ -127,10 +127,10 @@ export default function AdminBlogsPage() {
           </div>
         ) : (
           blogs.map((b) => (
-            <div key={b.id} className="minimal-card p-6 border-slate-200 flex flex-col justify-between space-y-4">
+            <div key={b.id} className="minimal-card p-6 border-[#25252E] flex flex-col justify-between space-y-4">
               <div>
                 {b.image_url && (
-                  <img src={b.image_url} alt={b.title} className="w-full h-36 object-cover rounded-xl border border-slate-200 mb-3" />
+                  <img src={b.image_url} alt={b.title} className="w-full h-36 object-cover rounded-xl border border-[#25252E] mb-3" />
                 )}
                 
                 <div className="flex items-center justify-between">
@@ -141,17 +141,17 @@ export default function AdminBlogsPage() {
                     <button onClick={() => handleOpenEdit(b)} className="p-1 text-slate-400 hover:text-indigo-600">
                       <Edit2 className="w-4 h-4" />
                     </button>
-                    <button onClick={() => handleDelete(b.id)} className="p-1 text-slate-400 hover:text-rose-600">
+                    <button onClick={() => handleDelete(b.id)} className="p-1 text-slate-400 hover:text-rose-400">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
 
-                <h3 className="text-base font-extrabold text-slate-900 mt-2 line-clamp-2">{b.title}</h3>
-                <p className="text-xs text-slate-500 mt-1 line-clamp-3">{b.summary || b.content}</p>
+                <h3 className="text-base font-extrabold text-[#F5F2EA] mt-2 line-clamp-2">{b.title}</h3>
+                <p className="text-xs text-[#A8A49B] mt-1 line-clamp-3">{b.summary || b.content}</p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-400">
+              <div className="pt-3 border-t border-[#1E1E26] text-[11px] text-slate-400">
                 Published on {new Date(b.created_at).toLocaleDateString()}
               </div>
             </div>
@@ -162,80 +162,80 @@ export default function AdminBlogsPage() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative text-slate-800">
+          <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative text-[#E8E2D2]">
             
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-extrabold text-slate-900">{editingId ? "Edit Article" : "Publish Article"}</h3>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors">
+            <div className="flex items-center justify-between border-b border-[#1E1E26] pb-3">
+              <h3 className="text-sm font-extrabold text-[#F5F2EA]">{editingId ? "Edit Article" : "Publish Article"}</h3>
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-[#D6D2C9] p-1 rounded-lg hover:bg-[#1A1A22] transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {msg && (
               <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-                msg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-700"
+                msg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
               }`}>
-                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
+                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
                 <span>{msg.text}</span>
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Article Title</label>
+                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Article Title</label>
                 <input
                   type="text"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Q3 Investment Trends & Market Insights"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Category</label>
+                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Category</label>
                   <input
                     type="text"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
                     placeholder="e.g. Market News"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Featured Image URL</label>
+                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Featured Image URL</label>
                   <input
                     type="text"
                     value={imageUrl}
                     onChange={(e) => setImageUrl(e.target.value)}
                     placeholder="https://..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Summary / Excerpt</label>
+                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Summary / Excerpt</label>
                 <input
                   type="text"
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
                   placeholder="Short excerpt for article card..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Article Body Content</label>
+                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Article Body Content</label>
                 <textarea
                   rows={5}
                   required
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Write full article body text..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 

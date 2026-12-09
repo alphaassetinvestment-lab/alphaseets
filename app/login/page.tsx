@@ -4,9 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { BrandMark } from "@/components/common/BrandMark";
 import {
   Lock, Mail, ArrowRight, AlertCircle, Loader2,
-  Eye, EyeOff, ShieldCheck, TrendingUp, Zap, ArrowUpRight
+  Eye, EyeOff, ShieldCheck, TrendingUp, Zap
 } from "lucide-react";
 
 export default function LoginPage() {
@@ -32,30 +33,20 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#fafaf5] text-[#20281f]">
+    <div className="min-h-screen flex bg-[#0A0A0C] text-[#F5F2EA]">
 
-      {/* ── Left Brand Showcase Panel (Stelsuite Dark Band) ── */}
-      <div className="hidden lg:flex w-[44%] bg-[#20281f] text-white flex-col justify-between p-12 relative overflow-hidden">
+      {/* ── Left Brand Showcase Panel ── */}
+      <div className="hidden lg:flex w-[44%] bg-gradient-to-b from-[#14110B] via-[#0D0D11] to-[#060608] border-r border-[#25252E] text-[#F5F2EA] flex-col justify-between p-12 relative overflow-hidden">
         
-        {/* Subtle radial glow */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#d1f18b]/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#86a951]/10 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#D4AF37]/12 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#B89225]/10 blur-3xl pointer-events-none" />
 
         {/* Brand Logo */}
         <div className="relative z-10 flex items-center gap-2.5">
-          <Link href="/" className="flex items-center gap-2.5 text-white no-underline group">
-            <span
-              className="grid h-[36px] w-[36px] place-items-center rounded-[10px] bg-[#fafaf5] text-[#20281f] shadow-xs group-hover:scale-105 transition-transform"
-              aria-hidden="true"
-            >
-              <svg width="21" height="21" viewBox="0 0 32 32">
-                <circle cx="16" cy="9" r="4" fill="currentColor" />
-                <circle cx="22.5" cy="20.5" r="4" fill="currentColor" fillOpacity="0.75" />
-                <circle cx="9.5" cy="20.5" r="4" fill="currentColor" fillOpacity="0.5" />
-              </svg>
-            </span>
-            <span className="whitespace-nowrap text-[23px] font-bold tracking-[-1.1px]">
-              Alpha<span className="font-normal opacity-90">assets</span><span className="font-black text-[#d1f18b]">.</span>
+          <Link href="/" className="flex items-center gap-3 text-[#F5F2EA] no-underline group">
+            <BrandMark size={38} className="group-hover:scale-105 transition-transform" />
+            <span className="whitespace-nowrap text-[23px] font-bold tracking-[-0.04em]">
+              Alpha<span className="font-light text-[#D4AF37]">Assets</span>
             </span>
           </Link>
         </div>
@@ -63,17 +54,16 @@ export default function LoginPage() {
         {/* Center Pitch */}
         <div className="relative z-10 space-y-8 my-auto py-12">
           <div>
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.15em] uppercase text-[#d1f18b] mb-4">
-              <span>✳</span>
-              <span>Investor Portal Access</span>
+            <p className="hm-section-label mb-4">
+              <span>Private Investor Portal</span>
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.03em]">
+            <h2 className="text-3xl sm:text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-[#F5F2EA]">
               Autonomous wealth.<br />
               Settled in real-time.<br />
-              Protected 24/7.
+              <span className="font-serif italic font-semibold hm-gradient-text">Protected 24/7.</span>
             </h2>
-            <p className="text-[#a4aca0] text-sm mt-4 leading-relaxed font-normal max-w-md">
-              Log in to manage your crypto portfolio, monitor Plan A & B yields, disburse instant payouts, and review sovereign trust escrow guarantees.
+            <p className="text-[#A8A49B] text-sm mt-4 leading-relaxed font-normal max-w-md">
+              Log in to manage your crypto portfolio, monitor Plan A &amp; B yields, disburse instant payouts, and review sovereign trust escrow guarantees.
             </p>
           </div>
 
@@ -84,22 +74,22 @@ export default function LoginPage() {
               { icon: Zap,         label: "Instant ATFC, BTC, ETH & multi-chain transfers" },
             ].map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-[7px] bg-white/10 flex items-center justify-center flex-shrink-0 text-[#d1f18b]">
-                  <Icon className="w-3.5 h-3.5" />
+                <div className="w-8 h-8 rounded-[8px] bg-[#D4AF37]/12 border border-[#D4AF37]/25 flex items-center justify-center flex-shrink-0 text-[#F2D06B]">
+                  <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-sm text-[#d8ded4]">{label}</span>
+                <span className="text-sm text-[#D6D2C9]">{label}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Bottom Trust Badge */}
-        <div className="relative z-10 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-[#a4aca0]">
+        <div className="relative z-10 pt-6 border-t border-[#25252E] flex items-center justify-between text-xs text-[#A8A49B]">
           <span className="inline-flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#86a951] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
             AI Sovereign Engine Online
           </span>
-          <span className="font-mono text-[11px] opacity-75">v3.2 Audited</span>
+          <span className="font-mono text-[11px] text-[#D4AF37]">v3.2 Audited</span>
         </div>
       </div>
 
@@ -108,30 +98,24 @@ export default function LoginPage() {
         <div className="w-full max-w-[400px]">
 
           {/* Mobile brand header */}
-          <Link href="/" className="flex items-center gap-2 mb-8 lg:hidden no-underline">
-            <span className="grid h-[34px] w-[34px] place-items-center rounded-[10px] bg-[#20281f] text-[#d1f18b]">
-              <svg width="20" height="20" viewBox="0 0 32 32">
-                <circle cx="16" cy="9" r="4" fill="currentColor" />
-                <circle cx="22.5" cy="20.5" r="4" fill="currentColor" fillOpacity="0.75" />
-                <circle cx="9.5" cy="20.5" r="4" fill="currentColor" fillOpacity="0.5" />
-              </svg>
-            </span>
-            <span className="text-[20px] font-bold tracking-tight text-[#20281f]">
-              Alpha<span className="font-normal">assets</span><span className="text-[#81ab41]">.</span>
+          <Link href="/" className="flex items-center gap-2.5 mb-8 lg:hidden no-underline">
+            <BrandMark size={34} />
+            <span className="text-[20px] font-bold tracking-tight text-[#F5F2EA]">
+              Alpha<span className="font-light text-[#D4AF37]">Assets</span>
             </span>
           </Link>
 
           <div className="mb-7">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#20281f] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#F5F2EA] tracking-tight">
               Sign in to account
             </h1>
-            <p className="text-[#60695b] text-sm mt-1.5 font-normal">
-              Enter your investor credentials to access your dashboard
+            <p className="text-[#A8A49B] text-sm mt-1.5 font-normal">
+              Enter your investor credentials to access your private vault
             </p>
           </div>
 
           {error && (
-            <div className="mb-5 bg-red-50 border border-red-200 rounded-[8px] p-3.5 flex items-start gap-2.5 text-red-600 text-xs font-normal">
+            <div className="mb-5 bg-red-500/10 border border-red-500/30 rounded-[10px] p-3.5 flex items-start gap-2.5 text-red-400 text-xs font-normal">
               <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -140,11 +124,11 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} className="space-y-4">
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block text-[11px] font-bold text-[#20281f] uppercase tracking-wider mb-1.5">
+              <label htmlFor="email" className="block text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7d8573] pointer-events-none" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6C65] pointer-events-none" />
                 <input
                   id="email"
                   type="email"
@@ -152,7 +136,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   placeholder="investor@example.com"
-                  className="w-full h-11 pl-10 pr-3.5 rounded-[8px] border border-[#e4e7dc] bg-white text-[#20281f] text-sm placeholder:text-[#9ea697] focus:outline-hidden focus:border-[#20281f] focus:ring-1 focus:ring-[#20281f] transition-colors"
+                  className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#25252E] bg-[#111115] text-[#F5F2EA] text-sm placeholder:text-[#6F6C65] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors"
                 />
               </div>
             </div>
@@ -160,15 +144,15 @@ export default function LoginPage() {
             {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="password" className="text-[11px] font-bold text-[#20281f] uppercase tracking-wider">
+                <label htmlFor="password" className="text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider">
                   Password
                 </label>
-                <Link href="/faq" className="text-xs text-[#60695b] hover:text-[#20281f] font-medium no-underline">
+                <Link href="/faq" className="text-xs text-[#A8A49B] hover:text-[#F2D06B] font-medium no-underline">
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7d8573] pointer-events-none" />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6C65] pointer-events-none" />
                 <input
                   id="password"
                   type={showPw ? "text" : "password"}
@@ -176,12 +160,12 @@ export default function LoginPage() {
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full h-11 pl-10 pr-10 rounded-[8px] border border-[#e4e7dc] bg-white text-[#20281f] text-sm placeholder:text-[#9ea697] focus:outline-hidden focus:border-[#20281f] focus:ring-1 focus:ring-[#20281f] transition-colors"
+                  className="w-full h-11 pl-10 pr-10 rounded-[10px] border border-[#25252E] bg-[#111115] text-[#F5F2EA] text-sm placeholder:text-[#6F6C65] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPw(!showPw)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7d8573] hover:text-[#20281f] cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6F6C65] hover:text-[#D4AF37] cursor-pointer"
                 >
                   {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -192,11 +176,11 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[44px] rounded-[7px] bg-[#20281f] hover:bg-[#343e32] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs active:scale-[0.99] transition-all cursor-pointer mt-2"
+              className="w-full min-h-[46px] rounded-[10px] bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-sm font-bold flex items-center justify-center gap-2 shadow-[0_6px_24px_rgba(212,175,55,0.28)] active:scale-[0.99] transition-all cursor-pointer mt-2"
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#d1f18b]" />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                   <span>Signing in…</span>
                 </>
               ) : (
@@ -209,10 +193,10 @@ export default function LoginPage() {
           </form>
 
           {/* Create Account Link */}
-          <div className="mt-8 pt-6 border-t border-[#e4e7dc] text-center">
-            <p className="text-sm text-[#60695b] font-normal">
+          <div className="mt-8 pt-6 border-t border-[#25252E] text-center">
+            <p className="text-sm text-[#A8A49B] font-normal">
               Don&apos;t have an account?{" "}
-              <Link href="/register" className="font-bold text-[#20281f] hover:underline transition-colors no-underline">
+              <Link href="/register" className="font-bold text-[#F2D06B] hover:underline transition-colors no-underline">
                 Create an account <span aria-hidden="true">→</span>
               </Link>
             </p>

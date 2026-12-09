@@ -130,35 +130,35 @@ export default function RoiCalculator() {
   ];
 
   return (
-    <section id="calculator" className="py-14 border-b border-[#d4e7e9] relative bg-white">
+    <section id="calculator" className="py-14 border-b border-[#25252E] relative bg-[#111115]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Streamlined Compact Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-[#c8e2e5] bg-[#f0f8f9] text-[#093A3E] mb-2 shadow-2xs">
-              <Calculator className="w-3.5 h-3.5 text-[#3AAFB9]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-[#25252E] bg-[#16161C] text-[#F2D06B] mb-2 shadow-2xs">
+              <Calculator className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>Yield Simulator</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#001011] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F5F2EA] tracking-tight">
               Simulate Your Returns
             </h2>
-            <p className="text-[#2f494c] text-xs sm:text-sm mt-1 font-normal">
+            <p className="text-[#A8A49B] text-xs sm:text-sm mt-1 font-normal">
               Select a tier and adjust your capital to preview real-time automated weekly returns.
             </p>
           </div>
           
-          <div className="flex items-center gap-2 text-xs font-medium text-[#093A3E] bg-[#f0f8f9] border border-[#c8e2e5] px-3 py-1.5 rounded-xl self-start sm:self-auto">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#3AAFB9]" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#F2D06B] bg-[#16161C] border border-[#25252E] px-3 py-1.5 rounded-xl self-start sm:self-auto">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>100% Principal Returned at End</span>
           </div>
         </div>
 
         {/* Compact Integrated Console Container */}
-        <div className="bg-white border border-[#d4e7e9] rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-[#111115] border border-[#25252E] rounded-2xl shadow-sm overflow-hidden">
           
           {/* 1. Low-Profile Tier Tabs */}
-          <div className="bg-[#f0f8f9] border-b border-[#d4e7e9] p-2 overflow-x-auto scrollbar-none">
+          <div className="bg-[#16161C] border-b border-[#25252E] p-2 overflow-x-auto scrollbar-none">
             <div className="flex items-center gap-1.5 min-w-max sm:min-w-0 sm:grid sm:grid-cols-6">
               {plansList.map((tier) => {
                 const isSelected = selected.id === tier.id;
@@ -169,12 +169,12 @@ export default function RoiCalculator() {
                     onClick={() => changePlan(tier)}
                     className={`py-2 px-3 rounded-xl text-center transition-all cursor-pointer border text-xs ${
                       isSelected
-                        ? "bg-[#093A3E] text-white border-[#093A3E] font-bold shadow-xs"
-                        : "bg-white text-[#001011] border-[#d4e7e9] hover:border-[#3AAFB9] hover:bg-[#f8fcfc] font-medium"
+                        ? "bg-[#19160E] text-white border-[#D4AF37]/30 font-bold shadow-xs"
+                        : "bg-[#111115] text-[#F5F2EA] border-[#25252E] hover:border-[#D4AF37]/50 hover:bg-[#f8fcfc] font-medium"
                     }`}
                   >
                     <div className="truncate">{tier.name}</div>
-                    <div className={`font-mono text-[11px] font-bold ${isSelected ? "text-[#3AAFB9]" : "text-[#093A3E]"}`}>
+                    <div className={`font-mono text-[11px] font-bold ${isSelected ? "text-[#D4AF37]" : "text-[#F2D06B]"}`}>
                       {tier.rate}%/wk
                     </div>
                   </button>
@@ -189,43 +189,43 @@ export default function RoiCalculator() {
             {/* Left Lever: Capital Amount */}
             <div className="space-y-2.5">
               <div className="flex justify-between items-baseline">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#001011]">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#F5F2EA]">
                   Capital Amount
                 </label>
-                <span className="text-[11px] text-[#5e7e83] font-mono">
+                <span className="text-[11px] text-[#A8A49B] font-mono">
                   ${selected.min.toLocaleString()} – ${selected.max.toLocaleString()}
                 </span>
               </div>
 
               {/* Compact Input + Min/Max */}
               <div className="relative flex items-center">
-                <span className="absolute left-3.5 text-[#5e7e83] font-bold text-base select-none">$</span>
+                <span className="absolute left-3.5 text-[#A8A49B] font-bold text-base select-none">$</span>
                 <input
                   type="text"
                   value={Number(inputVal || 0).toLocaleString()}
                   onChange={handleInputChange}
                   onBlur={handleInputBlur}
-                  className="w-full pl-8 pr-28 py-2 bg-[#f8fcfc] border border-[#d4e7e9] rounded-xl text-base font-mono font-bold text-[#001011] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3AAFB9]/20 focus:border-[#093A3E] transition-all"
+                  className="w-full pl-8 pr-28 py-2 bg-[#f8fcfc] border border-[#25252E] rounded-xl text-base font-mono font-bold text-[#F5F2EA] focus:bg-[#111115] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/20 focus:border-[#D4AF37]/30 transition-all"
                 />
                 <div className="absolute right-2 flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setExplicitAmount(selected.min)}
-                    className="text-[10px] uppercase font-bold text-[#093A3E] hover:text-[#001011] bg-white border border-[#d4e7e9] px-2 py-0.5 rounded transition-colors"
+                    className="text-[10px] uppercase font-bold text-[#F2D06B] hover:text-[#F5F2EA] bg-[#111115] border border-[#25252E] px-2 py-0.5 rounded transition-colors"
                   >
                     Min
                   </button>
                   <button
                     type="button"
                     onClick={() => addAmount(1000)}
-                    className="text-[10px] font-bold text-[#093A3E] hover:text-[#001011] bg-white border border-[#d4e7e9] px-2 py-0.5 rounded transition-colors hidden sm:inline"
+                    className="text-[10px] font-bold text-[#F2D06B] hover:text-[#F5F2EA] bg-[#111115] border border-[#25252E] px-2 py-0.5 rounded transition-colors hidden sm:inline"
                   >
                     +1k
                   </button>
                   <button
                     type="button"
                     onClick={() => setExplicitAmount(selected.max)}
-                    className="text-[10px] uppercase font-bold text-[#093A3E] hover:text-[#001011] bg-white border border-[#d4e7e9] px-2 py-0.5 rounded transition-colors"
+                    className="text-[10px] uppercase font-bold text-[#F2D06B] hover:text-[#F5F2EA] bg-[#111115] border border-[#25252E] px-2 py-0.5 rounded transition-colors"
                   >
                     Max
                   </button>
@@ -245,20 +245,20 @@ export default function RoiCalculator() {
                   setInputVal(val.toString());
                 }}
                 style={{
-                  background: `linear-gradient(to right, #093A3E 0%, #093A3E ${sliderPercentage}%, #d4e7e9 ${sliderPercentage}%, #d4e7e9 100%)`,
+                  background: `linear-gradient(to right, #D4AF37 0%, #D4AF37 ${sliderPercentage}%, #25252E ${sliderPercentage}%, #25252E 100%)`,
                 }}
-                className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#093A3E]"
+                className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#D4AF37]"
               />
             </div>
 
             {/* Right Lever: Holding Duration */}
             <div className="space-y-2.5">
               <div className="flex justify-between items-baseline">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#001011]">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#F5F2EA]">
                   Holding Duration
                 </label>
-                <span className="text-xs font-mono font-bold text-[#093A3E]">
-                  {customWeeks} Weeks <span className="text-[11px] text-[#5e7e83] font-normal">(~{(customWeeks / 4.333).toFixed(1)} mo)</span>
+                <span className="text-xs font-mono font-bold text-[#F2D06B]">
+                  {customWeeks} Weeks <span className="text-[11px] text-[#A8A49B] font-normal">(~{(customWeeks / 4.333).toFixed(1)} mo)</span>
                 </span>
               </div>
 
@@ -273,8 +273,8 @@ export default function RoiCalculator() {
                       onClick={() => setCustomWeeks(opt.weeks)}
                       className={`py-1.5 px-1 rounded-lg text-xs font-semibold border text-center transition-all cursor-pointer ${
                         isCurrent
-                          ? "bg-[#093A3E] text-white border-[#093A3E]"
-                          : "bg-white text-[#2f494c] border-[#d4e7e9] hover:border-[#3AAFB9] hover:bg-[#f0f8f9]"
+                          ? "bg-[#19160E] text-white border-[#D4AF37]/30"
+                          : "bg-[#111115] text-[#A8A49B] border-[#25252E] hover:border-[#D4AF37]/50 hover:bg-[#16161C]"
                       }`}
                     >
                       {opt.label}
@@ -292,30 +292,30 @@ export default function RoiCalculator() {
                 value={customWeeks}
                 onChange={(e) => setCustomWeeks(Number(e.target.value))}
                 style={{
-                  background: `linear-gradient(to right, #093A3E 0%, #093A3E ${(customWeeks / 52) * 100}%, #d4e7e9 ${(customWeeks / 52) * 100}%, #d4e7e9 100%)`,
+                  background: `linear-gradient(to right, #D4AF37 0%, #D4AF37 ${(customWeeks / 52) * 100}%, #25252E ${(customWeeks / 52) * 100}%, #25252E 100%)`,
                 }}
-                className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#093A3E]"
+                className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#D4AF37]"
               />
             </div>
 
           </div>
 
           {/* 3. Executive Real-Time Result Strip (Compact Ink Black Bar) */}
-          <div className="bg-[#001011] p-4 sm:p-5 border-t border-[#093A3E] flex flex-col md:flex-row md:items-center justify-between gap-4 text-white">
+          <div className="bg-[#0A0A0C] p-4 sm:p-5 border-t border-[#D4AF37]/30 flex flex-col md:flex-row md:items-center justify-between gap-4 text-white">
             
             {/* Metric Pods Cluster */}
             <div className="grid grid-cols-3 gap-3 sm:gap-6 items-center">
               <div>
-                <span className="text-[10px] uppercase font-mono tracking-wider text-[#b5dfe3] block">
+                <span className="text-[10px] uppercase font-mono tracking-wider text-[#D6D2C9] block">
                   Weekly Yield
                 </span>
-                <span className="text-sm sm:text-base font-bold font-mono text-[#3AAFB9]">
+                <span className="text-sm sm:text-base font-bold font-mono text-[#D4AF37]">
                   +${weeklyProfit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
 
-              <div className="border-x border-[#093A3E] px-3 sm:px-6">
-                <span className="text-[10px] uppercase font-mono tracking-wider text-[#b5dfe3] block">
+              <div className="border-x border-[#D4AF37]/30 px-3 sm:px-6">
+                <span className="text-[10px] uppercase font-mono tracking-wider text-[#D6D2C9] block">
                   Net Profit ({customWeeks}w)
                 </span>
                 <span className="text-sm sm:text-base font-bold font-mono text-white">
@@ -325,10 +325,10 @@ export default function RoiCalculator() {
 
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] uppercase font-mono tracking-wider text-[#b5dfe3]">
+                  <span className="text-[10px] uppercase font-mono tracking-wider text-[#D6D2C9]">
                     Total Return
                   </span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#093A3E] text-[#3AAFB9] font-bold">
+                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#19160E] text-[#D4AF37] font-bold">
                     +{roiPercentage.toFixed(0)}%
                   </span>
                 </div>
@@ -342,10 +342,10 @@ export default function RoiCalculator() {
             <div className="flex items-center justify-end">
               <Link
                 href={`/register?plan=${encodeURIComponent(selected.name)}&amount=${amount}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#3AAFB9] to-[#278e98] hover:from-[#5cb4be] hover:to-[#3AAFB9] text-[#001011] font-bold text-xs px-6 py-3 rounded-xl shadow-md shadow-[#3AAFB9]/20 transition-all cursor-pointer active:scale-95 whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#B89225] hover:from-[#E5C158] hover:to-[#D4AF37] text-[#F5F2EA] font-bold text-xs px-6 py-3 rounded-xl shadow-md shadow-[#D4AF37]/20 transition-all cursor-pointer active:scale-95 whitespace-nowrap"
               >
                 <span>Deploy ${amount.toLocaleString()} in {selected.name}</span>
-                <ArrowRight className="w-4 h-4 text-[#001011]" />
+                <ArrowRight className="w-4 h-4 text-[#F5F2EA]" />
               </Link>
             </div>
 

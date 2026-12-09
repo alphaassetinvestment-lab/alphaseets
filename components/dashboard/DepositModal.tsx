@@ -120,24 +120,24 @@ export default function DepositModal({ isOpen, gateways, onClose, onSuccess }: D
         {/* Close */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-[#D6D2C9] hover:bg-[#1A1A22] transition-colors"
         >
           <X className="w-4.5 h-4.5" />
         </button>
 
         {/* Title */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-[#093A3E]/10 border border-[#093A3E]/20 flex items-center justify-center text-[#093A3E]">
-            <ArrowDownRight className="w-5 h-5 text-[#3AAFB9]" />
+          <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center text-[#F2D06B]">
+            <ArrowDownRight className="w-5 h-5 text-[#D4AF37]" />
           </div>
           <div>
-            <h3 className="text-[17px] font-extrabold text-[#001011]">Fund Deposit Wallet</h3>
+            <h3 className="text-[17px] font-extrabold text-[#F5F2EA]">Fund Deposit Wallet</h3>
             <p className="text-[12px] text-slate-400 mt-0.5">Transfer funds to invest in yield compounding plans</p>
           </div>
         </div>
 
         {error && (
-          <div className="mb-5 bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center gap-2.5 text-rose-700 text-[13px] font-medium">
+          <div className="mb-5 bg-rose-500/10 border border-rose-500/25 rounded-xl p-3 flex items-center gap-2.5 text-rose-400 text-[13px] font-medium">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <span>{error}</span>
           </div>
@@ -146,7 +146,7 @@ export default function DepositModal({ isOpen, gateways, onClose, onSuccess }: D
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Gateway selector */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">
+            <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-1.5">
               Payment Gateway
             </label>
             <select
@@ -167,7 +167,7 @@ export default function DepositModal({ isOpen, gateways, onClose, onSuccess }: D
 
           {/* Amount */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">
+            <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-1.5">
               Deposit Amount (USD)
             </label>
             <input
@@ -185,7 +185,7 @@ export default function DepositModal({ isOpen, gateways, onClose, onSuccess }: D
 
           {/* Gateway payment details */}
           {selectedGateway && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div className="rounded-xl border border-[#25252E] bg-[#141419] p-4 space-y-3">
               <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Gateway Instructions</div>
 
               {selectedGateway.qr_code && (
@@ -193,38 +193,38 @@ export default function DepositModal({ isOpen, gateways, onClose, onSuccess }: D
                   <img
                     src={selectedGateway.qr_code}
                     alt="Gateway QR"
-                    className="w-20 h-20 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                    className="w-20 h-20 rounded-lg border border-[#25252E] bg-[#111115] object-contain p-1"
                   />
-                  <div className="text-xs text-slate-500">
-                    <p className="font-semibold text-slate-800">Scan QR to pay directly</p>
+                  <div className="text-xs text-[#A8A49B]">
+                    <p className="font-semibold text-[#E8E2D2]">Scan QR to pay directly</p>
                     <p className="text-[11px] text-slate-400 mt-0.5">Use your mobile crypto wallet or payment app</p>
                   </div>
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white border border-slate-200">
-                <span className="font-mono text-[12px] text-slate-700 break-all select-all">
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#111115] border border-[#25252E]">
+                <span className="font-mono text-[12px] text-[#D6D2C9] break-all select-all">
                   {selectedGateway.wallet_address || selectedGateway.account_number || "Payment address will be assigned"}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="flex items-center gap-1 text-[#093A3E] hover:text-[#3AAFB9] flex-shrink-0 text-[12px] font-bold cursor-pointer"
+                  className="flex items-center gap-1 text-[#F2D06B] hover:text-[#D4AF37] flex-shrink-0 text-[12px] font-bold cursor-pointer"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? "Copied" : "Copy"}</span>
                 </button>
               </div>
 
               {selectedGateway.instructions && (
-                <p className="text-[11px] text-slate-500 leading-relaxed">{selectedGateway.instructions}</p>
+                <p className="text-[11px] text-[#A8A49B] leading-relaxed">{selectedGateway.instructions}</p>
               )}
             </div>
           )}
 
           {/* Transaction Hash */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">
+            <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-1.5">
               Transaction Reference / Hash
             </label>
             <input
@@ -238,20 +238,20 @@ export default function DepositModal({ isOpen, gateways, onClose, onSuccess }: D
 
           {/* Proof Upload with Live Preview */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">
+            <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-1.5">
               Upload Payment Proof / Receipt Image
             </label>
             
             {proofPreviewUrl ? (
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+              <div className="p-3 bg-[#141419] border border-[#25252E] rounded-xl flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <img
                     src={proofPreviewUrl}
                     alt="Receipt Preview"
-                    className="w-14 h-14 object-contain rounded-lg border border-slate-200 bg-white"
+                    className="w-14 h-14 object-contain rounded-lg border border-[#25252E] bg-[#111115]"
                   />
                   <div>
-                    <div className="text-xs font-bold text-slate-800">{proofFile?.name || "Payment Receipt"}</div>
+                    <div className="text-xs font-bold text-[#E8E2D2]">{proofFile?.name || "Payment Receipt"}</div>
                     <div className="text-[10px] text-slate-400 font-mono">
                       {proofFile ? `${(proofFile.size / 1024).toFixed(1)} KB` : "Attached"}
                     </div>
@@ -260,7 +260,7 @@ export default function DepositModal({ isOpen, gateways, onClose, onSuccess }: D
                 <button
                   type="button"
                   onClick={handleRemoveFile}
-                  className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                   title="Remove Receipt"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -268,9 +268,9 @@ export default function DepositModal({ isOpen, gateways, onClose, onSuccess }: D
               </div>
             ) : (
               <div className="space-y-2">
-                <label className="border-2 border-dashed border-slate-300 hover:border-[#093A3E] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer bg-slate-50 hover:bg-white transition-colors">
+                <label className="border-2 border-dashed border-[#32323E] hover:border-[#D4AF37]/30 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer bg-[#141419] hover:bg-[#111115] transition-colors">
                   <UploadCloud className="w-6 h-6 text-slate-400 mb-1" />
-                  <span className="text-xs font-bold text-slate-700">Click to upload Receipt Image</span>
+                  <span className="text-xs font-bold text-[#D6D2C9]">Click to upload Receipt Image</span>
                   <span className="text-[10px] text-slate-400 mt-0.5">PNG, JPG, WEBP, or PDF (Max 5MB)</span>
                   <input
                     type="file"
@@ -298,7 +298,7 @@ export default function DepositModal({ isOpen, gateways, onClose, onSuccess }: D
             <button
               type="submit"
               disabled={loading}
-              className="py-2.5 px-5 rounded-xl bg-[#093A3E] hover:bg-[#001011] text-white text-[13px] font-bold shadow-xs cursor-pointer flex items-center gap-2 transition-all"
+              className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-[13px] font-bold shadow-xs cursor-pointer flex items-center gap-2 transition-all"
             >
               {loading ? (
                 <><Loader2 className="w-4 h-4 animate-spin" /><span>Submitting…</span></>

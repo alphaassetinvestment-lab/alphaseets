@@ -102,20 +102,20 @@ export default function PlanCards() {
   }, []);
 
   return (
-    <section id="plans" className="py-24 border-b border-[#d4e7e9] relative bg-white">
+    <section id="plans" className="py-24 border-b border-[#25252E] relative bg-[#111115]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#c8e2e5] bg-[#f0f8f9] text-[#093A3E] mb-3 shadow-2xs">
-              <Zap className="w-3.5 h-3.5 text-[#3AAFB9]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#25252E] bg-[#16161C] text-[#F2D06B] mb-3 shadow-2xs">
+              <Zap className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>Investment Opportunities</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#001011] tracking-tight">
-              Choose Your <span className="text-[#093A3E]">Investment Plan</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F5F2EA] tracking-tight">
+              Choose Your <span className="text-[#F2D06B]">Investment Plan</span>
             </h2>
-            <p className="text-[#2f494c] text-sm mt-2 font-normal max-w-xl">
+            <p className="text-[#A8A49B] text-sm mt-2 font-normal max-w-xl">
               Select a tailored investment strategy that fits your budget and earning goals.
             </p>
           </div>
@@ -123,15 +123,15 @@ export default function PlanCards() {
           {/* Carousel Navigation Controls (shown when > 2 plans) */}
           {plans.length > 2 && (
             <div className="flex items-center gap-3 self-start md:self-end">
-              <span className="text-xs text-[#5e7e83] font-medium hidden sm:inline">
+              <span className="text-xs text-[#A8A49B] font-medium hidden sm:inline">
                 Swipe or use controls to explore tiers →
               </span>
-              <div className="flex items-center space-x-1.5 bg-[#f0f8f9] p-1 rounded-xl border border-[#c8e2e5]">
+              <div className="flex items-center space-x-1.5 bg-[#16161C] p-1 rounded-xl border border-[#25252E]">
                 <button
                   type="button"
                   onClick={() => handleScroll("left")}
                   aria-label="Scroll left"
-                  className="w-8 h-8 rounded-lg bg-white text-[#093A3E] flex items-center justify-center border border-[#d4e7e9] shadow-2xs hover:bg-[#f0f8f9] transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-[#111115] text-[#F2D06B] flex items-center justify-center border border-[#25252E] shadow-2xs hover:bg-[#16161C] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -139,7 +139,7 @@ export default function PlanCards() {
                   type="button"
                   onClick={() => handleScroll("right")}
                   aria-label="Scroll right"
-                  className="w-8 h-8 rounded-lg bg-white text-[#093A3E] flex items-center justify-center border border-[#d4e7e9] shadow-2xs hover:bg-[#f0f8f9] transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-[#111115] text-[#F2D06B] flex items-center justify-center border border-[#25252E] shadow-2xs hover:bg-[#16161C] transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -165,51 +165,51 @@ export default function PlanCards() {
                 plans.length > 2 ? "w-[300px] sm:w-[340px] flex-shrink-0 snap-start" : ""
               } ${
                 plan.featured
-                  ? "bg-[#001011] text-white shadow-xl border border-[#093A3E]"
-                  : "bg-white border border-[#d4e7e9] shadow-xs hover:border-[#3AAFB9]"
+                  ? "bg-[#0A0A0C] text-white shadow-xl border border-[#D4AF37]/30"
+                  : "bg-[#111115] border border-[#25252E] shadow-xs hover:border-[#D4AF37]/50"
               }`}
             >
               {/* Badge */}
               {plan.featured && (
-                <div className="absolute -top-3 left-6 bg-[#093A3E] text-[#3AAFB9] font-bold text-[10px] uppercase tracking-wider px-3 py-0.5 rounded-full shadow-xs border border-[#3AAFB9]/40">
+                <div className="absolute -top-3 left-6 bg-[#19160E] text-[#D4AF37] font-bold text-[10px] uppercase tracking-wider px-3 py-0.5 rounded-full shadow-xs border border-[#D4AF37]/40">
                   ⚡ {plan.badge}
                 </div>
               )}
               {!plan.featured && (
                 <div className="absolute top-5 right-5">
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f0f8f9] text-[#093A3E] border border-[#c8e2e5]">{plan.badge}</span>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#16161C] text-[#F2D06B] border border-[#25252E]">{plan.badge}</span>
                 </div>
               )}
 
               {/* Plan Name & Rate */}
               <div>
-                <h3 className={`text-[17px] font-bold mb-3 ${plan.featured ? "text-white" : "text-[#001011]"}`}>
+                <h3 className={`text-[17px] font-bold mb-3 ${plan.featured ? "text-white" : "text-[#F5F2EA]"}`}>
                   {plan.name}
                 </h3>
 
-                <div className={`rounded-xl p-3.5 mb-5 ${plan.featured ? "bg-[#041819] border border-[#093A3E]" : "bg-[#f8fcfc] border border-[#d4e7e9]"}`}>
+                <div className={`rounded-xl p-3.5 mb-5 ${plan.featured ? "bg-[#111115] border border-[#D4AF37]/30" : "bg-[#f8fcfc] border border-[#25252E]"}`}>
                   <div className="flex items-baseline gap-1">
-                    <span className={`text-3xl sm:text-4xl font-black font-mono tracking-tight ${plan.featured ? "text-[#3AAFB9]" : "text-[#001011]"}`}>
+                    <span className={`text-3xl sm:text-4xl font-black font-mono tracking-tight ${plan.featured ? "text-[#D4AF37]" : "text-[#F5F2EA]"}`}>
                       {plan.rate}
                     </span>
-                    <span className={`text-xs font-medium ${plan.featured ? "text-[#b5dfe3]" : "text-[#5e7e83]"}`}>
+                    <span className={`text-xs font-medium ${plan.featured ? "text-[#D6D2C9]" : "text-[#A8A49B]"}`}>
                       / {plan.interval?.toLowerCase() || "week"}
                     </span>
                   </div>
-                  <div className={`text-[11px] mt-1 font-normal ${plan.featured ? "text-[#b5dfe3]" : "text-[#5e7e83]"}`}>
+                  <div className={`text-[11px] mt-1 font-normal ${plan.featured ? "text-[#D6D2C9]" : "text-[#A8A49B]"}`}>
                     {plan.cycle} · Capital Returned ✓
                   </div>
                 </div>
 
                 {/* Min/Max */}
-                <div className={`space-y-1 mb-5 text-xs font-mono tabular-nums ${plan.featured ? "text-[#b5dfe3]" : "text-[#2f494c]"}`}>
-                  <div className={`flex justify-between py-1 border-b ${plan.featured ? "border-[#093A3E]" : "border-[#d4e7e9]/60"}`}>
+                <div className={`space-y-1 mb-5 text-xs font-mono tabular-nums ${plan.featured ? "text-[#D6D2C9]" : "text-[#A8A49B]"}`}>
+                  <div className={`flex justify-between py-1 border-b ${plan.featured ? "border-[#D4AF37]/30" : "border-[#25252E]/60"}`}>
                     <span>Min. Deposit</span>
-                    <span className={`font-bold ${plan.featured ? "text-white" : "text-[#001011]"}`}>{plan.min}</span>
+                    <span className={`font-bold ${plan.featured ? "text-white" : "text-[#F5F2EA]"}`}>{plan.min}</span>
                   </div>
-                  <div className={`flex justify-between py-1 border-b ${plan.featured ? "border-[#093A3E]" : "border-[#d4e7e9]/60"}`}>
+                  <div className={`flex justify-between py-1 border-b ${plan.featured ? "border-[#D4AF37]/30" : "border-[#25252E]/60"}`}>
                     <span>Max. Deposit</span>
-                    <span className={`font-bold ${plan.featured ? "text-white" : "text-[#001011]"}`}>{plan.max}</span>
+                    <span className={`font-bold ${plan.featured ? "text-white" : "text-[#F5F2EA]"}`}>{plan.max}</span>
                   </div>
                 </div>
 
@@ -218,11 +218,11 @@ export default function PlanCards() {
                   {plan.features.map((feat: string, idx: number) => (
                     <li key={idx} className="flex items-center gap-2">
                       <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0 ${
-                        plan.featured ? "bg-[#093A3E] text-[#3AAFB9]" : "bg-[#f0f8f9] text-[#093A3E] border border-[#c8e2e5]"
+                        plan.featured ? "bg-[#19160E] text-[#D4AF37]" : "bg-[#16161C] text-[#F2D06B] border border-[#25252E]"
                       }`}>
                         <Check className="w-2.5 h-2.5" />
                       </div>
-                      <span className={`text-xs ${plan.featured ? "text-[#d9eef0]" : "text-[#2f494c]"}`}>
+                      <span className={`text-xs ${plan.featured ? "text-[#d9eef0]" : "text-[#A8A49B]"}`}>
                         {feat}
                       </span>
                     </li>
@@ -235,8 +235,8 @@ export default function PlanCards() {
                 href="/register"
                 className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   plan.featured
-                    ? "bg-gradient-to-r from-[#3AAFB9] to-[#278e98] hover:from-[#5cb4be] hover:to-[#3AAFB9] text-[#001011] shadow-md shadow-[#3AAFB9]/20"
-                    : "bg-[#093A3E] text-white hover:bg-[#001011]"
+                    ? "bg-gradient-to-r from-[#D4AF37] to-[#B89225] hover:from-[#E5C158] hover:to-[#D4AF37] text-[#F5F2EA] shadow-md shadow-[#D4AF37]/20"
+                    : "bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] text-[#0A0A0C] hover:brightness-110"
                 }`}
               >
                 <span>Invest Now</span>

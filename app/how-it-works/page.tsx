@@ -9,7 +9,7 @@ import { ShieldCheck, Wallet, Sliders, ShieldAlert } from "lucide-react";
 
 export default function HowItWorksPage() {
   return (
-    <div className="min-h-screen bg-[#fafafa] text-zinc-600 flex flex-col font-sans relative overflow-hidden">
+    <div className="min-h-screen bg-[#0A0A0C] text-[#A8A49B] flex flex-col font-sans relative overflow-hidden">
       <Navbar />
 
       <main className="flex-1 relative z-10 pb-16">
@@ -29,17 +29,17 @@ export default function HowItWorksPage() {
           ]}
           hudContent={
             <div className="space-y-2 py-1 text-xs font-medium">
-              <div className="flex items-center space-x-3 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
-                <div className="w-6 h-6 rounded-lg bg-[#093A3E]/10 border border-[#093A3E]/20 text-[#093A3E] font-extrabold flex items-center justify-center text-[10px]">1</div>
-                <span className="font-extrabold text-slate-900">Deposit to Personal Vault</span>
+              <div className="flex items-center space-x-3 p-2.5 rounded-xl bg-[#141419] border border-[#25252E]">
+                <div className="w-6 h-6 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/20 text-[#F2D06B] font-extrabold flex items-center justify-center text-[10px]">1</div>
+                <span className="font-extrabold text-[#F5F2EA]">Deposit to Personal Vault</span>
               </div>
-              <div className="flex items-center space-x-3 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
-                <div className="w-6 h-6 rounded-lg bg-[#093A3E]/10 border border-[#093A3E]/20 text-[#093A3E] font-extrabold flex items-center justify-center text-[10px]">2</div>
-                <span className="font-extrabold text-slate-900">Set AI Protection Rules</span>
+              <div className="flex items-center space-x-3 p-2.5 rounded-xl bg-[#141419] border border-[#25252E]">
+                <div className="w-6 h-6 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/20 text-[#F2D06B] font-extrabold flex items-center justify-center text-[10px]">2</div>
+                <span className="font-extrabold text-[#F5F2EA]">Set AI Protection Rules</span>
               </div>
-              <div className="flex items-center space-x-3 p-2.5 rounded-xl bg-[#093A3E]/5 border border-[#3AAFB9]/30">
-                <div className="w-6 h-6 rounded-lg bg-[#093A3E] text-[#3AAFB9] font-extrabold flex items-center justify-center text-[10px]">3</div>
-                <span className="font-extrabold text-[#001011]">Sleep Easy While AI Secures Capital</span>
+              <div className="flex items-center space-x-3 p-2.5 rounded-xl bg-[#D4AF37]/5 border border-[#D4AF37]/30">
+                <div className="w-6 h-6 rounded-lg bg-[#19160E] text-[#D4AF37] font-extrabold flex items-center justify-center text-[10px]">3</div>
+                <span className="font-extrabold text-[#F5F2EA]">Sleep Easy While AI Secures Capital</span>
               </div>
             </div>
           }

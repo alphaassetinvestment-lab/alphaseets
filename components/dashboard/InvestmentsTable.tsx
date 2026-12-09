@@ -33,24 +33,24 @@ export default function InvestmentsTable({
   onSelectInvestment,
 }: InvestmentsTableProps) {
   return (
-    <div id="investments" className="bg-white border border-[#d4e7e9] rounded-2xl shadow-xs overflow-hidden">
+    <div id="investments" className="bg-[#111115] border border-[#25252E] rounded-2xl shadow-xs overflow-hidden">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 px-6 py-5 border-b border-slate-100">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 px-6 py-5 border-b border-[#1E1E26]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#093A3E]/10 border border-[#093A3E]/20 flex items-center justify-center text-[#093A3E]">
-            <TrendingUp className="w-5 h-5 text-[#093A3E]" />
+          <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center text-[#F2D06B]">
+            <TrendingUp className="w-5 h-5 text-[#F2D06B]" />
           </div>
           <div>
-            <h2 className="text-[16px] font-extrabold text-[#001011]">Active Investment Portfolio</h2>
+            <h2 className="text-[16px] font-extrabold text-[#F5F2EA]">Active Investment Portfolio</h2>
             <p className="text-[12px] text-slate-400">Algorithmic yield generation, live countdowns, and progress tracking.</p>
           </div>
         </div>
         <button
           onClick={onOpenInvest}
-          className="py-2.5 px-4 rounded-xl bg-[#093A3E] hover:bg-[#001011] text-white text-[12px] font-bold shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
+          className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-[12px] font-bold shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
         >
-          <Plus className="w-4 h-4 text-[#3AAFB9]" />
+          <Plus className="w-4 h-4 text-[#D4AF37]" />
           <span>New Investment</span>
         </button>
       </div>
@@ -74,10 +74,10 @@ export default function InvestmentsTable({
               <tr>
                 <td colSpan={7} className="py-12 text-center">
                   <div className="flex flex-col items-center gap-2">
-                    <div className="w-10 h-10 rounded-full bg-[#093A3E]/8 flex items-center justify-center">
-                      <TrendingUp className="w-5 h-5 text-[#093A3E]" />
+                    <div className="w-10 h-10 rounded-full bg-[#D4AF37]/8 flex items-center justify-center">
+                      <TrendingUp className="w-5 h-5 text-[#F2D06B]" />
                     </div>
-                    <p className="text-[13px] text-slate-500 font-semibold">No active investments</p>
+                    <p className="text-[13px] text-[#A8A49B] font-semibold">No active investments</p>
                     <p className="text-[12px] text-slate-400">Click &ldquo;New Investment&rdquo; to subscribe to a compounding package</p>
                   </div>
                 </td>
@@ -95,30 +95,30 @@ export default function InvestmentsTable({
                 const rawNextPayout = inv.next_payout_at || inv.nextPayoutAt;
 
                 return (
-                  <tr key={invId} className="hover:bg-slate-50/70 transition-colors">
+                  <tr key={invId} className="hover:bg-[#141419] transition-colors">
 
                     <td>
-                      <div className="font-bold text-[#001011] text-[13px]">{planName}</div>
+                      <div className="font-bold text-[#F5F2EA] text-[13px]">{planName}</div>
                       <div className="text-[11px] text-slate-400 font-mono mt-0.5 truncate max-w-[140px]">{invId.slice(0, 8)}…</div>
                     </td>
 
                     <td>
-                      <span className="font-extrabold text-[#001011] font-mono text-[13px]">
+                      <span className="font-extrabold text-[#F5F2EA] font-mono text-[13px]">
                         ${amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                       </span>
                     </td>
 
                     <td>
-                      <span className="text-emerald-600 font-extrabold font-mono text-[13px]">
+                      <span className="text-emerald-400 font-extrabold font-mono text-[13px]">
                         +${dailyReturn.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </span>
                       <span className="text-slate-400 text-[11px] ml-1 font-medium">/period</span>
                     </td>
 
                     <td className="w-44">
-                      <div className="flex justify-between text-[11px] text-slate-500 mb-1.5 font-medium">
+                      <div className="flex justify-between text-[11px] text-[#A8A49B] mb-1.5 font-medium">
                         <span>{completedPayouts}/{totalPayouts} payouts</span>
-                        <span className="text-[#093A3E] font-bold font-mono">{progressPct}%</span>
+                        <span className="text-[#F2D06B] font-bold font-mono">{progressPct}%</span>
                       </div>
                       <div className="hm-progress-track">
                         <div
@@ -132,7 +132,7 @@ export default function InvestmentsTable({
                       {isActive && rawNextPayout ? (
                         <LivePayoutCounter targetDate={rawNextPayout} />
                       ) : (
-                        <div className="flex items-center gap-1.5 text-[12px] text-slate-600 font-medium font-mono">
+                        <div className="flex items-center gap-1.5 text-[12px] text-[#A8A49B] font-medium font-mono">
                           <Clock className="w-3.5 h-3.5 text-slate-400" />
                           <span>{inv.nextPayout || "Completed"}</span>
                         </div>
@@ -161,7 +161,7 @@ export default function InvestmentsTable({
                       <button
                         type="button"
                         onClick={() => onSelectInvestment?.(inv)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#093A3E]/8 hover:bg-[#093A3E] hover:text-white text-[#093A3E] font-bold text-[11px] border border-[#093A3E]/20 transition-all cursor-pointer shadow-2xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D4AF37]/8 hover:bg-[#19160E] hover:text-white text-[#F2D06B] font-bold text-[11px] border border-[#D4AF37]/20 transition-all cursor-pointer shadow-2xs"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Overview</span>

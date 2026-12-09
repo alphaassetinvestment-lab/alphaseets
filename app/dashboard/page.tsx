@@ -276,14 +276,14 @@ export default function DashboardPage() {
       <div className="space-y-8">
         
         {/* Executive Terminal Banner */}
-        <div className="relative group overflow-hidden rounded-2xl border border-[#093A3E] bg-[#001011] p-6 sm:p-8 shadow-xl text-white">
+        <div className="relative group overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#0A0A0C] p-6 sm:p-8 shadow-xl text-white">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(58,175,185,0.12),transparent_70%)] pointer-events-none" />
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#093A3E]/30 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37]/30 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
           
           <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#093A3E]/60 border border-[#3AAFB9]/40 text-[#3AAFB9] text-[11px] font-bold uppercase tracking-wider backdrop-blur-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#3AAFB9]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/60 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-bold uppercase tracking-wider backdrop-blur-xs">
+                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>Crypto Custody Console · Welcome Back, {profile?.full_name || "Investor"}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
@@ -297,24 +297,24 @@ export default function DashboardPage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
               <button
                 onClick={() => fetchDashboardData()}
-                className="px-4 py-2.5 rounded-xl bg-[#093A3E] hover:bg-[#001011] text-white border border-[#3AAFB9]/40 text-xs font-bold flex items-center justify-center space-x-2 cursor-pointer shadow-xs transition-all hover:border-[#3AAFB9]"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] border border-[#D4AF37]/40 text-xs font-bold flex items-center justify-center space-x-2 cursor-pointer shadow-xs transition-all hover:border-[#D4AF37]/50"
                 title="Refresh Balances"
               >
-                <RefreshCw className="w-4 h-4 text-[#3AAFB9]" />
+                <RefreshCw className="w-4 h-4 text-[#D4AF37]" />
                 <span>Refresh Rates</span>
               </button>
 
-              <div className="bg-[#093A3E]/40 border border-[#3AAFB9]/30 p-2.5 px-4 rounded-xl flex items-center justify-between gap-3 backdrop-blur-sm">
+              <div className="bg-[#D4AF37]/40 border border-[#D4AF37]/30 p-2.5 px-4 rounded-xl flex items-center justify-between gap-3 backdrop-blur-sm">
                 <div>
                   <div className="text-[10px] uppercase font-bold text-slate-400">Referral ID</div>
-                  <div className="text-xs font-mono font-extrabold text-[#3AAFB9]">{profile?.referral_code || "ALPHA789"}</div>
+                  <div className="text-xs font-mono font-extrabold text-[#D4AF37]">{profile?.referral_code || "ALPHA789"}</div>
                 </div>
                 <button
                   onClick={copyReferral}
-                  className="bg-[#001011] hover:bg-[#093A3E] text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-[#3AAFB9]/40 cursor-pointer transition-colors shadow-2xs"
+                  className="bg-[#0A0A0C] hover:bg-[#19160E] text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-[#D4AF37]/40 cursor-pointer transition-colors shadow-2xs"
                   title="Copy Referral Link"
                 >
-                  {copiedRef ? <Check className="w-3.5 h-3.5 text-[#3AAFB9]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedRef ? <Check className="w-3.5 h-3.5 text-[#D4AF37]" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
             </div>

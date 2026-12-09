@@ -166,18 +166,18 @@ export default function CryptoDepositModal({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-[#D6D2C9] hover:bg-[#1A1A22] transition-colors cursor-pointer"
         >
           <X className="w-4.5 h-4.5" />
         </button>
 
         {/* Modal Header */}
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-[#093A3E]/10 border border-[#093A3E]/20 flex items-center justify-center text-[#093A3E]">
-            <ArrowDownRight className="w-5 h-5 text-[#3AAFB9]" />
+          <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center text-[#F2D06B]">
+            <ArrowDownRight className="w-5 h-5 text-[#D4AF37]" />
           </div>
           <div>
-            <h3 className="text-lg font-extrabold text-[#001011]">Deposit Cryptocurrency</h3>
+            <h3 className="text-lg font-extrabold text-[#F5F2EA]">Deposit Cryptocurrency</h3>
             <p className="text-xs text-slate-400">Funds are credited directly to your dedicated asset account</p>
           </div>
         </div>
@@ -200,13 +200,13 @@ export default function CryptoDepositModal({
                   }}
                   className={`p-2.5 rounded-xl border flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#093A3E] text-white border-[#093A3E] shadow-sm"
-                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                      ? "bg-[#19160E] text-white border-[#D4AF37]/30 shadow-sm"
+                      : "bg-[#111115] text-[#D6D2C9] border-[#25252E] hover:bg-[#141419]"
                   }`}
                 >
                   <CryptoCoinIcon
                     symbol={coin.symbol}
-                    className={`w-5 h-5 ${isSelected ? "text-[#3AAFB9]" : "text-slate-600"}`}
+                    className={`w-5 h-5 ${isSelected ? "text-[#D4AF37]" : "text-[#A8A49B]"}`}
                   />
                   <span className="text-[11px] font-black">{coin.symbol}</span>
                 </button>
@@ -216,10 +216,10 @@ export default function CryptoDepositModal({
         </div>
 
         {/* Deposit Address Box */}
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 space-y-3">
+        <div className="bg-[#141419] border border-[#25252E] rounded-2xl p-4 mb-5 space-y-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-700">{currentAsset?.name} ({currentAsset?.network})</span>
-            <span className="font-mono text-[11px] font-bold text-[#093A3E]">
+            <span className="font-bold text-[#D6D2C9]">{currentAsset?.name} ({currentAsset?.network})</span>
+            <span className="font-mono text-[11px] font-bold text-[#F2D06B]">
               1 {selectedSymbol} ≈ ${price.toLocaleString(undefined, { minimumFractionDigits: 2 })}
             </span>
           </div>
@@ -233,47 +233,47 @@ export default function CryptoDepositModal({
               <button
                 type="button"
                 onClick={() => setShowQr(!showQr)}
-                className="text-[10px] font-bold text-[#093A3E] hover:text-[#3AAFB9] flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-[10px] font-bold text-[#F2D06B] hover:text-[#D4AF37] flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <QrCode className="w-3.5 h-3.5" />
                 <span>{showQr ? "Hide QR Code" : "Show QR Code"}</span>
               </button>
             </div>
 
-            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
-              <span className="text-[11px] font-mono text-[#001011] font-bold flex-1 break-all select-all">
+            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#111115] border border-[#25252E]">
+              <span className="text-[11px] font-mono text-[#F5F2EA] font-bold flex-1 break-all select-all">
                 {depositAddress}
               </span>
               <div className="flex items-center gap-1 flex-shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowQr(!showQr)}
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#1A1A22] hover:bg-slate-200 text-[#D6D2C9] transition-all cursor-pointer"
                   title="Toggle QR Code"
                 >
-                  <QrCode className="w-4 h-4 text-[#093A3E]" />
+                  <QrCode className="w-4 h-4 text-[#F2D06B]" />
                 </button>
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#1A1A22] hover:bg-slate-200 text-[#D6D2C9] transition-all cursor-pointer"
                   title="Copy Address"
                 >
-                  {copiedAddress ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                  {copiedAddress ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
             {/* QR Code Container */}
             {showQr && (
-              <div className="mt-3 p-4 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center space-y-2 text-center animate-fade-in">
+              <div className="mt-3 p-4 rounded-xl bg-[#111115] border border-[#25252E] flex flex-col items-center justify-center space-y-2 text-center animate-fade-in">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(depositAddress)}`}
                   alt={`${selectedSymbol} Deposit QR Code`}
-                  className="w-36 h-36 object-contain rounded-lg border border-slate-100 p-1.5 bg-white shadow-2xs"
+                  className="w-36 h-36 object-contain rounded-lg border border-[#1E1E26] p-1.5 bg-[#111115] shadow-2xs"
                 />
-                <p className="text-[11px] text-slate-500 font-medium">
+                <p className="text-[11px] text-[#A8A49B] font-medium">
                   Scan with your wallet app to transfer {selectedSymbol} directly.
                 </p>
               </div>
@@ -282,22 +282,22 @@ export default function CryptoDepositModal({
 
           {/* Destination Tag for XRP */}
           {currentAsset?.requiresTag && (
-            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200">
-              <div className="flex items-center gap-1.5 text-amber-800 text-[11px] font-bold mb-1">
+            <div className="p-3 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30">
+              <div className="flex items-center gap-1.5 text-[#F2D06B] text-[11px] font-bold mb-1">
                 <Info className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>XRP Destination Tag Required!</span>
               </div>
-              <p className="text-[10px] text-amber-700 mb-2">
+              <p className="text-[10px] text-[#F2D06B] mb-2">
                 You must include this Destination Tag when sending XRP, or your deposit cannot be identified.
               </p>
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-white border border-amber-300">
+              <div className="flex items-center gap-2 p-2 rounded-lg bg-[#111115] border border-amber-300">
                 <span className="text-xs font-mono font-black text-amber-950 flex-1">{tagValue}</span>
                 <button
                   type="button"
                   onClick={handleCopyTag}
-                  className="p-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-800 text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer"
+                  className="p-1 rounded bg-amber-100 hover:bg-amber-200 text-[#F2D06B] text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer"
                 >
-                  {copiedTag ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedTag ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedTag ? "Copied" : "Copy Tag"}</span>
                 </button>
               </div>
@@ -321,15 +321,15 @@ export default function CryptoDepositModal({
                 value={cryptoAmount}
                 onChange={(e) => setCryptoAmount(e.target.value)}
                 placeholder={`0.00 ${selectedSymbol}`}
-                className="w-full py-2.5 pl-3 pr-20 rounded-xl border border-slate-200 font-mono text-sm font-bold text-[#001011] focus:outline-none focus:border-[#3AAFB9]"
+                className="w-full py-2.5 pl-3 pr-20 rounded-xl border border-[#25252E] font-mono text-sm font-bold text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/50"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
                 {selectedSymbol}
               </div>
             </div>
             {numAmount > 0 && (
-              <p className="text-[11px] text-slate-500 font-medium mt-1">
-                Estimated Valuation: <span className="font-bold text-[#093A3E] font-mono">≈ ${approxUsd.toFixed(2)} USD</span>
+              <p className="text-[11px] text-[#A8A49B] font-medium mt-1">
+                Estimated Valuation: <span className="font-bold text-[#F2D06B] font-mono">≈ ${approxUsd.toFixed(2)} USD</span>
               </p>
             )}
           </div>
@@ -345,7 +345,7 @@ export default function CryptoDepositModal({
               value={txHash}
               onChange={(e) => setTxHash(e.target.value)}
               placeholder="Paste transaction hash / TxID from wallet"
-              className="w-full py-2.5 px-3 rounded-xl border border-slate-200 font-mono text-xs text-[#001011] focus:outline-none focus:border-[#3AAFB9]"
+              className="w-full py-2.5 px-3 rounded-xl border border-[#25252E] font-mono text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/50"
             />
           </div>
 
@@ -355,7 +355,7 @@ export default function CryptoDepositModal({
               Deposit Screenshot / Receipt (Optional)
             </label>
             {proofPreviewUrl ? (
-              <div className="relative border border-slate-200 rounded-xl p-2 bg-slate-50 flex items-center justify-between">
+              <div className="relative border border-[#25252E] rounded-xl p-2 bg-[#141419] flex items-center justify-between">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={proofPreviewUrl} alt="Receipt preview" className="h-14 w-auto rounded object-cover" />
                 <button
@@ -364,15 +364,15 @@ export default function CryptoDepositModal({
                     setProofFile(null);
                     setProofPreviewUrl(null);
                   }}
-                  className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition-colors"
+                  className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
             ) : (
-              <label className="border-2 border-dashed border-slate-200 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-[#3AAFB9] transition-all bg-slate-50/50">
+              <label className="border-2 border-dashed border-[#25252E] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-[#D4AF37]/50 transition-all bg-[#141419]">
                 <UploadCloud className="w-6 h-6 text-slate-400 mb-1" />
-                <span className="text-xs font-bold text-slate-600">Click to upload transfer screenshot</span>
+                <span className="text-xs font-bold text-[#A8A49B]">Click to upload transfer screenshot</span>
                 <span className="text-[10px] text-slate-400">PNG, JPG, or WEBP up to 5MB</span>
                 <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
               </label>
@@ -381,7 +381,7 @@ export default function CryptoDepositModal({
 
           {/* Error Banner */}
           {error && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-400 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -391,16 +391,16 @@ export default function CryptoDepositModal({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-[#093A3E] hover:bg-[#001011] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#3AAFB9]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
                 <span>Submitting Verification...</span>
               </>
             ) : (
               <>
-                <ArrowDownRight className="w-4 h-4 text-[#3AAFB9]" />
+                <ArrowDownRight className="w-4 h-4 text-[#D4AF37]" />
                 <span>Confirm {selectedSymbol} Deposit</span>
               </>
             )}

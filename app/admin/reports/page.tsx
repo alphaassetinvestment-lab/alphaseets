@@ -68,8 +68,8 @@ export default function AdminReportsPage() {
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Financial Reports & Audit Ledger</h1>
-          <p className="text-xs text-slate-500 mt-1">Inspect all platform deposits, withdrawals, interest payouts, and referral commissions.</p>
+          <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Financial Reports & Audit Ledger</h1>
+          <p className="text-xs text-[#A8A49B] mt-1">Inspect all platform deposits, withdrawals, interest payouts, and referral commissions.</p>
         </div>
 
         <button
@@ -83,7 +83,7 @@ export default function AdminReportsPage() {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="minimal-card p-4 border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="minimal-card p-4 border-[#25252E] flex flex-col md:flex-row items-center justify-between gap-4">
         
         {/* Search input */}
         <div className="relative w-full md:w-72">
@@ -93,7 +93,7 @@ export default function AdminReportsPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search email, name or keyword..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+            className="w-full bg-[#141419] border border-[#25252E] rounded-xl pl-9 pr-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
           />
         </div>
 
@@ -104,7 +104,7 @@ export default function AdminReportsPage() {
               key={type}
               onClick={() => setFilterType(type)}
               className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold uppercase transition-all whitespace-nowrap cursor-pointer ${
-                filterType === type ? "bg-indigo-600 text-white shadow-xs" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                filterType === type ? "bg-indigo-600 text-white shadow-xs" : "bg-[#1A1A22] text-[#A8A49B] hover:bg-slate-200"
               }`}
             >
               {type.replace("_", " ")}
@@ -115,11 +115,11 @@ export default function AdminReportsPage() {
       </div>
 
       {/* Reports Table */}
-      <div className="minimal-card p-6 border-slate-200">
+      <div className="minimal-card p-6 border-[#25252E]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider">
+              <tr className="border-b border-[#25252E] text-[#A8A49B] uppercase text-[10px] tracking-wider">
                 <th className="pb-3">Investor</th>
                 <th className="pb-3">Transaction Type</th>
                 <th className="pb-3">Wallet</th>
@@ -128,7 +128,7 @@ export default function AdminReportsPage() {
                 <th className="pb-3 text-right">Date & Time</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#1E1E26]">
               {loading ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-slate-400 text-xs">
@@ -145,27 +145,27 @@ export default function AdminReportsPage() {
                 filteredTransactions.map((t) => {
                   const isPositive = Number(t.amount) >= 0;
                   return (
-                    <tr key={t.id} className="hover:bg-slate-50/80 transition-colors">
+                    <tr key={t.id} className="hover:bg-[#141419] transition-colors">
                       <td className="py-3">
-                        <div className="font-extrabold text-slate-900">{t.profiles?.full_name || "Investor"}</div>
-                        <div className="text-[11px] text-slate-500 font-mono">{t.profiles?.email}</div>
+                        <div className="font-extrabold text-[#F5F2EA]">{t.profiles?.full_name || "Investor"}</div>
+                        <div className="text-[11px] text-[#A8A49B] font-mono">{t.profiles?.email}</div>
                       </td>
                       <td className="py-3">
                         <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
-                          t.type === "deposit" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" :
-                          t.type === "withdraw" ? "bg-rose-50 text-rose-700 border border-rose-200" :
+                          t.type === "deposit" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/25" :
+                          t.type === "withdraw" ? "bg-rose-500/10 text-rose-400 border border-rose-500/25" :
                           t.type === "interest_payout" ? "bg-indigo-50 text-indigo-700 border border-indigo-200" :
-                          "bg-amber-50 text-amber-700 border border-amber-200"
+                          "bg-[#D4AF37]/10 text-[#F2D06B] border border-[#D4AF37]/30"
                         }`}>
                           {t.type?.replace("_", " ")}
                         </span>
                       </td>
-                      <td className="py-3 font-semibold uppercase text-[11px] text-slate-600">{t.wallet_type || "deposit"}</td>
-                      <td className={`py-3 font-mono font-extrabold ${isPositive ? "text-emerald-600" : "text-rose-600"}`}>
+                      <td className="py-3 font-semibold uppercase text-[11px] text-[#A8A49B]">{t.wallet_type || "deposit"}</td>
+                      <td className={`py-3 font-mono font-extrabold ${isPositive ? "text-emerald-400" : "text-rose-400"}`}>
                         {isPositive ? "+" : ""}${Number(t.amount).toFixed(2)}
                       </td>
-                      <td className="py-3 text-slate-600 max-w-xs truncate">{t.description || "-"}</td>
-                      <td className="py-3 text-right text-slate-500 text-[11px]">
+                      <td className="py-3 text-[#A8A49B] max-w-xs truncate">{t.description || "-"}</td>
+                      <td className="py-3 text-right text-[#A8A49B] text-[11px]">
                         {new Date(t.created_at).toLocaleString()}
                       </td>
                     </tr>

@@ -33,7 +33,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-zinc-600 flex flex-col font-sans relative overflow-hidden">
+    <div className="min-h-screen bg-[#0A0A0C] text-[#A8A49B] flex flex-col font-sans relative overflow-hidden">
       <Navbar />
 
       <main className="flex-1 relative z-10 pb-20">
@@ -53,20 +53,20 @@ export default function ContactPage() {
           ]}
           hudContent={
             <div className="space-y-3 py-1 text-xs font-medium">
-              <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-between">
+              <div className="p-3 rounded-xl bg-[#141419] border border-[#25252E] flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <Clock className="w-4 h-4 text-[#093A3E]" />
-                  <span className="font-extrabold text-slate-900">Current Queue SLA</span>
+                  <Clock className="w-4 h-4 text-[#F2D06B]" />
+                  <span className="font-extrabold text-[#F5F2EA]">Current Queue SLA</span>
                 </div>
-                <span className="font-mono font-extrabold text-emerald-600">~ 12 Mins</span>
+                <span className="font-mono font-extrabold text-emerald-400">~ 12 Mins</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#093A3E]/5 border border-[#3AAFB9]/30 flex items-center justify-between">
+              <div className="p-3 rounded-xl bg-[#D4AF37]/5 border border-[#D4AF37]/30 flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <ShieldCheck className="w-4 h-4 text-[#093A3E]" />
-                  <span className="font-extrabold text-[#001011]">Encrypted Communication</span>
+                  <ShieldCheck className="w-4 h-4 text-[#F2D06B]" />
+                  <span className="font-extrabold text-[#F5F2EA]">Encrypted Communication</span>
                 </div>
-                <span className="font-mono font-bold text-[#093A3E]">AES-256</span>
+                <span className="font-mono font-bold text-[#F2D06B]">AES-256</span>
               </div>
             </div>
           }
@@ -80,40 +80,40 @@ export default function ContactPage() {
             <div className="space-y-4">
               
               <div className="relative group">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-[#093A3E]/10 to-[#3AAFB9]/10 rounded-3xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
-                <div className="relative bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 flex items-center space-x-4 shadow-xl shadow-slate-900/5">
-                  <div className="w-12 h-12 rounded-xl bg-[#093A3E]/10 border border-[#093A3E]/20 text-[#093A3E] flex items-center justify-center font-bold flex-shrink-0">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-[#1A160D]/10 to-[#D4AF37]/10 rounded-3xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
+                <div className="relative bg-[#111115]/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 flex items-center space-x-4 shadow-xl shadow-slate-900/5">
+                  <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/20 text-[#F2D06B] flex items-center justify-center font-bold flex-shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-extrabold text-slate-900">Email Direct Support</h4>
-                    <p className="text-xs text-slate-500 font-mono">support@alpha-assets.com</p>
+                    <h4 className="text-sm font-extrabold text-[#F5F2EA]">Email Direct Support</h4>
+                    <p className="text-xs text-[#A8A49B] font-mono">support@alpha-assets.com</p>
                   </div>
                 </div>
               </div>
 
               <div className="relative group">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-[#093A3E]/10 to-[#3AAFB9]/10 rounded-3xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
-                <div className="relative bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 flex items-center space-x-4 shadow-xl shadow-slate-900/5">
-                  <div className="w-12 h-12 rounded-xl bg-[#3AAFB9]/15 border border-[#3AAFB9]/30 text-[#093A3E] flex items-center justify-center font-bold flex-shrink-0">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-[#1A160D]/10 to-[#D4AF37]/10 rounded-3xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
+                <div className="relative bg-[#111115]/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 flex items-center space-x-4 shadow-xl shadow-slate-900/5">
+                  <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F2D06B] flex items-center justify-center font-bold flex-shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-extrabold text-slate-900">24/7 VIP Telephone Line</h4>
-                    <p className="text-xs text-slate-500 font-mono">+1 (800) 555-ALPHA</p>
+                    <h4 className="text-sm font-extrabold text-[#F5F2EA]">24/7 VIP Telephone Line</h4>
+                    <p className="text-xs text-[#A8A49B] font-mono">+1 (800) 555-ALPHA</p>
                   </div>
                 </div>
               </div>
 
               <div className="relative group">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-[#001011]/10 to-[#093A3E]/10 rounded-3xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
-                <div className="relative bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 flex items-center space-x-4 shadow-xl shadow-slate-900/5">
-                  <div className="w-12 h-12 rounded-xl bg-[#001011]/5 border border-[#001011]/10 text-[#001011] flex items-center justify-center font-bold flex-shrink-0">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-[#0A0A0C]/10 to-[#14110B]/10 rounded-3xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
+                <div className="relative bg-[#111115]/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 flex items-center space-x-4 shadow-xl shadow-slate-900/5">
+                  <div className="w-12 h-12 rounded-xl bg-[#0A0A0C]/5 border border-[#0A0A0C]/10 text-[#F5F2EA] flex items-center justify-center font-bold flex-shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-extrabold text-slate-900">Global Corporate Office</h4>
-                    <p className="text-xs text-slate-500 font-medium">75 Wall Street, Financial District, New York, NY 10005</p>
+                    <h4 className="text-sm font-extrabold text-[#F5F2EA]">Global Corporate Office</h4>
+                    <p className="text-xs text-[#A8A49B] font-medium">75 Wall Street, Financial District, New York, NY 10005</p>
                   </div>
                 </div>
               </div>
@@ -122,70 +122,70 @@ export default function ContactPage() {
 
             {/* Right Glass Form */}
             <div className="relative group">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-[#093A3E]/15 to-[#3AAFB9]/15 rounded-3xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-[#1A160D]/15 to-[#D4AF37]/15 rounded-3xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
               
-              <div className="relative bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl p-8 shadow-xl shadow-slate-900/5">
+              <div className="relative bg-[#111115]/70 backdrop-blur-xl border border-white/80 rounded-2xl p-8 shadow-xl shadow-slate-900/5">
                 {submitted ? (
                   <div className="text-center py-12 space-y-4">
-                    <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto shadow-sm">
+                    <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 flex items-center justify-center mx-auto shadow-sm">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-black text-slate-900">Message Sent Successfully!</h3>
-                    <p className="text-xs text-slate-600 font-medium">Our support desk will respond to <strong className="font-mono text-[#093A3E]">{formData.email}</strong> within 2 hours.</p>
+                    <h3 className="text-lg font-black text-[#F5F2EA]">Message Sent Successfully!</h3>
+                    <p className="text-xs text-[#A8A49B] font-medium">Our support desk will respond to <strong className="font-mono text-[#F2D06B]">{formData.email}</strong> within 2 hours.</p>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Your Full Name</label>
+                      <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Your Full Name</label>
                       <input
                         type="text"
                         required
                         placeholder="John Doe"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 font-bold focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                        className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3.5 py-2.5 text-xs text-[#F5F2EA] font-bold focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Email Address</label>
+                      <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Email Address</label>
                       <input
                         type="email"
                         required
                         placeholder="john@example.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 font-bold focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                        className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3.5 py-2.5 text-xs text-[#F5F2EA] font-bold focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Subject</label>
+                      <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Subject</label>
                       <input
                         type="text"
                         required
                         placeholder="Deposit Inquiry"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 font-bold focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                        className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3.5 py-2.5 text-xs text-[#F5F2EA] font-bold focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Message</label>
+                      <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Message</label>
                       <textarea
                         rows={4}
                         required
                         placeholder="Describe your inquiry..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 font-medium focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                        className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3.5 py-2.5 text-xs text-[#F5F2EA] font-medium focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="minimal-btn-primary w-full py-3.5 px-4 text-xs font-extrabold flex items-center justify-center space-x-2 shadow-md shadow-[#093A3E]/15 cursor-pointer"
+                      className="minimal-btn-primary w-full py-3.5 px-4 text-xs font-extrabold flex items-center justify-center space-x-2 shadow-md shadow-[#D4AF37]/15 cursor-pointer"
                     >
                       <span>Send Support Ticket</span>
                       <Send className="w-3.5 h-3.5" />

@@ -31,9 +31,9 @@ export default function CoreValueBanner() {
   ];
 
   return (
-    <section className="bg-[#021314] border-b border-[#093A3E] py-8 sm:py-10 relative overflow-hidden text-white">
+    <section className="bg-[#0D0D11] border-b border-[#D4AF37]/30 py-8 sm:py-10 relative overflow-hidden text-white">
       {/* Subtle ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl h-24 bg-[#3AAFB9]/5 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl h-24 bg-[#D4AF37]/5 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
@@ -42,23 +42,23 @@ export default function CoreValueBanner() {
             return (
               <div
                 key={idx}
-                className="group relative bg-[#041819] hover:bg-[#062123] border border-[#093A3E] hover:border-[#3AAFB9]/60 rounded-2xl p-6 transition-all duration-300 shadow-xl flex flex-col justify-between"
+                className="group relative bg-[#111115] hover:bg-[#062123] border border-[#D4AF37]/30 hover:border-[#D4AF37]/60 rounded-2xl p-6 transition-all duration-300 shadow-xl flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#093A3E] border border-[#3AAFB9]/40 text-[#3AAFB9] flex items-center justify-center group-hover:scale-105 transition-transform">
-                      <Icon className="w-5 h-5 text-[#3AAFB9]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#19160E] border border-[#D4AF37]/40 text-[#D4AF37] flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <Icon className="w-5 h-5 text-[#D4AF37]" />
                     </div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#3AAFB9] bg-[#093A3E]/80 border border-[#3AAFB9]/40 px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37] bg-[#D4AF37]/80 border border-[#D4AF37]/40 px-2.5 py-1 rounded-full">
                       {pillar.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-black text-white group-hover:text-[#3AAFB9] transition-colors mb-1">
+                  <h3 className="text-lg font-black text-white group-hover:text-[#D4AF37] transition-colors mb-1">
                     {pillar.title}
                   </h3>
                   
-                  <div className="text-xs font-bold text-[#86cbd1] mb-2 font-mono">
+                  <div className="text-xs font-bold text-[#E5C158] mb-2 font-mono">
                     {pillar.tagline}
                   </div>
 
@@ -66,14 +66,14 @@ export default function CoreValueBanner() {
                     {pillar.desc}
                   </p>
 
-                  <p className="text-xs text-[#b5dfe3]/75 leading-relaxed font-normal">
+                  <p className="text-xs text-[#D6D2C9]/75 leading-relaxed font-normal">
                     {pillar.detail}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[#093A3E]/70 flex items-center justify-between text-[11px] font-mono text-[#86cbd1]">
+                <div className="mt-5 pt-3 border-t border-[#D4AF37]/70 flex items-center justify-between text-[11px] font-mono text-[#E5C158]">
                   <span>Core Pillar 0{idx + 1}</span>
-                  <span className="text-[#3AAFB9] font-bold group-hover:translate-x-0.5 transition-transform">
+                  <span className="text-[#D4AF37] font-bold group-hover:translate-x-0.5 transition-transform">
                     On-Chain Verified ✓
                   </span>
                 </div>

@@ -118,12 +118,12 @@ export default function InvestmentsPage() {
 
   return (
     <DashboardLayout userEmail={userEmail}>
-      <div className="space-y-8 text-[#20281f]">
+      <div className="space-y-8 text-[#F5F2EA]">
         
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#20281f]">Active Investment Portfolio</h1>
-            <p className="text-xs sm:text-sm text-[#60695b] mt-1">Track your active yield compounding packages and test ROI projections.</p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F2EA]">Active Investment Portfolio</h1>
+            <p className="text-xs sm:text-sm text-[#A8A49B] mt-1">Track your active yield compounding packages and test ROI projections.</p>
           </div>
 
           <div className="flex items-center gap-2.5 self-start sm:self-auto">
@@ -131,32 +131,32 @@ export default function InvestmentsPage() {
               type="button"
               onClick={handleManualSync}
               disabled={syncingPayouts}
-              className="px-4 py-2 rounded-[7px] border border-[#e4e7dc] bg-white hover:bg-[#fafaf5] text-[#20281f] text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-2xs transition-all hover:-translate-y-0.5 active:translate-y-0.5"
+              className="px-4 py-2 rounded-[7px] border border-[#25252E] bg-[#111115] hover:bg-[#0A0A0C] text-[#F5F2EA] text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-2xs transition-all hover:-translate-y-0.5 active:translate-y-0.5"
             >
-              <Sparkles className={`w-3.5 h-3.5 text-[#86a951] ${syncingPayouts ? "animate-spin" : ""}`} />
+              <Sparkles className={`w-3.5 h-3.5 text-[#D4AF37] ${syncingPayouts ? "animate-spin" : ""}`} />
               <span>{syncingPayouts ? "Syncing..." : "Sync Due Payouts"}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setIsInvestOpen(true)}
-              className="min-h-[42px] px-5 rounded-[7px] bg-[#20281f] hover:bg-[#343e32] text-white text-xs font-bold flex items-center space-x-2 cursor-pointer shadow-xs transition-all hover:-translate-y-0.5 active:translate-y-0.5"
+              className="min-h-[42px] px-5 rounded-[7px] bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-xs font-bold flex items-center space-x-2 cursor-pointer shadow-xs transition-all hover:-translate-y-0.5 active:translate-y-0.5"
             >
-              <Plus className="w-4 h-4 text-[#d1f18b]" />
+              <Plus className="w-4 h-4 text-[#F2D06B]" />
               <span>Invest In New Package</span>
             </button>
           </div>
         </div>
 
         {/* ROI Profit Simulator Card */}
-        <div className="bg-white border border-[#e4e7dc] rounded-[10px] p-6 shadow-2xs space-y-6">
+        <div className="bg-[#111115] border border-[#25252E] rounded-[10px] p-6 shadow-2xs space-y-6">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[#20281f] flex items-center space-x-2">
-              <Calculator className="w-4 h-4 text-[#86a951]" />
+            <h3 className="text-sm font-bold text-[#F5F2EA] flex items-center space-x-2">
+              <Calculator className="w-4 h-4 text-[#D4AF37]" />
               <span>Interactive ROI Profit Projection Simulator</span>
             </h3>
-            <span className="text-[11px] font-semibold text-[#627446] bg-[#f4f7ec] px-3 py-1 rounded-full border border-[#dfe6d2] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#86a951] animate-pulse" />
+            <span className="text-[11px] font-semibold text-[#627446] bg-[#141419] px-3 py-1 rounded-full border border-[#25252E] flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
               Live Compound Yields
             </span>
           </div>
@@ -164,11 +164,11 @@ export default function InvestmentsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-4 md:col-span-1">
               <div>
-                <label className="block text-xs font-bold text-[#20281f] uppercase tracking-wider mb-1">Select Investment Tier</label>
+                <label className="block text-xs font-bold text-[#F5F2EA] uppercase tracking-wider mb-1">Select Investment Tier</label>
                 <select
                   value={selectedPlanId}
                   onChange={(e) => setSelectedPlanId(e.target.value)}
-                  className="w-full bg-[#fafaf5] border border-[#e4e7dc] rounded-[8px] px-3 py-2 text-xs font-semibold text-[#20281f] focus:outline-hidden focus:border-[#20281f]"
+                  className="w-full bg-[#0A0A0C] border border-[#25252E] rounded-[8px] px-3 py-2 text-xs font-semibold text-[#F5F2EA] focus:outline-hidden focus:border-[#D4AF37]"
                 >
                   {availablePlans.map((p) => (
                     <option key={p.id} value={p.id}>{p.name} ({p.interest_rate}% ROI)</option>
@@ -177,7 +177,7 @@ export default function InvestmentsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#20281f] uppercase tracking-wider mb-1">Enter Capital Amount ($)</label>
+                <label className="block text-xs font-bold text-[#F5F2EA] uppercase tracking-wider mb-1">Enter Capital Amount ($)</label>
                 <input
                   type="number"
                   step="50"
@@ -185,34 +185,34 @@ export default function InvestmentsPage() {
                   max={activeSimPlan?.max_amount || 20000000}
                   value={simAmount}
                   onChange={(e) => setSimAmount(Number(e.target.value))}
-                  className="w-full bg-[#fafaf5] border border-[#e4e7dc] rounded-[8px] px-3 py-2 text-xs font-mono font-bold text-[#20281f] focus:outline-hidden focus:border-[#20281f]"
+                  className="w-full bg-[#0A0A0C] border border-[#25252E] rounded-[8px] px-3 py-2 text-xs font-mono font-bold text-[#F5F2EA] focus:outline-hidden focus:border-[#D4AF37]"
                 />
               </div>
             </div>
 
             <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-[#e3f2c9]/30 border border-[#c4ee70] rounded-[8px] p-4 flex flex-col justify-between">
-                <div className="text-[10px] font-bold text-[#476b1b] uppercase">Estimated Yield / Period</div>
-                <div className="text-xl font-mono font-bold text-[#476b1b] mt-1">
+              <div className="bg-[#D4AF37]/15/30 border border-[#F2D06B] rounded-[8px] p-4 flex flex-col justify-between">
+                <div className="text-[10px] font-bold text-[#F2D06B] uppercase">Estimated Yield / Period</div>
+                <div className="text-xl font-mono font-bold text-[#F2D06B] mt-1">
                   +${simDailyYield.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
-                <div className="text-[9px] text-[#7d8573] mt-1 font-mono">{activeSimPlan.interest_rate}% ROI / Payout</div>
+                <div className="text-[9px] text-[#6F6C65] mt-1 font-mono">{activeSimPlan.interest_rate}% ROI / Payout</div>
               </div>
 
-              <div className="bg-[#fafaf5] border border-[#e4e7dc] rounded-[8px] p-4 flex flex-col justify-between">
-                <div className="text-[10px] font-bold text-[#7d8573] uppercase">Total Net Profit</div>
-                <div className="text-xl font-mono font-bold text-[#20281f] mt-1">
+              <div className="bg-[#0A0A0C] border border-[#25252E] rounded-[8px] p-4 flex flex-col justify-between">
+                <div className="text-[10px] font-bold text-[#6F6C65] uppercase">Total Net Profit</div>
+                <div className="text-xl font-mono font-bold text-[#F5F2EA] mt-1">
                   +${simTotalNetProfit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
-                <div className="text-[9px] text-[#7d8573] mt-1 font-mono">Over {activeSimPlan.repeat_time} Payout Periods</div>
+                <div className="text-[9px] text-[#6F6C65] mt-1 font-mono">Over {activeSimPlan.repeat_time} Payout Periods</div>
               </div>
 
-              <div className="bg-[#fafaf5] border border-[#e4e7dc] rounded-[8px] p-4 flex flex-col justify-between">
-                <div className="text-[10px] font-bold text-[#7d8573] uppercase">Total Return (Principal + Profit)</div>
-                <div className="text-xl font-mono font-bold text-[#20281f] mt-1">
+              <div className="bg-[#0A0A0C] border border-[#25252E] rounded-[8px] p-4 flex flex-col justify-between">
+                <div className="text-[10px] font-bold text-[#6F6C65] uppercase">Total Return (Principal + Profit)</div>
+                <div className="text-xl font-mono font-bold text-[#F5F2EA] mt-1">
                   ${simTotalReturn.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
-                <div className="text-[9px] text-[#7d8573] mt-1 font-mono">Full Liquidity Unlocked</div>
+                <div className="text-[9px] text-[#6F6C65] mt-1 font-mono">Full Liquidity Unlocked</div>
               </div>
             </div>
           </div>

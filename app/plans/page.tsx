@@ -6,7 +6,7 @@ import AiCryptoManagementSection from "@/components/landing/AiCryptoManagementSe
 
 export default function PlansPage() {
   return (
-    <div className="min-h-screen bg-[#fafaf5] text-[#20281f] flex flex-col font-sans selection:bg-[#d1f18b] selection:text-[#20281f]">
+    <div className="min-h-screen bg-[#0A0A0C] text-[#F5F2EA] flex flex-col font-sans selection:bg-[#D4AF37] selection:text-[#F5F2EA]">
       <Navbar />
 
       <main className="flex-1">

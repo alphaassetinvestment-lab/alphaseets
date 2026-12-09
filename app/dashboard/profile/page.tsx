@@ -207,22 +207,22 @@ export default function ProfilePage() {
       <div className="space-y-6 max-w-4xl">
         <SettingsNavTabs />
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Profile Settings</h1>
-          <p className="text-xs text-slate-500 mt-1">Manage your account information and security credentials.</p>
+          <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Profile Settings</h1>
+          <p className="text-xs text-[#A8A49B] mt-1">Manage your account information and security credentials.</p>
         </div>
 
         {/* Profile Info Form */}
-        <div className="minimal-card p-6 border-slate-200 space-y-6">
-          <h3 className="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
-            <User className="w-4 h-4 text-[#093A3E]" />
+        <div className="minimal-card p-6 border-[#25252E] space-y-6">
+          <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+            <User className="w-4 h-4 text-[#F2D06B]" />
             <span>Personal Information</span>
           </h3>
 
           {profileMsg && (
             <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-              profileMsg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-700"
+              profileMsg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
             }`}>
-              {profileMsg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
+              {profileMsg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
               <span>{profileMsg.text}</span>
             </div>
           )}
@@ -230,40 +230,40 @@ export default function ProfilePage() {
           <form onSubmit={handleUpdateProfile} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Email Address</label>
+                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Email Address</label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                   <input
                     type="email"
                     disabled
                     value={userEmail}
-                    className="w-full bg-slate-100 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-500 cursor-not-allowed font-semibold"
+                    className="w-full bg-[#1A1A22] border border-[#25252E] rounded-xl pl-9 pr-3 py-2 text-xs text-[#A8A49B] cursor-not-allowed font-semibold"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Username</label>
+                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Username</label>
                 <input
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Full Name</label>
+                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Full Name</label>
                 <input
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Phone Number</label>
+                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Phone Number</label>
                 <div className="relative">
                   <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                   <input
@@ -271,7 +271,7 @@ export default function ProfilePage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+1 (555) 000-0000"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl pl-9 pr-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                   />
                 </div>
               </div>
@@ -280,7 +280,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#093A3E] hover:bg-[#001011] transition-all cursor-pointer shadow-md shadow-[#093A3E]/15"
+              className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#19160E] hover:bg-[#0A0A0C] transition-all cursor-pointer shadow-md shadow-[#D4AF37]/15"
             >
               {saving ? "Saving Changes..." : "Save Profile Details"}
             </button>
@@ -288,19 +288,19 @@ export default function ProfilePage() {
         </div>
 
         {/* Payout Destination & Wallet QR Code Form */}
-        <div className="minimal-card p-6 border-slate-200 space-y-6">
+        <div className="minimal-card p-6 border-[#25252E] space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
-                <QrCode className="w-4 h-4 text-[#093A3E]" />
+              <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+                <QrCode className="w-4 h-4 text-[#F2D06B]" />
                 <span>Payout Destination & Wallet QR Code</span>
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-[#A8A49B] mt-1">
                 Upload your personal payment QR code to enable fast, error-free payouts directly to your wallet.
               </p>
             </div>
             {payoutQrCodeUrl && (
-              <span className="self-start sm:self-auto px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
+              <span className="self-start sm:self-auto px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 QR Verified Active
               </span>
@@ -309,9 +309,9 @@ export default function ProfilePage() {
 
           {payoutMsg && (
             <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-              payoutMsg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-700"
+              payoutMsg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
             }`}>
-              {payoutMsg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
+              {payoutMsg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
               <span>{payoutMsg.text}</span>
             </div>
           )}
@@ -319,13 +319,13 @@ export default function ProfilePage() {
           <form onSubmit={handleUpdatePayoutSettings} className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">
                   Default Payout Method
                 </label>
                 <select
                   value={payoutMethod}
                   onChange={(e) => setPayoutMethod(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9] font-medium"
+                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37] font-medium"
                 >
                   <option value="USDT (TRC-20)">USDT (TRC-20 - Tron Network)</option>
                   <option value="Bitcoin (BTC)">Bitcoin (BTC Network)</option>
@@ -338,7 +338,7 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">
                   Destination Wallet Address / Account Details <span className="text-slate-400 font-normal normal-case">(Optional with QR Code)</span>
                 </label>
                 <input
@@ -346,20 +346,20 @@ export default function ProfilePage() {
                   value={payoutAddress}
                   onChange={(e) => setPayoutAddress(e.target.value)}
                   placeholder="Optional: leave blank if using QR code"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 font-mono focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] font-mono focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                 />
               </div>
             </div>
 
             {/* QR Code Upload / Preview Container */}
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-2">
                 Personal Payout QR Code
               </label>
 
               {qrPreviewUrl ? (
-                <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <div className="relative group w-36 h-36 rounded-xl bg-white p-2 border border-slate-200 shadow-sm flex items-center justify-center flex-shrink-0">
+                <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-[#141419] border border-[#25252E]">
+                  <div className="relative group w-36 h-36 rounded-xl bg-[#111115] p-2 border border-[#25252E] shadow-sm flex items-center justify-center flex-shrink-0">
                     <img
                       src={qrPreviewUrl}
                       alt="Payout QR Code"
@@ -376,13 +376,13 @@ export default function ProfilePage() {
                   </div>
 
                   <div className="space-y-2 text-center sm:text-left flex-1">
-                    <div className="text-xs font-bold text-slate-900">QR Code Attached</div>
-                    <p className="text-[11px] text-slate-500">
+                    <div className="text-xs font-bold text-[#F5F2EA]">QR Code Attached</div>
+                    <p className="text-[11px] text-[#A8A49B]">
                       This QR code will be presented automatically whenever you request a withdrawal or payment.
                     </p>
                     <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
-                      <label className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all cursor-pointer shadow-xs inline-flex items-center gap-1.5">
-                        <UploadCloud className="w-3.5 h-3.5 text-[#093A3E]" />
+                      <label className="px-3 py-1.5 rounded-lg bg-[#111115] border border-[#25252E] hover:bg-[#141419] text-[#D6D2C9] text-xs font-bold transition-all cursor-pointer shadow-xs inline-flex items-center gap-1.5">
+                        <UploadCloud className="w-3.5 h-3.5 text-[#F2D06B]" />
                         <span>Replace QR</span>
                         <input
                           type="file"
@@ -395,7 +395,7 @@ export default function ProfilePage() {
                       <button
                         type="button"
                         onClick={handleRemoveQr}
-                        className="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-all cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/25 hover:bg-rose-100 text-rose-400 text-xs font-bold transition-all cursor-pointer shadow-xs inline-flex items-center gap-1.5"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>Remove</span>
@@ -404,11 +404,11 @@ export default function ProfilePage() {
                   </div>
                 </div>
               ) : (
-                <label className="border-2 border-dashed border-slate-300 hover:border-[#093A3E] rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-50/60 hover:bg-[#093A3E]/5 group">
-                  <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 group-hover:border-[#093A3E]/30 flex items-center justify-center text-slate-400 group-hover:text-[#093A3E] shadow-xs mb-3 transition-colors">
+                <label className="border-2 border-dashed border-[#32323E] hover:border-[#D4AF37]/30 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-all bg-[#141419] hover:bg-[#D4AF37]/5 group">
+                  <div className="w-12 h-12 rounded-xl bg-[#111115] border border-[#25252E] group-hover:border-[#D4AF37]/30 flex items-center justify-center text-slate-400 group-hover:text-[#F2D06B] shadow-xs mb-3 transition-colors">
                     <UploadCloud className="w-6 h-6" />
                   </div>
-                  <div className="text-xs font-bold text-slate-700 group-hover:text-[#093A3E]">
+                  <div className="text-xs font-bold text-[#D6D2C9] group-hover:text-[#F2D06B]">
                     Click to upload your Payout QR code
                   </div>
                   <div className="text-[11px] text-slate-400 mt-1">
@@ -427,7 +427,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={savingPayout}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#093A3E] hover:bg-[#001011] transition-all cursor-pointer shadow-md shadow-[#093A3E]/15 flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#19160E] hover:bg-[#0A0A0C] transition-all cursor-pointer shadow-md shadow-[#D4AF37]/15 flex items-center gap-2"
             >
               {savingPayout ? "Saving Payout Details..." : "Save Payout Settings"}
             </button>
@@ -435,47 +435,47 @@ export default function ProfilePage() {
         </div>
 
         {/* Change Password Form */}
-        <div className="minimal-card p-6 border-slate-200 space-y-6">
-          <h3 className="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
-            <Lock className="w-4 h-4 text-[#093A3E]" />
+        <div className="minimal-card p-6 border-[#25252E] space-y-6">
+          <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+            <Lock className="w-4 h-4 text-[#F2D06B]" />
             <span>Change Password</span>
           </h3>
 
           {passwordMsg && (
             <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-              passwordMsg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-700"
+              passwordMsg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
             }`}>
-              {passwordMsg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
+              {passwordMsg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
               <span>{passwordMsg.text}</span>
             </div>
           )}
 
           <form onSubmit={handleUpdatePassword} className="space-y-4 max-w-md">
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">New Password</label>
+              <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">New Password</label>
               <input
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimum 6 characters"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Confirm New Password</label>
+              <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Confirm New Password</label>
               <input
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter new password"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
               />
             </div>
 
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#093A3E] hover:bg-[#001011] transition-all cursor-pointer shadow-md shadow-[#093A3E]/15"
+              className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#19160E] hover:bg-[#0A0A0C] transition-all cursor-pointer shadow-md shadow-[#D4AF37]/15"
             >
               Update Password
             </button>
@@ -485,22 +485,22 @@ export default function ProfilePage() {
         {/* QR Code Full View Modal */}
         {isViewingQrModal && qrPreviewUrl && (
           <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-sm space-y-4 shadow-2xl relative">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 w-full max-w-sm space-y-4 shadow-2xl relative">
+              <div className="flex items-center justify-between border-b border-[#1E1E26] pb-3">
                 <div className="flex items-center gap-2">
-                  <QrCode className="w-4 h-4 text-[#093A3E]" />
-                  <span className="text-sm font-extrabold text-slate-900">Personal Payout QR</span>
+                  <QrCode className="w-4 h-4 text-[#F2D06B]" />
+                  <span className="text-sm font-extrabold text-[#F5F2EA]">Personal Payout QR</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsViewingQrModal(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                  className="p-1 rounded-lg text-slate-400 hover:text-[#D6D2C9] hover:bg-[#1A1A22]"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-center">
+              <div className="p-4 bg-[#141419] border border-[#25252E] rounded-xl flex items-center justify-center">
                 <img
                   src={qrPreviewUrl}
                   alt="Full Payout QR"
@@ -509,9 +509,9 @@ export default function ProfilePage() {
               </div>
 
               <div className="text-center space-y-1">
-                <div className="text-xs font-bold text-slate-900">{payoutMethod}</div>
+                <div className="text-xs font-bold text-[#F5F2EA]">{payoutMethod}</div>
                 {payoutAddress && (
-                  <div className="text-[11px] font-mono text-slate-500 break-all bg-slate-100 p-2 rounded-lg">
+                  <div className="text-[11px] font-mono text-[#A8A49B] break-all bg-[#1A1A22] p-2 rounded-lg">
                     {payoutAddress}
                   </div>
                 )}
@@ -520,7 +520,7 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setIsViewingQrModal(false)}
-                className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#1A1A22] hover:bg-slate-200 text-[#D6D2C9] text-xs font-bold transition-colors cursor-pointer"
               >
                 Close Preview
               </button>

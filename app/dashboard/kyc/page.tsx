@@ -142,18 +142,18 @@ export default function KycPage() {
       <div className="space-y-6 max-w-4xl">
         <SettingsNavTabs />
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">KYC Verification</h1>
-          <p className="text-xs text-slate-500 mt-1">Submit official identification documents to verify your investor account.</p>
+          <h1 className="text-2xl font-extrabold text-[#F5F2EA]">KYC Verification</h1>
+          <p className="text-xs text-[#A8A49B] mt-1">Submit official identification documents to verify your investor account.</p>
         </div>
 
         {/* Status Card */}
-        <div className="minimal-card p-6 border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="minimal-card p-6 border-[#25252E] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
             <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-              currentStatus === "approved" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" :
-              currentStatus === "pending" ? "bg-amber-50 text-amber-700 border border-amber-200" :
-              currentStatus === "rejected" ? "bg-rose-50 text-rose-700 border border-rose-200" :
-              "bg-slate-100 text-slate-500 border border-slate-200"
+              currentStatus === "approved" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/25" :
+              currentStatus === "pending" ? "bg-[#D4AF37]/10 text-[#F2D06B] border border-[#D4AF37]/30" :
+              currentStatus === "rejected" ? "bg-rose-500/10 text-rose-400 border border-rose-500/25" :
+              "bg-[#1A1A22] text-[#A8A49B] border border-[#25252E]"
             }`}>
               {currentStatus === "approved" ? <CheckCircle2 className="w-6 h-6" /> :
                currentStatus === "pending" ? <Clock className="w-6 h-6" /> :
@@ -161,12 +161,12 @@ export default function KycPage() {
                <ShieldCheck className="w-6 h-6" />}
             </div>
             <div>
-              <div className="text-xs text-slate-500 font-bold uppercase tracking-wider">Verification Status</div>
-              <div className="text-lg font-extrabold text-slate-900 uppercase mt-0.5">{currentStatus}</div>
+              <div className="text-xs text-[#A8A49B] font-bold uppercase tracking-wider">Verification Status</div>
+              <div className="text-lg font-extrabold text-[#F5F2EA] uppercase mt-0.5">{currentStatus}</div>
             </div>
           </div>
 
-          <div className="text-xs text-slate-600 font-medium max-w-xs">
+          <div className="text-xs text-[#A8A49B] font-medium max-w-xs">
             {currentStatus === "approved" && "Your account is fully verified. You have full access to high-volume withdrawals."}
             {currentStatus === "pending" && "Your submission is under review by compliance. Approvals usually take 1-12 hours."}
             {currentStatus === "rejected" && `Submission rejected: ${latestRequest?.admin_feedback || "Please re-upload clearer document copies."}`}
@@ -176,17 +176,17 @@ export default function KycPage() {
 
         {/* Document Submission Form */}
         {(currentStatus === "unverified" || currentStatus === "rejected") && (
-          <div className="minimal-card p-6 border-slate-200 space-y-6">
-            <h3 className="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
-              <Upload className="w-4 h-4 text-[#093A3E]" />
+          <div className="minimal-card p-6 border-[#25252E] space-y-6">
+            <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+              <Upload className="w-4 h-4 text-[#F2D06B]" />
               <span>Submit Verification Documents</span>
             </h3>
 
             {msg && (
               <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-                msg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-700"
+                msg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
               }`}>
-                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
+                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
                 <span>{msg.text}</span>
               </div>
             )}
@@ -194,11 +194,11 @@ export default function KycPage() {
             <form onSubmit={handleSubmitKyc} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Document Type</label>
+                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Document Type</label>
                   <select
                     value={docType}
                     onChange={(e) => setDocType(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9] font-bold"
+                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37] font-bold"
                   >
                     <option value="National ID">National ID Card</option>
                     <option value="Passport">International Passport</option>
@@ -207,50 +207,50 @@ export default function KycPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Document / ID Number</label>
+                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Document / ID Number</label>
                   <input
                     type="text"
                     value={docNumber}
                     onChange={(e) => setDocNumber(e.target.value)}
                     placeholder="e.g. A12345678"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Document Front Image</label>
+                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Document Front Image</label>
                   <div className="space-y-1.5">
                     <input
                       type="file"
                       accept="image/*"
                       onChange={(e) => setFrontFile(e.target.files?.[0] || null)}
-                      className="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#093A3E]/10 file:text-[#093A3E] hover:file:bg-[#093A3E]/20"
+                      className="block w-full text-xs text-[#A8A49B] file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#D4AF37]/10 file:text-[#F2D06B] hover:file:bg-[#D4AF37]/20"
                     />
                     <input
                       type="text"
                       value={docFrontUrl}
                       onChange={(e) => setDocFrontUrl(e.target.value)}
                       placeholder="Or paste front image URL..."
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                      className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-1.5 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Document Back Image (Optional)</label>
+                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Document Back Image (Optional)</label>
                   <div className="space-y-1.5">
                     <input
                       type="file"
                       accept="image/*"
                       onChange={(e) => setBackFile(e.target.files?.[0] || null)}
-                      className="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#093A3E]/10 file:text-[#093A3E] hover:file:bg-[#093A3E]/20"
+                      className="block w-full text-xs text-[#A8A49B] file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#D4AF37]/10 file:text-[#F2D06B] hover:file:bg-[#D4AF37]/20"
                     />
                     <input
                       type="text"
                       value={docBackUrl}
                       onChange={(e) => setDocBackUrl(e.target.value)}
                       placeholder="Or paste back image URL..."
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-[#093A3E] focus:ring-1 focus:ring-[#3AAFB9]"
+                      className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-1.5 text-xs text-[#F5F2EA] focus:outline-none focus:border-[#D4AF37]/30 focus:ring-1 focus:ring-[#D4AF37]"
                     />
                   </div>
                 </div>
@@ -260,7 +260,7 @@ export default function KycPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#093A3E] hover:bg-[#001011] transition-all cursor-pointer shadow-md shadow-[#093A3E]/15"
+                className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#19160E] hover:bg-[#0A0A0C] transition-all cursor-pointer shadow-md shadow-[#D4AF37]/15"
               >
                 {submitting ? "Submitting Documents..." : "Submit Documents for Verification"}
               </button>
@@ -269,16 +269,16 @@ export default function KycPage() {
         )}
 
         {/* KYC History Table */}
-        <div className="minimal-card p-6 border-slate-200">
-          <h3 className="text-sm font-extrabold text-slate-900 mb-4 flex items-center space-x-2">
-            <FileText className="w-4 h-4 text-[#093A3E]" />
+        <div className="minimal-card p-6 border-[#25252E]">
+          <h3 className="text-sm font-extrabold text-[#F5F2EA] mb-4 flex items-center space-x-2">
+            <FileText className="w-4 h-4 text-[#F2D06B]" />
             <span>Submission Log</span>
           </h3>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider">
+                <tr className="border-b border-[#25252E] text-[#A8A49B] uppercase text-[10px] tracking-wider">
                   <th className="pb-3">Doc Type</th>
                   <th className="pb-3">Doc ID</th>
                   <th className="pb-3">Status</th>
@@ -286,7 +286,7 @@ export default function KycPage() {
                   <th className="pb-3">Submitted Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#1E1E26]">
                 {kycRequests.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="py-8 text-center text-slate-400 text-xs font-medium">
@@ -295,20 +295,20 @@ export default function KycPage() {
                   </tr>
                 ) : (
                   kycRequests.map((req) => (
-                    <tr key={req.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-3 font-extrabold text-slate-900">{req.document_type}</td>
-                      <td className="py-3 font-mono text-slate-700">{req.document_number || "-"}</td>
+                    <tr key={req.id} className="hover:bg-[#141419] transition-colors">
+                      <td className="py-3 font-extrabold text-[#F5F2EA]">{req.document_type}</td>
+                      <td className="py-3 font-mono text-[#D6D2C9]">{req.document_number || "-"}</td>
                       <td className="py-3">
                         <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
-                          req.status === "approved" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" :
-                          req.status === "rejected" ? "bg-rose-50 text-rose-700 border border-rose-200" :
-                          "bg-amber-50 text-amber-700 border border-amber-200"
+                          req.status === "approved" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/25" :
+                          req.status === "rejected" ? "bg-rose-500/10 text-rose-400 border border-rose-500/25" :
+                          "bg-[#D4AF37]/10 text-[#F2D06B] border border-[#D4AF37]/30"
                         }`}>
                           {req.status}
                         </span>
                       </td>
-                      <td className="py-3 text-slate-500 text-[11px]">{req.admin_feedback || "-"}</td>
-                      <td className="py-3 text-slate-500 text-[11px]">{new Date(req.submitted_at).toLocaleDateString()}</td>
+                      <td className="py-3 text-[#A8A49B] text-[11px]">{req.admin_feedback || "-"}</td>
+                      <td className="py-3 text-[#A8A49B] text-[11px]">{new Date(req.submitted_at).toLocaleDateString()}</td>
                     </tr>
                   ))
                 )}

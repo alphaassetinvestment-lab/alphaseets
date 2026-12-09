@@ -1,23 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, Roboto_Slab } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const robotoSlab = Roboto_Slab({
-  variable: "--font-roboto-slab",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Alpha@ssets — Non-Custodial AI Risk Protection & Escrow Protocol",
+  title: "AlphaAssets — Private AI Risk Protection & Escrow Protocol",
   description: "Automated AI risk management that converts your crypto assets to stablecoins during market downturns and re-enters on recovery. Non-custodial 24/7 protection powered by smart contract escrow.",
 };
 
@@ -28,11 +14,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${robotoSlab.variable} h-full`}
+      className="h-full dark"
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body
-        className="min-h-full flex flex-col font-sans antialiased text-zinc-100 bg-[#001011]"
+        className="min-h-full flex flex-col font-sans antialiased text-[#F5F2EA] bg-[#0A0A0C]"
         suppressHydrationWarning
       >
         <LanguageProvider>

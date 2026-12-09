@@ -45,7 +45,7 @@ export default function FaqPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-zinc-600 flex flex-col font-sans relative overflow-hidden">
+    <div className="min-h-screen bg-[#0A0A0C] text-[#A8A49B] flex flex-col font-sans relative overflow-hidden">
       <Navbar />
 
       <main className="flex-1 relative z-10 pb-20">
@@ -65,13 +65,13 @@ export default function FaqPage() {
           ]}
           hudContent={
             <div className="space-y-3 py-1 text-xs font-medium">
-              <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-between">
-                <span className="text-slate-500">Knowledge Index</span>
-                <span className="font-mono font-extrabold text-[#093A3E]">Updated Daily</span>
+              <div className="p-3 rounded-xl bg-[#141419] border border-[#25252E] flex items-center justify-between">
+                <span className="text-[#A8A49B]">Knowledge Index</span>
+                <span className="font-mono font-extrabold text-[#F2D06B]">Updated Daily</span>
               </div>
-              <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-center justify-between">
+              <div className="p-3 rounded-xl bg-emerald-500/10/80 border border-emerald-500/25 flex items-center justify-between">
                 <span className="text-emerald-900">Support Desk Status</span>
-                <span className="font-extrabold text-emerald-600 flex items-center space-x-1">
+                <span className="font-extrabold text-emerald-400 flex items-center space-x-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span>Online 24/7</span>
                 </span>
@@ -84,15 +84,15 @@ export default function FaqPage() {
           
           {/* Glass Search Bar */}
           <div className="relative max-w-xl mx-auto mb-10 group">
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-[#093A3E]/15 to-[#3AAFB9]/15 rounded-2xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
-            <div className="relative flex items-center bg-white/80 backdrop-blur-xl border border-white/90 rounded-2xl shadow-xl">
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-[#1A160D]/15 to-[#D4AF37]/15 rounded-2xl blur-md opacity-60 group-hover:opacity-100 transition duration-500" />
+            <div className="relative flex items-center bg-[#111115]/80 backdrop-blur-xl border border-white/90 rounded-2xl shadow-xl">
               <Search className="w-4 h-4 text-slate-400 absolute left-4" />
               <input
                 type="text"
                 placeholder="Search questions or keywords..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3.5 text-xs font-bold text-slate-900 focus:outline-none placeholder-slate-400 bg-transparent"
+                className="w-full pl-11 pr-4 py-3.5 text-xs font-bold text-[#F5F2EA] focus:outline-none placeholder-slate-400 bg-transparent"
               />
             </div>
           </div>
@@ -101,22 +101,22 @@ export default function FaqPage() {
           <div className="space-y-4">
             {filteredFaqs.map((faq, idx) => (
               <div key={idx} className="relative group">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-[#093A3E]/10 to-[#3AAFB9]/10 rounded-3xl blur-md opacity-40 group-hover:opacity-100 transition duration-500" />
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-[#1A160D]/10 to-[#D4AF37]/10 rounded-3xl blur-md opacity-40 group-hover:opacity-100 transition duration-500" />
                 
-                <div className="relative bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 shadow-xl shadow-slate-900/5 transition-all">
+                <div className="relative bg-[#111115]/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 shadow-xl shadow-slate-900/5 transition-all">
                   <div className="flex items-center justify-between cursor-pointer" onClick={() => setOpenIndex(openIndex === idx ? null : idx)}>
                     <div className="space-y-1">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#093A3E]/8 border border-[#093A3E]/15 text-[#093A3E] text-[10px] font-extrabold uppercase tracking-wider backdrop-blur-xs">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D4AF37]/8 border border-[#D4AF37]/15 text-[#F2D06B] text-[10px] font-extrabold uppercase tracking-wider backdrop-blur-xs">
                         {faq.category}
                       </span>
-                      <h3 className="text-base font-extrabold text-slate-900 flex items-center space-x-2">
+                      <h3 className="text-base font-extrabold text-[#F5F2EA] flex items-center space-x-2">
                         <span>{faq.q}</span>
                       </h3>
                     </div>
-                    <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${openIndex === idx ? "rotate-180 text-[#093A3E]" : ""}`} />
+                    <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${openIndex === idx ? "rotate-180 text-[#F2D06B]" : ""}`} />
                   </div>
                   {(openIndex === idx || query.length > 0) && (
-                    <p className="text-xs text-slate-600 font-medium pt-3 border-t border-slate-200/80 mt-3 leading-relaxed">
+                    <p className="text-xs text-[#A8A49B] font-medium pt-3 border-t border-[#25252E] mt-3 leading-relaxed">
                       {faq.a}
                     </p>
                   )}

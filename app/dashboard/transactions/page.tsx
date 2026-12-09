@@ -34,12 +34,12 @@ export default function TransactionsPage() {
 
   return (
     <DashboardLayout userEmail={userEmail}>
-      <div className="space-y-6 text-[#20281f]">
+      <div className="space-y-6 text-[#F5F2EA]">
         
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#20281f]">Transaction Ledger</h1>
-            <p className="text-xs sm:text-sm text-[#60695b] mt-1">Immutable ledger log for deposits, yields, withdrawals, and referral payouts.</p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F2EA]">Transaction Ledger</h1>
+            <p className="text-xs sm:text-sm text-[#A8A49B] mt-1">Immutable ledger log for deposits, yields, withdrawals, and referral payouts.</p>
           </div>
 
           {/* Filter Pills */}
@@ -51,8 +51,8 @@ export default function TransactionsPage() {
                 onClick={() => setFilterType(type)}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                   filterType === type
-                    ? "bg-[#20281f] text-white shadow-2xs"
-                    : "bg-[#fafaf5] border border-[#e4e7dc] text-[#60695b] hover:text-[#20281f] hover:bg-[#e4e7dc]/50"
+                    ? "bg-[#14110B] text-white shadow-2xs"
+                    : "bg-[#0A0A0C] border border-[#25252E] text-[#A8A49B] hover:text-[#F5F2EA] hover:bg-[#1C1C24]/50"
                 }`}
               >
                 {type}
@@ -62,11 +62,11 @@ export default function TransactionsPage() {
         </div>
 
         {/* Transactions Table */}
-        <div className="bg-white border border-[#e4e7dc] rounded-[10px] p-6 shadow-2xs">
+        <div className="bg-[#111115] border border-[#25252E] rounded-[10px] p-6 shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#e4e7dc] text-[#7d8573] uppercase text-[10px] font-mono tracking-wider">
+                <tr className="border-b border-[#25252E] text-[#6F6C65] uppercase text-[10px] font-mono tracking-wider">
                   <th className="pb-3">Type</th>
                   <th className="pb-3">Amount</th>
                   <th className="pb-3">Description</th>
@@ -75,10 +75,10 @@ export default function TransactionsPage() {
                   <th className="pb-3 text-right">Receipt</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f0f2eb]">
+              <tbody className="divide-y divide-[#16161C]">
                 {transactions.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-[#7d8573] text-xs font-medium">
+                    <td colSpan={6} className="py-8 text-center text-[#6F6C65] text-xs font-medium">
                       No transaction entries found for this filter.
                     </td>
                   </tr>
@@ -86,27 +86,27 @@ export default function TransactionsPage() {
                   transactions.map((tx) => {
                     const isPositive = Number(tx.amount) > 0;
                     return (
-                      <tr key={tx.id} className="hover:bg-[#fafaf5] transition-colors">
+                      <tr key={tx.id} className="hover:bg-[#0A0A0C] transition-colors">
                         <td className="py-3">
                           <span className={`px-2.5 py-0.5 rounded-[5px] text-[10px] font-bold uppercase ${
-                            tx.type === "deposit" ? "bg-[#e3f2c9] text-[#476b1b] border border-[#c4ee70]" :
-                            tx.type === "withdrawal" || tx.type === "withdraw" ? "bg-rose-50 text-rose-700 border border-rose-200" :
-                            "bg-[#fafaf5] text-[#20281f] border border-[#e4e7dc]"
+                            tx.type === "deposit" ? "bg-[#D4AF37]/15 text-[#F2D06B] border border-[#F2D06B]" :
+                            tx.type === "withdrawal" || tx.type === "withdraw" ? "bg-rose-500/10 text-rose-400 border border-rose-500/25" :
+                            "bg-[#0A0A0C] text-[#F5F2EA] border border-[#25252E]"
                           }`}>
                             {tx.type?.replace("_", " ")}
                           </span>
                         </td>
-                        <td className={`py-3 font-mono font-bold ${isPositive ? "text-[#476b1b]" : "text-rose-700"}`}>
+                        <td className={`py-3 font-mono font-bold ${isPositive ? "text-[#F2D06B]" : "text-rose-400"}`}>
                           {isPositive ? "+" : ""}${Number(tx.amount).toFixed(2)}
                         </td>
-                        <td className="py-3 text-[#20281f] text-xs max-w-xs truncate">{tx.description || "-"}</td>
-                        <td className="py-3 font-mono font-semibold text-[#7d8573] uppercase text-[11px]">{tx.wallet_type || "deposit"}</td>
-                        <td className="py-3 text-[#7d8573] text-[11px] font-mono">{new Date(tx.created_at).toLocaleString()}</td>
+                        <td className="py-3 text-[#F5F2EA] text-xs max-w-xs truncate">{tx.description || "-"}</td>
+                        <td className="py-3 font-mono font-semibold text-[#6F6C65] uppercase text-[11px]">{tx.wallet_type || "deposit"}</td>
+                        <td className="py-3 text-[#6F6C65] text-[11px] font-mono">{new Date(tx.created_at).toLocaleString()}</td>
                         <td className="py-3 text-right">
                           <button
                             type="button"
                             onClick={() => setReceiptTx(tx)}
-                            className="px-2.5 py-1 rounded-[6px] bg-[#fafaf5] text-[#20281f] hover:bg-[#e4e7dc] border border-[#20281f20] text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
+                            className="px-2.5 py-1 rounded-[6px] bg-[#0A0A0C] text-[#F5F2EA] hover:bg-[#1C1C24] border border-[#25252E] text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
                           >
                             Receipt
                           </button>
@@ -125,72 +125,72 @@ export default function TransactionsPage() {
           <div className="hm-modal-overlay">
             <div className="hm-modal max-w-md space-y-4">
               
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="flex items-center justify-between border-b border-[#1E1E26] pb-3">
                 <div className="flex items-center space-x-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#093A3E]/10 border border-[#093A3E]/20 flex items-center justify-center text-[#093A3E]">
-                    <FileText className="w-4 h-4 text-[#093A3E]" />
+                  <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center text-[#F2D06B]">
+                    <FileText className="w-4 h-4 text-[#F2D06B]" />
                   </div>
-                  <h3 className="text-sm font-extrabold text-[#001011]">Official Financial Receipt</h3>
+                  <h3 className="text-sm font-extrabold text-[#F5F2EA]">Official Financial Receipt</h3>
                 </div>
                 <div className="flex items-center space-x-2">
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold flex items-center space-x-1 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#1A1A22] text-[#D6D2C9] hover:bg-slate-200 text-xs font-bold flex items-center space-x-1 cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>Print</span>
                   </button>
-                  <button onClick={() => setReceiptTx(null)} className="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+                  <button onClick={() => setReceiptTx(null)} className="text-slate-400 hover:text-[#D6D2C9] p-1 cursor-pointer">
                     <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3 text-xs">
-                <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+              <div className="bg-[#141419] border border-[#25252E] rounded-xl p-5 space-y-3 text-xs">
+                <div className="flex items-center justify-between border-b border-[#25252E] pb-2">
                   <div className="text-[10px] text-slate-400 uppercase font-bold">Transaction Reference</div>
-                  <div className="font-mono font-extrabold text-[#093A3E] text-xs">TX-{receiptTx.id?.slice(0, 8)}</div>
+                  <div className="font-mono font-extrabold text-[#F2D06B] text-xs">TX-{receiptTx.id?.slice(0, 8)}</div>
                 </div>
 
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Investor:</span>
-                  <span className="font-extrabold text-slate-900">{userEmail}</span>
+                  <span className="text-[#A8A49B]">Investor:</span>
+                  <span className="font-extrabold text-[#F5F2EA]">{userEmail}</span>
                 </div>
 
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Transaction Type:</span>
-                  <span className="font-extrabold text-slate-900 uppercase">{receiptTx.type}</span>
+                  <span className="text-[#A8A49B]">Transaction Type:</span>
+                  <span className="font-extrabold text-[#F5F2EA] uppercase">{receiptTx.type}</span>
                 </div>
 
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Wallet Account:</span>
-                  <span className="font-mono text-slate-900 uppercase font-bold">{receiptTx.wallet_type || "deposit"}</span>
+                  <span className="text-[#A8A49B]">Wallet Account:</span>
+                  <span className="font-mono text-[#F5F2EA] uppercase font-bold">{receiptTx.wallet_type || "deposit"}</span>
                 </div>
 
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Amount:</span>
-                  <span className={`font-mono font-extrabold text-sm ${Number(receiptTx.amount) >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
+                  <span className="text-[#A8A49B]">Amount:</span>
+                  <span className={`font-mono font-extrabold text-sm ${Number(receiptTx.amount) >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                     {Number(receiptTx.amount) >= 0 ? "+" : ""}${Number(receiptTx.amount).toFixed(2)}
                   </span>
                 </div>
 
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Description:</span>
-                  <span className="font-medium text-slate-900 text-[11px] text-right">{receiptTx.description || "-"}</span>
+                  <span className="text-[#A8A49B]">Description:</span>
+                  <span className="font-medium text-[#F5F2EA] text-[11px] text-right">{receiptTx.description || "-"}</span>
                 </div>
 
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Timestamp:</span>
-                  <span className="font-mono text-slate-600 text-[10px]">{new Date(receiptTx.created_at).toLocaleString()}</span>
+                  <span className="text-[#A8A49B]">Timestamp:</span>
+                  <span className="font-mono text-[#A8A49B] text-[10px]">{new Date(receiptTx.created_at).toLocaleString()}</span>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
-                  <div className="flex items-center space-x-1 text-[10px] text-emerald-600 font-bold">
+                <div className="pt-3 border-t border-[#25252E] flex items-center justify-between">
+                  <div className="flex items-center space-x-1 text-[10px] text-emerald-400 font-bold">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Cryptographic Ledger Verified</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase border border-emerald-200">
+                  <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-extrabold uppercase border border-emerald-500/25">
                     COMPLETED
                   </span>
                 </div>

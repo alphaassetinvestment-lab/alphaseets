@@ -8,12 +8,12 @@ import {
   ArrowUpRight, TrendingUp, Share2, FileCheck, Settings,
   ArrowLeft, LogOut, Menu, X, CreditCard, Wallet,
   FileText, Newspaper, Layout, Mail, ShieldCheck, Wrench,
-  Search, Bell, Sparkles, Command, Globe, User
+  Search, Bell, Globe
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import LanguageSelector from "@/components/common/LanguageSelector";
+import { BrandMark } from "@/components/common/BrandMark";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname  = usePathname();
@@ -24,12 +24,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [mobileOpen, setMobileOpen] = useState(false);
   const verified = useRef(false);
 
-  // Spotlight search states
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [spotlightQuery, setSpotlightQuery] = useState("");
   const [spotlightResults, setSpotlightResults] = useState<any[]>([]);
-
-  // Realtime Toast State
   const [realtimeToast, setRealtimeToast] = useState<{ title: string; desc: string } | null>(null);
 
   useEffect(() => {
@@ -45,11 +42,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       const { data: profile } = await supabase
         .from("profiles").select("role").eq("id", user.id).maybeSingle();
 
-      // Check user_metadata.role first (JWT, no RLS dependency),
-      // then fall back to the profiles table row.
       const metaRole = user.user_metadata?.role as string | undefined;
-      const isAdmin =
-        metaRole === "admin" || profile?.role === "admin";
+      const isAdmin = metaRole === "admin" || profile?.role === "admin";
 
       if (!isAdmin) {
         router.replace("/dashboard");
@@ -59,7 +53,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       setAdminEmail(user.email ?? "");
       setReady(true);
 
-      // Subscribe to Supabase Realtime changes for Live Notifications
       const depositsChannel = supabase
         .channel("admin-realtime-deposits")
         .on(
@@ -95,10 +88,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         supabase.removeChannel(withdrawChannel);
       };
     })();
-
   }, [router]);
 
-  // Ctrl+K Spotlight Keybind listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "k") {
@@ -147,10 +138,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: t.admin.referralLevels,   href: "/admin/referrals",        icon: Share2 },
     { label: t.admin.kycDocuments,     href: "/admin/kyc",              icon: FileCheck },
     { label: t.admin.financialReports, href: "/admin/reports",          icon: FileText },
-    { label: t.admin.blogNewsCms,   href: "/admin/blogs",            icon: Newspaper },
-    { label: t.admin.landingPageCms,  href: "/admin/cms",              icon: Layout },
+    { label: t.admin.blogNewsCms,      href: "/admin/blogs",            icon: Newspaper },
+    { label: t.admin.landingPageCms,   href: "/admin/cms",              icon: Layout },
     { label: t.admin.emailBroadcast,   href: "/admin/email",            icon: Mail },
-    { label: t.admin.staffRoles,     href: "/admin/staff",            icon: ShieldCheck },
+    { label: t.admin.staffRoles,       href: "/admin/staff",            icon: ShieldCheck },
     { label: t.admin.systemMaintenance,href: "/admin/maintenance",      icon: Wrench },
     { label: t.admin.systemSettings,   href: "/admin/settings",         icon: Settings },
   ];
@@ -159,49 +150,47 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!ready) {
     return (
-      <div className="h-screen bg-[#fafafa] flex items-center justify-center">
+      <div className="h-screen bg-[#0A0A0C] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-7 h-7 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />
-          <span className="text-[13px] font-medium text-zinc-500">Verifying admin access…</span>
+          <div className="w-7 h-7 border-2 border-[#D4AF37] border-t-transparent rounded-full animate-spin" />
+          <span className="text-[13px] font-medium text-[#A8A49B]">Verifying admin access…</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="h-screen overflow-hidden bg-[#fafafa] text-zinc-700 flex flex-col md:flex-row relative">
+    <div className="h-screen overflow-hidden bg-[#0A0A0C] text-[#F5F2EA] flex flex-col md:flex-row relative">
 
       {/* Realtime Live Toast Alert */}
       {realtimeToast && (
-        <div className="fixed top-4 right-4 z-50 bg-white border border-zinc-200 rounded-xl p-4 shadow-xl flex items-center gap-3 animate-fade-in">
-          <div className="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center">
-            <Bell className="w-4 h-4 text-zinc-900" />
+        <div className="fixed top-4 right-4 z-50 bg-[#111115] border border-[#D4AF37]/40 rounded-xl p-4 shadow-2xl flex items-center gap-3 animate-fade-in">
+          <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center">
+            <Bell className="w-4 h-4 text-[#D4AF37]" />
           </div>
           <div>
-            <div className="text-[13px] font-semibold text-zinc-900">{realtimeToast.title}</div>
-            <div className="text-[12px] text-zinc-500 font-mono tabular-nums">{realtimeToast.desc}</div>
+            <div className="text-[13px] font-semibold text-[#F5F2EA]">{realtimeToast.title}</div>
+            <div className="text-[12px] text-[#A8A49B] font-mono tabular-nums">{realtimeToast.desc}</div>
           </div>
         </div>
       )}
 
       {/* Mobile top bar */}
-      <div className="md:hidden bg-white border-b border-zinc-200 px-4 h-14 flex items-center justify-between sticky top-0 z-50 flex-shrink-0">
+      <div className="md:hidden bg-[#0D0D11] border-b border-[#25252E] px-4 h-14 flex items-center justify-between sticky top-0 z-50 flex-shrink-0">
         <div className="flex items-center gap-2">
-          <Link href="/" className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-50 flex items-center gap-1 text-[11px] font-bold mr-1">
-            <Globe className="w-3.5 h-3.5 text-zinc-900" />
+          <Link href="/" className="p-1.5 rounded-lg border border-[#25252E] text-[#A8A49B] hover:text-[#F2D06B] flex items-center gap-1 text-[11px] font-bold mr-1 no-underline">
+            <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>Site</span>
           </Link>
-          <div className="w-7 h-7 rounded-lg bg-[#093A3E] flex items-center justify-center">
-            <ShieldAlert className="w-3.5 h-3.5 text-[#3AAFB9]" />
-          </div>
-          <span className="text-[14px] font-bold text-zinc-900 tracking-tight">
-            Alpha<span className="text-[#3AAFB9]">@</span>ssets <span className="text-zinc-400 font-normal">Admin</span>
+          <BrandMark size={28} />
+          <span className="text-[14px] font-bold text-[#F5F2EA] tracking-tight">
+            Alpha<span className="text-[#D4AF37] font-light">Assets</span> <span className="text-[#6F6C65] font-normal">Admin</span>
           </span>
         </div>
         <div className="flex items-center gap-2">
           <LanguageSelector variant="compact" />
           <button onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-50">
+            className="p-1.5 rounded-lg border border-[#D4AF37]/30 text-[#F2D06B] hover:bg-[#16161C]">
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
@@ -209,25 +198,25 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* ADMIN SIDEBAR */}
       <aside className={`
-        fixed inset-y-0 left-0 z-40 w-72 bg-white border-r border-zinc-200
+        fixed inset-y-0 left-0 z-40 w-72 bg-[#0D0D11] border-r border-[#25252E]
         flex flex-col flex-shrink-0 transition-transform duration-200
         md:static md:translate-x-0 md:h-screen
-        ${mobileOpen ? "translate-x-0 shadow-xl" : "-translate-x-full"}
+        ${mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"}
       `}>
-        {/* Logo Header (Visible on Desktop & Mobile Drawer) */}
-        <div className="flex items-center justify-between px-5 h-14 border-b border-zinc-200 flex-shrink-0">
+        {/* Logo Header */}
+        <div className="flex items-center justify-between px-5 h-16 border-b border-[#25252E] flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#093A3E] flex items-center justify-center">
-              <ShieldAlert className="w-4 h-4 text-[#3AAFB9]" />
+            <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center">
+              <ShieldAlert className="w-4 h-4 text-[#D4AF37]" />
             </div>
             <div>
-              <div className="text-[15px] font-bold text-zinc-950 tracking-tight leading-none">
-                Alpha<span className="text-[#3AAFB9]">@</span>ssets
+              <div className="text-[15px] font-bold text-[#F5F2EA] tracking-tight leading-none">
+                Alpha<span className="text-[#D4AF37] font-light">Assets</span>
               </div>
-              <div className="text-[10px] text-zinc-500 font-medium mt-0.5">{t.admin.adminControlPanel}</div>
+              <div className="text-[10px] text-[#A8A49B] font-medium mt-0.5">{t.admin.adminControlPanel}</div>
             </div>
           </div>
-          <button onClick={() => setMobileOpen(false)} className="md:hidden p-1 text-zinc-400 hover:text-zinc-700">
+          <button onClick={() => setMobileOpen(false)} className="md:hidden p-1 text-[#A8A49B] hover:text-[#F5F2EA]">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -239,12 +228,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             const active = pathname === cleanHref;
             return (
               <Link key={cleanHref} href={cleanHref} onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all border-l-2 ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all border-l-2 no-underline ${
                   active
-                    ? "bg-[#093A3E]/7 text-[#093A3E] font-semibold border-l-[#3AAFB9]"
-                    : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 border-l-transparent"
+                    ? "bg-[#D4AF37]/12 text-[#F2D06B] font-semibold border-l-[#D4AF37]"
+                    : "text-[#A8A49B] hover:bg-[#16161C] hover:text-[#F5F2EA] border-l-transparent"
                 }`}>
-                <Icon className={`w-4 h-4 flex-shrink-0 ${active ? "text-[#093A3E]" : "text-zinc-400"}`} />
+                <Icon className={`w-4 h-4 flex-shrink-0 ${active ? "text-[#D4AF37]" : "text-[#6F6C65]"}`} />
                 <span>{label}</span>
               </Link>
             );
@@ -252,29 +241,29 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
 
         {/* Bottom Actions */}
-        <div className="px-3 pb-4 pt-3 border-t border-zinc-200 space-y-1 flex-shrink-0">
+        <div className="px-3 pb-4 pt-3 border-t border-[#25252E] space-y-1 flex-shrink-0">
           <Link href="/" onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-zinc-700 bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 transition-colors">
-            <Globe className="w-4 h-4 text-zinc-700" />
+            className="flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-[#F5F2EA] bg-[#141419] border border-[#25252E] hover:border-[#D4AF37]/40 transition-colors no-underline">
+            <Globe className="w-4 h-4 text-[#D4AF37]" />
             <span>{t.admin.backToSite}</span>
           </Link>
 
           <Link href="/dashboard" onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 transition-colors">
-            <ArrowLeft className="w-4 h-4 text-zinc-500" />
+            className="flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-[#A8A49B] hover:text-[#F5F2EA] hover:bg-[#16161C] transition-colors no-underline">
+            <ArrowLeft className="w-4 h-4 text-[#6F6C65]" />
             <span>{t.admin.returnToDashboard}</span>
           </Link>
 
           <div className="px-3 py-2">
-            <div className="text-[13px] font-semibold text-zinc-900 truncate">{adminEmail}</div>
+            <div className="text-[13px] font-semibold text-[#F5F2EA] truncate">{adminEmail}</div>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span className="text-[11px] text-zinc-500 font-medium">{t.admin.administrator}</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+              <span className="text-[11px] text-[#A8A49B] font-medium">{t.admin.administrator}</span>
             </div>
           </div>
 
           <button onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-zinc-500 hover:text-rose-600 hover:bg-rose-50/50 transition-colors cursor-pointer">
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-[#A8A49B] hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer">
             <LogOut className="w-4 h-4" />
             <span>{t.dashboard.signOut}</span>
           </button>
@@ -285,86 +274,92 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="flex-1 flex flex-col h-full min-w-0 relative z-10">
 
         {/* Top Desktop Header */}
-        <header className="hidden md:flex items-center justify-between px-6 h-14 bg-white border-b border-zinc-200 flex-shrink-0 z-40">
+        <header className="hidden md:flex items-center justify-between px-6 h-16 bg-[#0D0D11] border-b border-[#25252E] flex-shrink-0 z-40">
           
           <div className="flex items-center gap-3">
             <Link
               href="/"
               className="hm-btn hm-btn-secondary text-[12px] py-1.5 px-3"
             >
-              <Globe className="w-3.5 h-3.5 text-zinc-700" />
+              <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>{t.admin.backToSite}</span>
             </Link>
             <button
               onClick={() => setSpotlightOpen(true)}
-              className="flex items-center gap-3 px-3.5 py-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-400 hover:border-zinc-400 text-[13px] transition-all w-72 justify-between cursor-pointer"
+              className="flex items-center gap-3 px-3.5 py-1.5 rounded-lg bg-[#141419] border border-[#25252E] text-[#A8A49B] hover:border-[#D4AF37]/45 text-[13px] transition-all w-72 justify-between cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <Search className="w-4 h-4" />
+                <Search className="w-4 h-4 text-[#D4AF37]" />
                 <span>{t.admin.searchPlaceholder}</span>
               </div>
-              <kbd className="px-1.5 py-0.5 bg-white border border-zinc-200 text-zinc-500 rounded text-[10px] font-mono">Ctrl K</kbd>
+              <kbd className="px-1.5 py-0.5 bg-[#0A0A0C] border border-[#25252E] text-[#A8A49B] rounded text-[10px] font-mono">Ctrl K</kbd>
             </button>
           </div>
 
           <div className="flex items-center gap-3">
             <LanguageSelector variant="default" />
 
-            <div className="flex items-center gap-1.5 text-[12px] text-zinc-700 font-medium bg-zinc-100 px-3 py-1.5 rounded-lg border border-zinc-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <div className="flex items-center gap-1.5 text-[12px] text-[#F2D06B] font-medium bg-[#D4AF37]/10 px-3 py-1.5 rounded-lg border border-[#D4AF37]/30">
+              <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
               <span>{t.admin.systemLive}</span>
             </div>
-            <div className="flex items-center gap-2.5 pl-3 border-l border-zinc-200">
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#093A3E] to-[#001011] text-[#3AAFB9] font-bold text-[12px] flex items-center justify-center border border-[#093A3E]/30">
+            <div className="flex items-center gap-2.5 pl-3 border-l border-[#25252E]">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#E5C158] to-[#B89225] text-[#0A0A0C] font-bold text-[12px] flex items-center justify-center">
                 {adminInitial}
               </div>
               <div className="hidden lg:block text-left">
-                <div className="text-[13px] font-semibold text-zinc-900 leading-tight">{t.admin.administrator}</div>
-                <div className="text-[11px] text-zinc-400 truncate max-w-[120px]">{adminEmail}</div>
+                <div className="text-[13px] font-semibold text-[#F5F2EA] leading-tight">{t.admin.administrator}</div>
+                <div className="text-[11px] text-[#6F6C65] truncate max-w-[120px]">{adminEmail}</div>
               </div>
             </div>
           </div>
         </header>
 
-        <main className="flex-1 min-w-0 h-full overflow-y-auto p-6 md:p-8">
+        <main className="flex-1 min-w-0 h-full overflow-y-auto p-6 md:p-8 bg-[#0A0A0C]">
           {children}
         </main>
       </div>
 
       {/* Spotlight Command Modal */}
       {spotlightOpen && (
-        <div className="fixed inset-0 z-50 bg-zinc-950/40 backdrop-blur-xs flex items-start justify-center pt-20 p-4 animate-fade-in">
-          <div className="bg-white border border-zinc-200 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
-            <div className="p-4 border-b border-zinc-100 flex items-center gap-3">
-              <Search className="w-4.5 h-4.5 text-zinc-700" />
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-20 p-4 animate-fade-in"
+          onClick={() => setSpotlightOpen(false)}
+        >
+          <div
+            className="bg-[#111115] border border-[#D4AF37]/35 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 border-b border-[#25252E] flex items-center gap-3">
+              <Search className="w-4 h-4 text-[#D4AF37]" />
               <input
                 type="text"
                 autoFocus
                 value={spotlightQuery}
                 onChange={(e) => handleSpotlightSearch(e.target.value)}
                 placeholder="Search investor email, name, or page…"
-                className="flex-1 text-[14px] text-zinc-900 focus:outline-none placeholder-zinc-400"
+                className="flex-1 bg-transparent text-[14px] text-[#F5F2EA] focus:outline-none placeholder-[#6F6C65]"
               />
-              <button onClick={() => setSpotlightOpen(false)} className="p-1 text-zinc-400 hover:text-zinc-700 rounded-lg hover:bg-zinc-100">
+              <button onClick={() => setSpotlightOpen(false)} className="p-1 text-[#A8A49B] hover:text-[#F5F2EA] rounded-lg hover:bg-[#1C1C24]">
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="p-3 space-y-1.5 max-h-80 overflow-y-auto">
               {!spotlightQuery ? (
-                <div className="text-[13px] text-zinc-400 text-center py-6">Type to search investors, transactions…</div>
+                <div className="text-[13px] text-[#6F6C65] text-center py-6">Type to search investors, transactions…</div>
               ) : spotlightResults.length === 0 ? (
-                <div className="text-[13px] text-zinc-400 text-center py-6">No results found.</div>
+                <div className="text-[13px] text-[#6F6C65] text-center py-6">No results found.</div>
               ) : (
                 spotlightResults.map((r, i) => (
                   <Link
                     key={i}
                     href={r.href}
                     onClick={() => setSpotlightOpen(false)}
-                    className="flex items-center justify-between p-3 rounded-xl hover:bg-zinc-50 border border-zinc-100 transition-colors"
+                    className="flex items-center justify-between p-3 rounded-xl hover:bg-[#16161C] border border-[#25252E] transition-colors no-underline"
                   >
                     <div>
-                      <div className="text-[13px] font-semibold text-zinc-900">{r.title}</div>
-                      <div className="text-[12px] text-zinc-400 font-mono">{r.subtitle}</div>
+                      <div className="text-[13px] font-semibold text-[#F5F2EA]">{r.title}</div>
+                      <div className="text-[12px] text-[#A8A49B] font-mono">{r.subtitle}</div>
                     </div>
                     <span className="hm-badge hm-badge-brand text-[10px]">{r.type}</span>
                   </Link>
