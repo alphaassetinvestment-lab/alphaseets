@@ -94,12 +94,12 @@ export default function DepositPage() {
 
   return (
     <DashboardLayout userEmail={userEmail}>
-      <div className="space-y-6 text-[#F5F2EA]">
+      <div className="space-y-6 text-[#0E0E10]">
         
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F2EA]">Deposit Cryptocurrency</h1>
-            <p className="text-xs sm:text-sm text-[#A8A49B] mt-1">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0E0E10]">Deposit Cryptocurrency</h1>
+            <p className="text-xs sm:text-sm text-[#4A4A52] mt-1">
               Transfer ATFC, XRP, Bitcoin, Ethereum, USDT, or Solana directly into your dedicated custody vaults.
             </p>
           </div>
@@ -110,9 +110,9 @@ export default function DepositPage() {
               setSelectedSymbol("ATFC");
               setIsDepositOpen(true);
             }}
-            className="min-h-[42px] px-5 rounded-[7px] bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-xs font-bold flex items-center space-x-2 cursor-pointer shadow-xs transition-all self-start sm:self-auto hover:-translate-y-0.5 active:translate-y-0.5"
+            className="min-h-[42px] px-5 rounded-[7px] bg-[#0E0E10] hover:bg-[#232329] text-white text-xs font-bold flex items-center space-x-2 cursor-pointer shadow-xs transition-all self-start sm:self-auto hover:-translate-y-0.5 active:translate-y-0.5"
           >
-            <Plus className="w-4 h-4 text-[#F2D06B]" />
+            <Plus className="w-4 h-4 text-[#8F6F12]" />
             <span>Make New Deposit</span>
           </button>
         </div>
@@ -126,26 +126,26 @@ export default function DepositPage() {
                 setSelectedSymbol(asset.symbol);
                 setIsDepositOpen(true);
               }}
-              className="bg-[#111115] border border-[#25252E] hover:border-[#26262B] rounded-[10px] p-4 cursor-pointer transition-all hover:shadow-2xs group"
+              className="bg-white border border-[#E5E5E0] hover:border-[#E5E5E0] rounded-[10px] p-4 cursor-pointer transition-all hover:shadow-2xs group"
             >
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-8 h-8 rounded-[7px] bg-[#0A0A0C] border border-[#25252E] flex items-center justify-center text-[#F5F2EA] group-hover:scale-105 transition-transform">
+                <div className="w-8 h-8 rounded-[7px] bg-[#F7F7F5] border border-[#E5E5E0] flex items-center justify-center text-[#0E0E10] group-hover:scale-105 transition-transform">
                   <CryptoCoinIcon symbol={asset.symbol} className="w-4 h-4" />
                 </div>
-                <span className="font-bold text-xs text-[#F5F2EA]">{asset.symbol}</span>
+                <span className="font-bold text-xs text-[#0E0E10]">{asset.symbol}</span>
               </div>
-              <p className="text-[10px] text-[#6F6C65] font-medium truncate">{asset.network}</p>
-              <p className="text-sm font-bold font-mono text-[#F5F2EA] mt-1">
-                {asset.balance.toFixed(2)} <span className="text-[10px] text-[#6F6C65]">{asset.symbol}</span>
+              <p className="text-[10px] text-[#7A7A82] font-medium truncate">{asset.network}</p>
+              <p className="text-sm font-bold font-mono text-[#0E0E10] mt-1">
+                {asset.balance.toFixed(2)} <span className="text-[10px] text-[#7A7A82]">{asset.symbol}</span>
               </p>
             </div>
           ))}
         </div>
 
         {/* Deposit Logs Table */}
-        <div className="bg-[#111115] border border-[#25252E] rounded-[10px] p-6 shadow-2xs">
-          <h3 className="text-sm font-bold text-[#F5F2EA] mb-4 flex items-center space-x-2">
-            <History className="w-4 h-4 text-[#D4AF37]" />
+        <div className="bg-white border border-[#E5E5E0] rounded-[10px] p-6 shadow-2xs">
+          <h3 className="text-sm font-bold text-[#0E0E10] mb-4 flex items-center space-x-2">
+            <History className="w-4 h-4 text-[#C9A227]" />
             <span>Cryptocurrency Deposit Ledger</span>
           </h3>
 
@@ -153,7 +153,7 @@ export default function DepositPage() {
           <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#25252E] text-[#6F6C65] uppercase text-[10px] font-mono tracking-wider">
+                <tr className="border-b border-[#E5E5E0] text-[#7A7A82] uppercase text-[10px] font-mono tracking-wider">
                   <th className="pb-3 pl-2">Asset / Gateway</th>
                   <th className="pb-3">Crypto Amount</th>
                   <th className="pb-3">Valuation (USD)</th>
@@ -162,10 +162,10 @@ export default function DepositPage() {
                   <th className="pb-3">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#16161C]">
+              <tbody className="divide-y divide-[#EFEFEB]">
                 {depositLogs.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-[#6F6C65] text-xs font-medium">
+                    <td colSpan={6} className="py-8 text-center text-[#7A7A82] text-xs font-medium">
                       No deposit records found. Click &quot;Make New Deposit&quot; to transfer crypto.
                     </td>
                   </tr>
@@ -173,36 +173,36 @@ export default function DepositPage() {
                   depositLogs.map((log) => {
                     const sym = log.crypto_symbol || log.gateway_name?.split(" ")[0] || "USD";
                     return (
-                      <tr key={log.id} className="hover:bg-[#0A0A0C] transition-colors">
+                      <tr key={log.id} className="hover:bg-[#F7F7F5] transition-colors">
                         <td className="py-3 pl-2">
                           <div className="flex items-center gap-2">
                             <CryptoCoinIcon symbol={sym} className="w-4 h-4" />
-                            <span className="font-bold text-[#F5F2EA] uppercase">{log.gateway_name || sym}</span>
+                            <span className="font-bold text-[#0E0E10] uppercase">{log.gateway_name || sym}</span>
                           </div>
                         </td>
-                        <td className="py-3 font-mono font-bold text-[#F5F2EA]">
+                        <td className="py-3 font-mono font-bold text-[#0E0E10]">
                           {log.crypto_amount ? `${Number(log.crypto_amount).toFixed(4)} ${sym}` : "-"}
                         </td>
-                        <td className="py-3 font-mono font-bold text-[#A8A49B]">
+                        <td className="py-3 font-mono font-bold text-[#4A4A52]">
                           ${Number(log.final_amount || log.amount || 0).toFixed(2)}
                         </td>
-                        <td className="py-3 font-mono text-[#6F6C65] text-[11px] truncate max-w-[150px]">
+                        <td className="py-3 font-mono text-[#7A7A82] text-[11px] truncate max-w-[150px]">
                           {log.tx_hash || log.trx_id || "-"}
                         </td>
                         <td className="py-3">
                           <span
                             className={`px-2.5 py-0.5 rounded-[5px] text-[10px] font-bold uppercase ${
                               log.status === "approved"
-                                ? "bg-[#D4AF37]/15 text-[#F2D06B] border border-[#F2D06B]"
+                                ? "bg-[#FBF7E9] text-[#8F6F12] border border-[#F2D06B]"
                                 : log.status === "rejected"
-                                ? "bg-rose-500/10 text-rose-400 border border-rose-500/25"
-                                : "bg-[#D4AF37]/10 text-[#F2D06B] border border-[#D4AF37]/30"
+                                ? "bg-rose-50 text-rose-600 border border-rose-200"
+                                : "bg-[#FBF7E9] text-[#8F6F12] border border-[#EEDCA3]"
                             }`}
                           >
                             {log.status}
                           </span>
                         </td>
-                        <td className="py-3 text-[#6F6C65] text-[11px] font-mono">{new Date(log.created_at).toLocaleDateString()}</td>
+                        <td className="py-3 text-[#7A7A82] text-[11px] font-mono">{new Date(log.created_at).toLocaleDateString()}</td>
                       </tr>
                     );
                   })
@@ -214,26 +214,26 @@ export default function DepositPage() {
           {/* Mobile Card Stack View */}
           <div className="block sm:hidden space-y-3">
             {depositLogs.length === 0 ? (
-              <div className="py-8 text-center text-[#6F6C65] text-xs font-medium">
+              <div className="py-8 text-center text-[#7A7A82] text-xs font-medium">
                 No deposit records found. Click &quot;Make New Deposit&quot; to transfer crypto.
               </div>
             ) : (
               depositLogs.map((log) => {
                 const sym = log.crypto_symbol || log.gateway_name?.split(" ")[0] || "USD";
                 return (
-                  <div key={log.id} className="p-3.5 rounded-[8px] border border-[#25252E] bg-[#0A0A0C] space-y-2">
+                  <div key={log.id} className="p-3.5 rounded-[8px] border border-[#E5E5E0] bg-[#F7F7F5] space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <CryptoCoinIcon symbol={sym} className="w-4 h-4" />
-                        <span className="font-bold text-[#F5F2EA] text-xs uppercase">{log.gateway_name || sym}</span>
+                        <span className="font-bold text-[#0E0E10] text-xs uppercase">{log.gateway_name || sym}</span>
                       </div>
                       <span
                         className={`px-2 py-0.5 rounded-[5px] text-[9px] font-bold uppercase ${
                           log.status === "approved"
-                            ? "bg-[#D4AF37]/15 text-[#F2D06B] border border-[#F2D06B]"
+                            ? "bg-[#FBF7E9] text-[#8F6F12] border border-[#F2D06B]"
                             : log.status === "rejected"
-                            ? "bg-rose-500/10 text-rose-400 border border-rose-500/25"
-                            : "bg-[#D4AF37]/10 text-[#F2D06B] border border-[#D4AF37]/30"
+                            ? "bg-rose-50 text-rose-600 border border-rose-200"
+                            : "bg-[#FBF7E9] text-[#8F6F12] border border-[#EEDCA3]"
                         }`}
                       >
                         {log.status}
@@ -242,20 +242,20 @@ export default function DepositPage() {
 
                     <div className="flex items-baseline justify-between pt-1">
                       <div>
-                        <div className="text-[10px] text-[#6F6C65] font-bold uppercase">Amount Credited</div>
-                        <div className="text-sm font-mono font-bold text-[#F5F2EA]">
+                        <div className="text-[10px] text-[#7A7A82] font-bold uppercase">Amount Credited</div>
+                        <div className="text-sm font-mono font-bold text-[#0E0E10]">
                           {log.crypto_amount ? `${Number(log.crypto_amount).toFixed(4)} ${sym}` : `$${Number(log.final_amount || log.amount || 0).toFixed(2)}`}
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-[10px] text-[#6F6C65] font-bold uppercase">USD Valuation</div>
-                        <div className="text-xs font-mono font-bold text-[#A8A49B]">
+                        <div className="text-[10px] text-[#7A7A82] font-bold uppercase">USD Valuation</div>
+                        <div className="text-xs font-mono font-bold text-[#4A4A52]">
                           ${Number(log.final_amount || log.amount || 0).toFixed(2)}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-1 border-t border-[#25252E] text-[10px] text-[#6F6C65] font-mono">
+                    <div className="flex items-center justify-between pt-1 border-t border-[#E5E5E0] text-[10px] text-[#7A7A82] font-mono">
                       <span className="truncate max-w-[170px]">{log.tx_hash || log.trx_id || "Ref: -"}</span>
                       <span>{new Date(log.created_at).toLocaleDateString()}</span>
                     </div>

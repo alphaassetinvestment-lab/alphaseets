@@ -89,23 +89,23 @@ export default function NewInvestmentModal({
       <div className="hm-modal max-w-xl">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-[#D6D2C9] hover:bg-[#1A1A22] transition-colors"
+          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-[#4A4A52] hover:bg-[#F2F2EE] transition-colors"
         >
           <X className="w-4.5 h-4.5" />
         </button>
 
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center text-[#F2D06B]">
-            <TrendingUp className="w-5 h-5 text-[#F2D06B]" />
+          <div className="w-10 h-10 rounded-xl bg-[#FBF7E9] border border-[#D4AF37]/20 flex items-center justify-center text-[#8F6F12]">
+            <TrendingUp className="w-5 h-5 text-[#8F6F12]" />
           </div>
           <div>
-            <h3 className="text-[17px] font-extrabold text-[#F5F2EA]">Invest in Plan</h3>
+            <h3 className="text-[17px] font-extrabold text-[#0E0E10]">Invest in Plan</h3>
             <p className="text-[12px] text-slate-400 mt-0.5">Subscribe to algorithmic yield compounding</p>
           </div>
         </div>
 
         {error && (
-          <div className="mb-5 bg-rose-500/10 border border-rose-500/25 rounded-xl p-3 flex items-center gap-2.5 text-rose-400 text-[13px] font-medium">
+          <div className="mb-5 bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center gap-2.5 text-rose-600 text-[13px] font-medium">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <span>{error}</span>
           </div>
@@ -116,16 +116,16 @@ export default function NewInvestmentModal({
           {/* Plan Selector */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest">
+              <label className="block text-[11px] font-bold text-[#4A4A52] uppercase tracking-widest">
                 Select Investment Tier ({plans.length})
               </label>
               {selectedPlan && (
-                <span className="text-[11px] font-bold text-[#F2D06B]">
+                <span className="text-[11px] font-bold text-[#8F6F12]">
                   {selectedPlan.name} selected
                 </span>
               )}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-56 overflow-y-auto p-1.5 border border-[#25252E] rounded-xl bg-[#141419]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-56 overflow-y-auto p-1.5 border border-[#E5E5E0] rounded-xl bg-[#F7F7F5]">
               {plans.map((p) => (
                 <button
                   key={p.id}
@@ -133,18 +133,18 @@ export default function NewInvestmentModal({
                   onClick={() => setSelectedPlan(p)}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     selectedPlan?.id === p.id
-                      ? "border-[#D4AF37]/50 bg-[#16161C] ring-2 ring-[#D4AF37]/30 shadow-xs"
-                      : "border-[#25252E] bg-[#111115] hover:border-[#32323E] hover:bg-[#141419]"
+                      ? "border-[#C9A227] bg-[#F7F7F5] ring-2 ring-[#D4AF37]/30 shadow-xs"
+                      : "border-[#E5E5E0] bg-white hover:border-[#D4D4CE] hover:bg-[#F7F7F5]"
                   }`}
                 >
-                  <p className="text-[13px] font-extrabold text-[#F5F2EA] truncate">{p.name}</p>
+                  <p className="text-[13px] font-extrabold text-[#0E0E10] truncate">{p.name}</p>
                   <div className="flex items-baseline gap-1 mt-1">
-                    <span className="text-[15px] font-extrabold text-[#F2D06B] font-mono">{p.interest_rate}%</span>
+                    <span className="text-[15px] font-extrabold text-[#8F6F12] font-mono">{p.interest_rate}%</span>
                     <span className="text-[10px] font-medium text-slate-400">/ week</span>
                   </div>
-                  <div className="text-[10px] text-[#A8A49B] mt-1 flex justify-between">
+                  <div className="text-[10px] text-[#4A4A52] mt-1 flex justify-between">
                     <span>{p.repeat_time} wks</span>
-                    <span className="font-semibold text-[#D6D2C9]">${p.min_amount.toLocaleString()}–${p.max_amount.toLocaleString()}</span>
+                    <span className="font-semibold text-[#4A4A52]">${p.min_amount.toLocaleString()}–${p.max_amount.toLocaleString()}</span>
                   </div>
                 </button>
               ))}
@@ -153,7 +153,7 @@ export default function NewInvestmentModal({
 
           {/* Wallet */}
           <div>
-            <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-2">
+            <label className="block text-[11px] font-bold text-[#4A4A52] uppercase tracking-widest mb-2">
               Pay From
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -162,24 +162,24 @@ export default function NewInvestmentModal({
                 onClick={() => setWalletType("deposit_wallet")}
                 className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                   walletType === "deposit_wallet"
-                    ? "border-[#D4AF37]/30 bg-[#D4AF37]/6 ring-1 ring-[#D4AF37]/40 shadow-xs"
-                    : "border-[#25252E] bg-[#111115] hover:border-[#32323E]"
+                    ? "border-[#EEDCA3] bg-[#D4AF37]/6 ring-1 ring-[#D4AF37]/40 shadow-xs"
+                    : "border-[#E5E5E0] bg-white hover:border-[#D4D4CE]"
                 }`}
               >
-                <p className="text-[11px] font-semibold text-[#A8A49B]">Deposit Wallet</p>
-                <p className="text-[18px] font-extrabold text-[#F5F2EA] mt-1 font-mono">${depositBalance.toLocaleString()}</p>
+                <p className="text-[11px] font-semibold text-[#4A4A52]">Deposit Wallet</p>
+                <p className="text-[18px] font-extrabold text-[#0E0E10] mt-1 font-mono">${depositBalance.toLocaleString()}</p>
               </button>
               <button
                 type="button"
                 onClick={() => setWalletType("interest_wallet")}
                 className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                   walletType === "interest_wallet"
-                    ? "border-[#D4AF37]/30 bg-[#D4AF37]/6 ring-1 ring-[#D4AF37]/40 shadow-xs"
-                    : "border-[#25252E] bg-[#111115] hover:border-[#32323E]"
+                    ? "border-[#EEDCA3] bg-[#D4AF37]/6 ring-1 ring-[#D4AF37]/40 shadow-xs"
+                    : "border-[#E5E5E0] bg-white hover:border-[#D4D4CE]"
                 }`}
               >
-                <p className="text-[11px] font-semibold text-[#A8A49B]">Interest Wallet</p>
-                <p className="text-[18px] font-extrabold text-emerald-400 mt-1 font-mono">${interestBalance.toLocaleString()}</p>
+                <p className="text-[11px] font-semibold text-[#4A4A52]">Interest Wallet</p>
+                <p className="text-[18px] font-extrabold text-emerald-700 mt-1 font-mono">${interestBalance.toLocaleString()}</p>
               </button>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function NewInvestmentModal({
           {/* Amount */}
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest">
+              <label className="text-[11px] font-bold text-[#4A4A52] uppercase tracking-widest">
                 Investment Amount (USD)
               </label>
               {selectedPlan && (
@@ -211,18 +211,18 @@ export default function NewInvestmentModal({
 
           {/* ROI Preview */}
           {selectedPlan && dailyRoi !== null && (
-            <div className="bg-[#0A0A0C] border border-[#D4AF37]/30 text-white rounded-xl p-4 space-y-2.5 shadow-md">
-              <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#D4AF37] mb-1">
+            <div className="bg-[#F7F7F5] border border-[#EEDCA3] text-white rounded-xl p-4 space-y-2.5 shadow-md">
+              <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#C9A227] mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Projected Yield Returns</span>
               </div>
               <div className="flex justify-between text-[13px]">
                 <span className="text-slate-300">Weekly ROI:</span>
-                <span className="font-extrabold font-mono text-[#D4AF37]">${dailyRoi.toFixed(2)} / week</span>
+                <span className="font-extrabold font-mono text-[#C9A227]">${dailyRoi.toFixed(2)} / week</span>
               </div>
-              <div className="flex justify-between text-[13px] border-t border-[#D4AF37]/30 pt-2">
+              <div className="flex justify-between text-[13px] border-t border-[#EEDCA3] pt-2">
                 <span className="text-slate-300">Total Return ({selectedPlan.repeat_time} weeks):</span>
-                <span className="font-extrabold font-mono text-emerald-400">${(dailyRoi * selectedPlan.repeat_time).toFixed(2)}</span>
+                <span className="font-extrabold font-mono text-emerald-700">${(dailyRoi * selectedPlan.repeat_time).toFixed(2)}</span>
               </div>
             </div>
           )}
@@ -232,7 +232,7 @@ export default function NewInvestmentModal({
             <button type="button" onClick={onClose} className="hm-btn hm-btn-secondary text-[13px] cursor-pointer">
               Cancel
             </button>
-            <button type="submit" disabled={loading} className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-[13px] font-bold shadow-xs cursor-pointer flex items-center gap-2 transition-all">
+            <button type="submit" disabled={loading} className="py-2.5 px-5 rounded-xl bg-[#0E0E10] hover:bg-[#232329] text-white text-[13px] font-bold shadow-xs cursor-pointer flex items-center gap-2 transition-all">
               {loading ? (
                 <><Loader2 className="w-4 h-4 animate-spin" /><span>Subscribing…</span></>
               ) : (

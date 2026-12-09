@@ -108,8 +108,8 @@ export default function AdminWithdrawMethodsPage() {
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Withdrawal Methods Configuration</h1>
-          <p className="text-xs text-[#A8A49B] mt-1">Configure payout processing channels, min/max withdrawal limits, and payout fees.</p>
+          <h1 className="text-2xl font-extrabold text-[#0E0E10]">Withdrawal Methods Configuration</h1>
+          <p className="text-xs text-[#4A4A52] mt-1">Configure payout processing channels, min/max withdrawal limits, and payout fees.</p>
         </div>
 
         <button
@@ -125,7 +125,7 @@ export default function AdminWithdrawMethodsPage() {
       {/* Methods Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {methods.map((m) => (
-          <div key={m.id} className="minimal-card p-6 border-[#25252E] flex flex-col justify-between space-y-4 relative">
+          <div key={m.id} className="minimal-card p-6 border-[#E5E5E0] flex flex-col justify-between space-y-4 relative">
             <div>
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold uppercase font-mono">
@@ -150,15 +150,15 @@ export default function AdminWithdrawMethodsPage() {
                 </div>
               </div>
 
-              <h3 className="text-lg font-extrabold text-[#F5F2EA] mt-3">{m.name}</h3>
+              <h3 className="text-lg font-extrabold text-[#0E0E10] mt-3">{m.name}</h3>
 
-              <div className="mt-4 pt-4 border-t border-[#1E1E26] space-y-2 text-xs">
+              <div className="mt-4 pt-4 border-t border-[#EFEFEB] space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#A8A49B]">Min - Max Payout:</span>
-                  <span className="font-mono font-extrabold text-[#F5F2EA]">${m.min_limit} - ${m.max_limit}</span>
+                  <span className="text-[#4A4A52]">Min - Max Payout:</span>
+                  <span className="font-mono font-extrabold text-[#0E0E10]">${m.min_limit} - ${m.max_limit}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#A8A49B]">Processing Charge:</span>
+                  <span className="text-[#4A4A52]">Processing Charge:</span>
                   <span className="font-bold text-indigo-600">${m.fixed_charge} + {m.percent_charge}%</span>
                 </div>
               </div>
@@ -170,20 +170,20 @@ export default function AdminWithdrawMethodsPage() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative text-[#E8E2D2]">
+          <div className="bg-white border border-[#E5E5E0] rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative text-[#0E0E10]">
             
-            <div className="flex items-center justify-between border-b border-[#1E1E26] pb-3">
-              <h3 className="text-sm font-extrabold text-[#F5F2EA]">{editingId ? "Edit Withdrawal Method" : "Add Withdrawal Method"}</h3>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-[#D6D2C9] p-1 rounded-lg hover:bg-[#1A1A22] transition-colors">
+            <div className="flex items-center justify-between border-b border-[#EFEFEB] pb-3">
+              <h3 className="text-sm font-extrabold text-[#0E0E10]">{editingId ? "Edit Withdrawal Method" : "Add Withdrawal Method"}</h3>
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-[#4A4A52] p-1 rounded-lg hover:bg-[#F2F2EE] transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {msg && (
               <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-                msg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
+                msg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-600"
               }`}>
-                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
+                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
                 <span>{msg.text}</span>
               </div>
             )}
@@ -191,69 +191,69 @@ export default function AdminWithdrawMethodsPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Method Name</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Method Name</label>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. USDT TRC20 Payout"
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Method Code</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Method Code</label>
                   <input
                     type="text"
                     required
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder="e.g. usdt_trc20_w"
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Min Limit ($)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Min Limit ($)</label>
                   <input
                     type="number"
                     required
                     value={minLimit}
                     onChange={(e) => setMinLimit(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Max Limit ($)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Max Limit ($)</label>
                   <input
                     type="number"
                     required
                     value={maxLimit}
                     onChange={(e) => setMaxLimit(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Fixed Charge ($)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Fixed Charge ($)</label>
                   <input
                     type="number"
                     value={fixedCharge}
                     onChange={(e) => setFixedCharge(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Percent Charge (%)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Percent Charge (%)</label>
                   <input
                     type="number"
                     step="0.01"
                     value={percentCharge}
                     onChange={(e) => setPercentCharge(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
               </div>

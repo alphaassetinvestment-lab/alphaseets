@@ -270,52 +270,52 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </aside>
 
-      {/* Main content panel */}
-      <div className="flex-1 flex flex-col h-full min-w-0 relative z-10">
+      {/* Main content panel (Clean Pearl Workspace + Jet Black Sidebar) */}
+      <div className="flex-1 flex flex-col h-full min-w-0 relative z-10 bg-[#F7F7F5] text-[#0E0E10]">
 
         {/* Top Desktop Header */}
-        <header className="hidden md:flex items-center justify-between px-6 h-16 bg-[#0D0D11] border-b border-[#25252E] flex-shrink-0 z-40">
+        <header className="hidden md:flex items-center justify-between px-6 h-16 bg-white border-b border-[#E5E5E0] flex-shrink-0 z-40">
           
           <div className="flex items-center gap-3">
             <Link
               href="/"
               className="hm-btn hm-btn-secondary text-[12px] py-1.5 px-3"
             >
-              <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Globe className="w-3.5 h-3.5 text-[#C9A227]" />
               <span>{t.admin.backToSite}</span>
             </Link>
             <button
               onClick={() => setSpotlightOpen(true)}
-              className="flex items-center gap-3 px-3.5 py-1.5 rounded-lg bg-[#141419] border border-[#25252E] text-[#A8A49B] hover:border-[#D4AF37]/45 text-[13px] transition-all w-72 justify-between cursor-pointer"
+              className="flex items-center gap-3 px-3.5 py-1.5 rounded-lg bg-[#F7F7F5] border border-[#E5E5E0] text-[#7A7A82] hover:border-[#0E0E10] text-[13px] transition-all w-72 justify-between cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <Search className="w-4 h-4 text-[#D4AF37]" />
+                <Search className="w-4 h-4 text-[#C9A227]" />
                 <span>{t.admin.searchPlaceholder}</span>
               </div>
-              <kbd className="px-1.5 py-0.5 bg-[#0A0A0C] border border-[#25252E] text-[#A8A49B] rounded text-[10px] font-mono">Ctrl K</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white border border-[#E5E5E0] text-[#4A4A52] rounded text-[10px] font-mono">Ctrl K</kbd>
             </button>
           </div>
 
           <div className="flex items-center gap-3">
             <LanguageSelector variant="default" />
 
-            <div className="flex items-center gap-1.5 text-[12px] text-[#F2D06B] font-medium bg-[#D4AF37]/10 px-3 py-1.5 rounded-lg border border-[#D4AF37]/30">
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+            <div className="flex items-center gap-1.5 text-[12px] text-[#8F6F12] font-semibold bg-[#FBF7E9] px-3 py-1.5 rounded-lg border border-[#EEDCA3]">
+              <span className="w-2 h-2 rounded-full bg-[#C9A227]" />
               <span>{t.admin.systemLive}</span>
             </div>
-            <div className="flex items-center gap-2.5 pl-3 border-l border-[#25252E]">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#E5C158] to-[#B89225] text-[#0A0A0C] font-bold text-[12px] flex items-center justify-center">
+            <div className="flex items-center gap-2.5 pl-3 border-l border-[#E5E5E0]">
+              <div className="w-8 h-8 rounded-full bg-[#0E0E10] text-[#C9A227] font-bold text-[12px] flex items-center justify-center">
                 {adminInitial}
               </div>
               <div className="hidden lg:block text-left">
-                <div className="text-[13px] font-semibold text-[#F5F2EA] leading-tight">{t.admin.administrator}</div>
-                <div className="text-[11px] text-[#6F6C65] truncate max-w-[120px]">{adminEmail}</div>
+                <div className="text-[13px] font-semibold text-[#0E0E10] leading-tight">{t.admin.administrator}</div>
+                <div className="text-[11px] text-[#7A7A82] truncate max-w-[120px]">{adminEmail}</div>
               </div>
             </div>
           </div>
         </header>
 
-        <main className="flex-1 min-w-0 h-full overflow-y-auto p-6 md:p-8 bg-[#0A0A0C]">
+        <main className="flex-1 min-w-0 h-full overflow-y-auto p-6 md:p-8 bg-[#F7F7F5]">
           {children}
         </main>
       </div>

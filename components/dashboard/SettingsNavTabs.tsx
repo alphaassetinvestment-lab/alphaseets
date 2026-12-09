@@ -26,7 +26,7 @@ export default function SettingsNavTabs() {
   ];
 
   return (
-    <div className="flex items-center gap-1.5 p-1 bg-[#1A1A22] rounded-xl border border-[#25252E] overflow-x-auto mb-6">
+    <div className="flex items-center gap-1.5 p-1 bg-[#F2F2EE] rounded-xl border border-[#E5E5E0] overflow-x-auto mb-6">
       {tabs.map((tab) => {
         const Icon = tab.icon;
         const isActive = pathname === tab.href;
@@ -36,11 +36,11 @@ export default function SettingsNavTabs() {
             href={tab.href}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
               isActive
-                ? "bg-[#111115] text-[#F5F2EA] shadow-xs border border-[#25252E]"
-                : "text-[#A8A49B] hover:text-[#F5F2EA] hover:bg-[#111115]/60"
+                ? "bg-white text-[#0E0E10] shadow-xs border border-[#E5E5E0]"
+                : "text-[#4A4A52] hover:text-[#0E0E10] hover:bg-white"
             }`}
           >
-            <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#F2D06B]" : "text-slate-400"}`} />
+            <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#8F6F12]" : "text-slate-400"}`} />
             <span>{tab.label}</span>
           </Link>
         );

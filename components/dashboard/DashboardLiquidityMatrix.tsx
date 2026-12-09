@@ -101,23 +101,23 @@ export default function DashboardLiquidityMatrix({
   const isSimulated = totalInvested === 0;
 
   return (
-    <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#0A0A0C] p-6 shadow-xl text-white">
+    <div className="rounded-2xl border border-[#EEDCA3] bg-[#F7F7F5] p-6 shadow-xl text-white">
       {/* Title Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#D4AF37]/30">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EEDCA3]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#19160E] border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37]">
-            <Activity className="w-5 h-5 text-[#D4AF37]" />
+          <div className="w-10 h-10 rounded-xl bg-[#FBF7E9] border border-[#EEDCA3] flex items-center justify-center text-[#C9A227]">
+            <Activity className="w-5 h-5 text-[#C9A227]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-base font-extrabold text-white">
                 Space for Liquidity Control
               </h3>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#19160E] text-[#D4AF37] border border-[#D4AF37]/40">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#FBF7E9] text-[#C9A227] border border-[#EEDCA3]">
                 8 ASSETS LIVE
               </span>
             </div>
-            <p className="text-xs text-[#E5C158]">
+            <p className="text-xs text-[#8F6F12]">
               Capital allocated between <strong>Regular (5% weekly)</strong> and <strong>Premium (8.5% weekly)</strong> is hedged across 8 core liquidity channels.
             </p>
           </div>
@@ -125,7 +125,7 @@ export default function DashboardLiquidityMatrix({
 
         <button
           onClick={onOpenInvest}
-          className="px-4 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#F5F2EA] font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#D4AF37]/20 transition-all cursor-pointer shrink-0"
+          className="px-4 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0E0E10] font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#D4AF37]/20 transition-all cursor-pointer shrink-0"
         >
           <span>Deploy Capital</span>
           <ArrowUpRight className="w-4 h-4" />
@@ -135,17 +135,17 @@ export default function DashboardLiquidityMatrix({
       {/* 8-Asset Live Bar */}
       <div className="py-5">
         <div className="flex items-center justify-between mb-2 text-xs">
-          <div className="flex items-center gap-1.5 text-[#D6D2C9] font-medium">
-            <PieChart className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <div className="flex items-center gap-1.5 text-[#4A4A52] font-medium">
+            <PieChart className="w-3.5 h-3.5 text-[#C9A227]" />
             <span>Multi-Asset Liquidity Weight Distribution</span>
           </div>
-          <span className="text-[11px] font-mono text-[#E5C158]">
+          <span className="text-[11px] font-mono text-[#8F6F12]">
             {isSimulated ? "Simulated Base Allocation" : `Active Investment ($${totalInvested.toLocaleString()})`}
           </span>
         </div>
 
         {/* Multi-Segment Color Bar */}
-        <div className="h-3 w-full bg-[#111115] rounded-full overflow-hidden flex border border-[#D4AF37]/30">
+        <div className="h-3 w-full bg-white rounded-full overflow-hidden flex border border-[#EEDCA3]">
           {DASHBOARD_ASSETS.map((asset) => (
             <div
               key={asset.symbol}
@@ -173,8 +173,8 @@ export default function DashboardLiquidityMatrix({
               onClick={() => setSelectedSymbol(asset.symbol)}
               className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-[#111115] border-[#D4AF37]/50 ring-1 ring-[#D4AF37]/50 shadow-md shadow-[#D4AF37]/10"
-                  : "bg-[#0D0D11] border-[#D4AF37]/80 hover:border-[#D4AF37]/40 hover:bg-[#111115]"
+                  ? "bg-white border-[#C9A227] ring-1 ring-[#D4AF37]/50 shadow-md shadow-[#D4AF37]/10"
+                  : "bg-[#F7F7F5] border-[#D4AF37]/80 hover:border-[#EEDCA3] hover:bg-white"
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
@@ -185,15 +185,15 @@ export default function DashboardLiquidityMatrix({
                   />
                   <span className="font-extrabold font-mono text-xs text-white">{asset.symbol}</span>
                 </div>
-                <span className="text-[10px] font-mono font-bold text-emerald-400">
+                <span className="text-[10px] font-mono font-bold text-emerald-700">
                   {asset.change}
                 </span>
               </div>
 
-              <div className="text-[11px] text-[#E5C158] truncate">{asset.name}</div>
+              <div className="text-[11px] text-[#8F6F12] truncate">{asset.name}</div>
               
               <div className="mt-2 pt-2 border-t border-[#D4AF37]/60 flex justify-between items-baseline">
-                <span className="text-[10px] text-[#D4AF37]/70 font-mono">{asset.share}% Pool</span>
+                <span className="text-[10px] text-[#C9A227]/70 font-mono">{asset.share}% Pool</span>
                 <span className="text-xs font-mono font-bold text-white">
                   ${assetAllocAmount.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                 </span>
@@ -204,15 +204,15 @@ export default function DashboardLiquidityMatrix({
       </div>
 
       {/* Security Telemetry Footer */}
-      <div className="mt-5 pt-4 border-t border-[#D4AF37]/30 flex flex-wrap items-center justify-between gap-3 text-xs text-[#E5C158]">
+      <div className="mt-5 pt-4 border-t border-[#EEDCA3] flex flex-wrap items-center justify-between gap-3 text-xs text-[#8F6F12]">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+          <ShieldCheck className="w-4 h-4 text-[#C9A227]" />
           <span>Double-entry ledger verified · All 8 pools monitored with 24/7 liquidity feeds</span>
         </div>
         <div className="flex items-center gap-3 font-mono text-[11px]">
           <span className="text-white">Regular: <strong>5.0% / wk</strong></span>
-          <span className="text-[#D4AF37]/40">|</span>
-          <span className="text-[#D4AF37]">Premium: <strong>8.5% / wk</strong></span>
+          <span className="text-[#C9A227]/40">|</span>
+          <span className="text-[#C9A227]">Premium: <strong>8.5% / wk</strong></span>
         </div>
       </div>
     </div>

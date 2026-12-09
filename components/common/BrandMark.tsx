@@ -5,29 +5,28 @@ interface BrandMarkProps {
   className?: string;
 }
 
-export function BrandMark({ size = 36, className = "" }: BrandMarkProps) {
+export function BrandMark({ size = 34, className = "" }: BrandMarkProps) {
   return (
     <span
       style={{ width: size, height: size }}
-      className={`grid place-items-center rounded-[10px] bg-gradient-to-br from-[#1C180D] via-[#111115] to-[#0A0A0C] border border-[#D4AF37]/45 text-[#F2D06B] shadow-[0_0_20px_rgba(212,175,55,0.18)] shrink-0 ${className}`}
+      className={`grid place-items-center rounded-[9px] bg-[#0E0E10] text-[#C9A227] shrink-0 ${className}`}
       aria-hidden="true"
     >
       <svg
-        width={Math.round(size * 0.58)}
-        height={Math.round(size * 0.58)}
+        width={Math.round(size * 0.56)}
+        height={Math.round(size * 0.56)}
         viewBox="0 0 32 32"
         fill="none"
       >
         <path
           d="M16 3L28 16L16 29L4 16L16 3Z"
           stroke="currentColor"
-          strokeWidth="2.1"
+          strokeWidth="2.2"
           strokeLinejoin="round"
         />
         <path
-          d="M16 9L22.5 20.5H9.5L16 9Z"
+          d="M16 9.5L22 20.5H10L16 9.5Z"
           fill="currentColor"
-          fillOpacity="0.9"
         />
       </svg>
     </span>

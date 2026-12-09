@@ -34,7 +34,7 @@ export function CryptoCoinIcon({ symbol, className = "w-6 h-6", size = 24 }: { s
   }
 
   return (
-    <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center font-bold text-[10px] text-[#D6D2C9]">
+    <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center font-bold text-[10px] text-[#4A4A52]">
       {sym.slice(0, 3)}
     </div>
   );

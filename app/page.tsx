@@ -41,82 +41,82 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-[#0B0B0D] flex flex-col font-sans">
+    <div className="min-h-screen bg-white text-[#0E0E10] flex flex-col font-sans">
       <Navbar />
 
       <main className="flex-1">
-        {/* ── 1. High-Contrast Obsidian Hero with Crisp White Vault Card ── */}
-        <section className="py-24 sm:py-32 bg-[#09090B] text-[#F4F3EF]">
+        {/* ── 1. Clean White Hero (Primary Black, Secondary Gold, Tertiary White) ── */}
+        <section className="py-20 sm:py-28 bg-white border-b border-[#E5E5E0]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
               {/* Left Narrative */}
-              <div className="lg:col-span-7 space-y-8">
+              <div className="lg:col-span-7 space-y-7">
                 <p className="hm-section-label">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
                   <span>{cms.hero_badge}</span>
                 </p>
 
-                <h1 className="text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.06] text-white">
+                <h1 className="text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.06] text-[#0E0E10]">
                   {cms.hero_title}
                   <br />
-                  <span className="text-[#D4AF37]">{cms.hero_title_highlight}</span>
+                  <span className="text-[#C9A227]">{cms.hero_title_highlight}</span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-[#A1A1AA] max-w-lg leading-relaxed font-normal">
+                <p className="text-base sm:text-lg text-[#4A4A52] max-w-lg leading-relaxed font-normal">
                   {cms.hero_subtitle}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3.5 pt-2">
                   <Link
                     href="/dashboard"
-                    className="h-12 px-7 rounded-lg bg-[#D4AF37] hover:bg-[#E2C269] text-[#09090B] text-sm font-semibold inline-flex items-center gap-2 transition-colors no-underline"
+                    className="h-12 px-7 rounded-lg bg-[#0E0E10] hover:bg-[#232329] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors no-underline"
                   >
                     <span>{cms.hero_primary_cta}</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 text-[#C9A227]" />
                   </Link>
 
                   <button
                     onClick={() => setIsAuditModalOpen(true)}
-                    className="h-12 px-6 rounded-lg border border-white/20 hover:border-white/40 hover:bg-white/5 text-white text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+                    className="h-12 px-6 rounded-lg bg-white border border-[#E5E5E0] hover:border-[#0E0E10] text-[#0E0E10] text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
                   >
-                    <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+                    <ShieldCheck className="w-4 h-4 text-[#C9A227]" />
                     <span>{cms.hero_secondary_cta}</span>
                   </button>
                 </div>
               </div>
 
-              {/* Right Crisp White Vault Snapshot */}
+              {/* Right Vault Card */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl bg-white text-[#0B0B0D] border border-white/10 p-8 shadow-2xl space-y-8">
+                <div className="rounded-2xl bg-[#F7F7F5] border border-[#E5E5E0] p-8 space-y-8">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#71717A]">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#7A7A82]">
                       Escrow Vault #4819
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#94741C] bg-[#FBF7EA] border border-[#ECD99D] px-2.5 py-0.5 rounded-full">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#8F6F12] bg-[#FBF7E9] border border-[#EEDCA3] px-2.5 py-0.5 rounded-full">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
                       Protected
                     </span>
                   </div>
 
                   <div>
-                    <p className="text-xs text-[#71717A] mb-1.5">Total Escrowed Value</p>
-                    <p className="text-4xl font-bold font-mono tracking-tight text-[#0B0B0D]">
-                      $124,500<span className="text-[#A1A1AA]">.00</span>
+                    <p className="text-xs text-[#7A7A82] mb-1.5">Total Escrowed Value</p>
+                    <p className="text-4xl font-bold font-mono tracking-tight text-[#0E0E10]">
+                      $124,500<span className="text-[#7A7A82]">.00</span>
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E4E4E7]">
+                  <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E5E5E0]">
                     <div>
-                      <p className="text-[11px] text-[#71717A] mb-1">Credit Line</p>
-                      <p className="text-sm font-semibold font-mono text-[#0B0B0D]">70% LTV</p>
+                      <p className="text-[11px] text-[#7A7A82] mb-1">Credit Line</p>
+                      <p className="text-sm font-semibold font-mono text-[#0E0E10]">70% LTV</p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-[#71717A] mb-1">Rebalancing</p>
-                      <p className="text-sm font-semibold font-mono text-[#94741C]">Active</p>
+                      <p className="text-[11px] text-[#7A7A82] mb-1">Rebalancing</p>
+                      <p className="text-sm font-semibold font-mono text-[#8F6F12]">Active</p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-[#71717A] mb-1">Custody</p>
-                      <p className="text-sm font-semibold font-mono text-[#0B0B0D]">Self</p>
+                      <p className="text-[11px] text-[#7A7A82] mb-1">Custody</p>
+                      <p className="text-sm font-semibold font-mono text-[#0E0E10]">Self</p>
                     </div>
                   </div>
                 </div>
@@ -125,25 +125,25 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 2. Subtle Market Ticker ── */}
+        {/* ── 2. Clean Light Market Ticker ── */}
         <TradingViewTicker />
 
-        {/* ── 3. Three Core Services (Clean White) ── */}
+        {/* ── 3. Three Core Services ── */}
         <ServicesSection />
 
-        {/* ── 4. AI Cryptocurrency Management System (Warm Ivory + Black Calc) ── */}
+        {/* ── 4. Multi-Asset Portfolios ── */}
         <AiCryptoManagementSection />
 
-        {/* ── 5. ATFC Reserve Deposit (Clean White) ── */}
+        {/* ── 5. USDT Treasury Settlement ── */}
         <AtfcDepositSection />
 
-        {/* ── 6. Referral Tiers (Warm Ivory) ── */}
+        {/* ── 6. Referral Tiers ── */}
         <ReferralSection />
 
-        {/* ── 7. Protocol Scale Metrics (Obsidian Black) ── */}
+        {/* ── 7. Protocol Scale Metrics ── */}
         <TotalCapitalSection />
 
-        {/* ── 8. Testimonials (Clean White) ── */}
+        {/* ── 8. Testimonials ── */}
         <TestimonialsSection />
       </main>
 

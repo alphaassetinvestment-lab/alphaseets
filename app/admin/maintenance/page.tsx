@@ -34,55 +34,55 @@ export default function AdminMaintenancePage() {
     <div className="space-y-6 max-w-4xl">
       
       <div>
-        <h1 className="text-2xl font-extrabold text-[#F5F2EA]">System Maintenance & Utilities</h1>
-        <p className="text-xs text-[#A8A49B] mt-1">Monitor server health, trigger manual cache purges, and check automated edge cron jobs.</p>
+        <h1 className="text-2xl font-extrabold text-[#0E0E10]">System Maintenance & Utilities</h1>
+        <p className="text-xs text-[#4A4A52] mt-1">Monitor server health, trigger manual cache purges, and check automated edge cron jobs.</p>
       </div>
 
       {msg && (
-        <div className="p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold bg-emerald-500/10 border border-emerald-500/25 text-emerald-400">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+        <div className="p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold bg-emerald-50 border border-emerald-200 text-emerald-700">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" />
           <span>{msg}</span>
         </div>
       )}
 
       {/* Health Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="minimal-card p-5 border-[#25252E] space-y-2">
-          <div className="flex items-center justify-between text-[#A8A49B]">
+        <div className="minimal-card p-5 border-[#E5E5E0] space-y-2">
+          <div className="flex items-center justify-between text-[#4A4A52]">
             <span className="text-xs font-bold uppercase">System Version</span>
             <Server className="w-4 h-4 text-indigo-600" />
           </div>
-          <div className="text-xl font-extrabold text-[#F5F2EA]">v2.4.0 (Next.js)</div>
-          <div className="text-[10px] text-emerald-400 font-bold">Up to date</div>
+          <div className="text-xl font-extrabold text-[#0E0E10]">v2.4.0 (Next.js)</div>
+          <div className="text-[10px] text-emerald-700 font-bold">Up to date</div>
         </div>
 
-        <div className="minimal-card p-5 border-[#25252E] space-y-2">
-          <div className="flex items-center justify-between text-[#A8A49B]">
+        <div className="minimal-card p-5 border-[#E5E5E0] space-y-2">
+          <div className="flex items-center justify-between text-[#4A4A52]">
             <span className="text-xs font-bold uppercase">Cron Worker</span>
             <Cpu className="w-4 h-4 text-indigo-600" />
           </div>
-          <div className="text-xl font-extrabold text-emerald-400">ACTIVE</div>
-          <div className="text-[10px] text-[#A8A49B]">process-payouts Edge Function</div>
+          <div className="text-xl font-extrabold text-emerald-700">ACTIVE</div>
+          <div className="text-[10px] text-[#4A4A52]">process-payouts Edge Function</div>
         </div>
 
-        <div className="minimal-card p-5 border-[#25252E] space-y-2">
-          <div className="flex items-center justify-between text-[#A8A49B]">
+        <div className="minimal-card p-5 border-[#E5E5E0] space-y-2">
+          <div className="flex items-center justify-between text-[#4A4A52]">
             <span className="text-xs font-bold uppercase">Database Provider</span>
             <Database className="w-4 h-4 text-indigo-600" />
           </div>
-          <div className="text-xl font-extrabold text-[#F5F2EA]">Supabase Postgres</div>
-          <div className="text-[10px] text-emerald-400 font-bold">Optimal performance</div>
+          <div className="text-xl font-extrabold text-[#0E0E10]">Supabase Postgres</div>
+          <div className="text-[10px] text-emerald-700 font-bold">Optimal performance</div>
         </div>
       </div>
 
       {/* Actions Card */}
-      <div className="minimal-card p-6 border-[#25252E] space-y-4">
-        <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+      <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+        <h3 className="text-sm font-extrabold text-[#0E0E10] flex items-center space-x-2">
           <Wrench className="w-4 h-4 text-indigo-600" />
           <span>System Cache Purge</span>
         </h3>
 
-        <p className="text-xs text-[#A8A49B]">
+        <p className="text-xs text-[#4A4A52]">
           Purges application state caches, statically rendered pages, and temporary sessions. Useful after updating global settings or theme configurations.
         </p>
 

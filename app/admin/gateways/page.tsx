@@ -150,8 +150,8 @@ export default function AdminGatewaysPage() {
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Payment Deposit Gateways</h1>
-          <p className="text-xs text-[#A8A49B] mt-1">Configure crypto wallet addresses, bank details, and deposit fees.</p>
+          <h1 className="text-2xl font-extrabold text-[#0E0E10]">Payment Deposit Gateways</h1>
+          <p className="text-xs text-[#4A4A52] mt-1">Configure crypto wallet addresses, bank details, and deposit fees.</p>
         </div>
 
         <button
@@ -167,7 +167,7 @@ export default function AdminGatewaysPage() {
       {/* Gateways Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {gateways.map((g) => (
-          <div key={g.id} className="minimal-card p-6 border-[#25252E] flex flex-col justify-between space-y-4 relative">
+          <div key={g.id} className="minimal-card p-6 border-[#E5E5E0] flex flex-col justify-between space-y-4 relative">
             <div>
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold uppercase font-mono">
@@ -192,20 +192,20 @@ export default function AdminGatewaysPage() {
                 </div>
               </div>
 
-              <h3 className="text-lg font-extrabold text-[#F5F2EA] mt-3">{g.name}</h3>
-              <p className="text-xs font-mono text-[#A8A49B] mt-1 truncate">{g.wallet_address || "No address set"}</p>
+              <h3 className="text-lg font-extrabold text-[#0E0E10] mt-3">{g.name}</h3>
+              <p className="text-xs font-mono text-[#4A4A52] mt-1 truncate">{g.wallet_address || "No address set"}</p>
 
-              <div className="mt-4 pt-4 border-t border-[#1E1E26] space-y-2 text-xs">
+              <div className="mt-4 pt-4 border-t border-[#EFEFEB] space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#A8A49B]">Min - Max Deposit:</span>
-                  <span className="font-mono font-extrabold text-[#F5F2EA]">${g.min_limit} - ${g.max_limit}</span>
+                  <span className="text-[#4A4A52]">Min - Max Deposit:</span>
+                  <span className="font-mono font-extrabold text-[#0E0E10]">${g.min_limit} - ${g.max_limit}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#A8A49B]">Deposit Charge:</span>
+                  <span className="text-[#4A4A52]">Deposit Charge:</span>
                   <span className="font-bold text-indigo-600">${g.fixed_charge} + {g.percent_charge}%</span>
                 </div>
                 {g.instructions && (
-                  <div className="pt-2 text-[11px] text-[#A8A49B] line-clamp-2">
+                  <div className="pt-2 text-[11px] text-[#4A4A52] line-clamp-2">
                     {g.instructions}
                   </div>
                 )}
@@ -218,20 +218,20 @@ export default function AdminGatewaysPage() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative text-[#E8E2D2]">
+          <div className="bg-white border border-[#E5E5E0] rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative text-[#0E0E10]">
             
-            <div className="flex items-center justify-between border-b border-[#1E1E26] pb-3">
-              <h3 className="text-sm font-extrabold text-[#F5F2EA]">{editingId ? "Edit Gateway" : "Add Payment Gateway"}</h3>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-[#D6D2C9] p-1 rounded-lg hover:bg-[#1A1A22] transition-colors">
+            <div className="flex items-center justify-between border-b border-[#EFEFEB] pb-3">
+              <h3 className="text-sm font-extrabold text-[#0E0E10]">{editingId ? "Edit Gateway" : "Add Payment Gateway"}</h3>
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-[#4A4A52] p-1 rounded-lg hover:bg-[#F2F2EE] transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {msg && (
               <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-                msg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
+                msg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-600"
               }`}>
-                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
+                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
                 <span>{msg.text}</span>
               </div>
             )}
@@ -239,114 +239,114 @@ export default function AdminGatewaysPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Gateway Name</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Gateway Name</label>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. USDT (TRC20)"
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Unique Code</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Unique Code</label>
                   <input
                     type="text"
                     required
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder="e.g. usdt_trc20"
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Min Limit ($)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Min Limit ($)</label>
                   <input
                     type="number"
                     required
                     value={minLimit}
                     onChange={(e) => setMinLimit(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Max Limit ($)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Max Limit ($)</label>
                   <input
                     type="number"
                     required
                     value={maxLimit}
                     onChange={(e) => setMaxLimit(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Fixed Charge ($)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Fixed Charge ($)</label>
                   <input
                     type="number"
                     value={fixedCharge}
                     onChange={(e) => setFixedCharge(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Percent Charge (%)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Percent Charge (%)</label>
                   <input
                     type="number"
                     step="0.01"
                     value={percentCharge}
                     onChange={(e) => setPercentCharge(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Wallet Address / Account Details</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Wallet Address / Account Details</label>
                 <input
                   type="text"
                   value={walletAddress}
                   onChange={(e) => setWalletAddress(e.target.value)}
                   placeholder="e.g. T9yD14Nj9j7x8kL2m1n0PqRsTuVwXyZ3aB"
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-mono"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Payment Instructions for User</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Payment Instructions for User</label>
                 <textarea
                   value={instructions}
                   onChange={(e) => setInstructions(e.target.value)}
                   placeholder="Instructions shown to user during deposit..."
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Gateway QR Code Image (Optional)</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Gateway QR Code Image (Optional)</label>
                 <div className="space-y-2">
                   <input
                     type="file"
                     accept="image/png, image/jpeg, image/webp"
                     onChange={(e) => setQrCodeFile(e.target.files?.[0] || null)}
-                    className="block w-full text-xs text-[#A8A49B] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+                    className="block w-full text-xs text-[#4A4A52] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
                   />
                   <input
                     type="text"
                     value={qrCodeUrl}
                     onChange={(e) => setQrCodeUrl(e.target.value)}
                     placeholder="Or paste QR Code image URL..."
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                   {qrCodeUrl && (
                     <div className="flex items-center space-x-2 pt-1">
-                      <img src={qrCodeUrl} alt="QR Code Preview" className="w-16 h-16 object-contain rounded-lg border border-[#25252E] bg-[#111115] p-1" />
-                      <span className="text-[10px] text-[#A8A49B]">QR Code Preview</span>
+                      <img src={qrCodeUrl} alt="QR Code Preview" className="w-16 h-16 object-contain rounded-lg border border-[#E5E5E0] bg-white p-1" />
+                      <span className="text-[10px] text-[#4A4A52]">QR Code Preview</span>
                     </div>
                   )}
                 </div>

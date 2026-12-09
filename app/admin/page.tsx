@@ -107,35 +107,35 @@ export default function AdminDashboardPage() {
       {/* Page Header with Cron Trigger */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#F5F2EA]">System Executive Dashboard</h1>
-          <p className="text-xs text-[#A8A49B] mt-1 font-medium">Platform financial analytics, pending queue, and operational overview.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-[#0E0E10]">System Executive Dashboard</h1>
+          <p className="text-xs text-[#4A4A52] mt-1 font-medium">Platform financial analytics, pending queue, and operational overview.</p>
         </div>
 
         <button
           type="button"
           disabled={cronRunning}
           onClick={handleRunCron}
-          className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#19160E] hover:bg-[#0A0A0C] border border-[#D4AF37]/30 shadow-md shadow-[#D4AF37]/15 flex items-center space-x-2 self-start sm:self-auto cursor-pointer transition-all"
+          className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#FBF7E9] hover:bg-[#F7F7F5] border border-[#EEDCA3] shadow-md shadow-[#D4AF37]/15 flex items-center space-x-2 self-start sm:self-auto cursor-pointer transition-all"
         >
-          <Play className={`w-3.5 h-3.5 text-[#D4AF37] ${cronRunning ? "animate-spin" : ""}`} />
+          <Play className={`w-3.5 h-3.5 text-[#C9A227] ${cronRunning ? "animate-spin" : ""}`} />
           <span>{cronRunning ? "Executing Engine..." : "Run Interest Payout Engine"}</span>
         </button>
       </div>
 
       {cronResult && (
         <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-medium ${
-          cronResult.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-800"
+          cronResult.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-800"
         }`}>
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" />
           <span>{cronResult.text}</span>
         </div>
       )}
 
       {/* Pending Deposits Alert Banner */}
       {stats.pendingDeposits > 0 && (
-        <div className="bg-[#0A0A0C] text-white border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center justify-between shadow-lg shadow-[#0A0A0C]/20">
+        <div className="bg-[#F7F7F5] text-white border border-[#EEDCA3] rounded-2xl p-4 flex items-center justify-between shadow-lg shadow-[#0A0A0C]/20">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#19160E] text-[#D4AF37] border border-[#D4AF37]/30 flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#FBF7E9] text-[#C9A227] border border-[#EEDCA3] flex items-center justify-center font-bold text-xs">
               {stats.pendingDeposits}
             </div>
             <div>
@@ -143,7 +143,7 @@ export default function AdminDashboardPage() {
               <div className="text-xs text-slate-300 font-normal">Investors have submitted funding receipts that require manual verification and wallet crediting.</div>
             </div>
           </div>
-          <Link href="/admin/deposits" className="px-3.5 py-1.5 rounded-lg bg-[#D4AF37] text-[#0A0A0C] text-xs font-bold hover:bg-[#111115] transition-colors">
+          <Link href="/admin/deposits" className="px-3.5 py-1.5 rounded-lg bg-[#0E0E10] text-white text-xs font-bold hover:bg-white transition-colors">
             Review Deposits →
           </Link>
         </div>
@@ -154,22 +154,22 @@ export default function AdminDashboardPage() {
         {statCards.map((card, idx) => {
           const Icon = card.icon;
           const topColors = [
-            "bg-[#19160E]",
+            "bg-[#FBF7E9]",
             "bg-[#D4AF37]",
-            "bg-[#0A0A0C]",
+            "bg-[#F7F7F5]",
             "bg-gradient-to-r from-[#1A160D] to-[#D4AF37]"
           ];
           return (
             <Link key={card.label} href={card.href} className="group block">
-              <div className="relative overflow-hidden bg-[#111115] border border-[#25252E] rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-[#D4AF37]/50 hover:shadow-md transition-all duration-200">
+              <div className="relative overflow-hidden bg-white border border-[#E5E5E0] rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-[#C9A227] hover:shadow-md transition-all duration-200">
                 <div className={`absolute top-0 left-0 right-0 h-1 ${topColors[idx % topColors.length]}`} />
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold text-[#A8A49B] uppercase tracking-wider leading-tight">{card.label}</span>
-                  <div className="p-2 rounded-lg bg-[#1A1A22] border border-[#25252E] text-[#F2D06B] group-hover:bg-[#D4AF37]/10 transition-colors">
+                  <span className="text-[11px] font-bold text-[#4A4A52] uppercase tracking-wider leading-tight">{card.label}</span>
+                  <div className="p-2 rounded-lg bg-[#F2F2EE] border border-[#E5E5E0] text-[#8F6F12] group-hover:bg-[#FBF7E9] transition-colors">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-2xl font-extrabold tracking-tight text-[#F5F2EA] font-mono tabular-nums">{card.value}</div>
+                <div className="text-2xl font-extrabold tracking-tight text-[#0E0E10] font-mono tabular-nums">{card.value}</div>
                 <div className={`text-[11px] mt-1 font-medium ${card.alert ? "text-amber-600 font-bold" : "text-slate-400"}`}>{card.sub}</div>
               </div>
             </Link>
@@ -181,20 +181,20 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         {/* Graph 1: Inflow vs Outflow */}
-        <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
+        <div className="bg-white border border-[#E5E5E0] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-[#F5F2EA] uppercase tracking-wider flex items-center space-x-1.5">
-              <BarChart3 className="w-4 h-4 text-[#F2D06B]" />
+            <h3 className="text-xs font-bold text-[#0E0E10] uppercase tracking-wider flex items-center space-x-1.5">
+              <BarChart3 className="w-4 h-4 text-[#8F6F12]" />
               <span>Cash Inflow vs Outflow</span>
             </h3>
-            <span className="text-[10px] font-medium text-[#F2D06B] bg-[#D4AF37]/10 px-2 py-0.5 rounded-md border border-[#D4AF37]/20">30-Day Trend</span>
+            <span className="text-[10px] font-medium text-[#8F6F12] bg-[#FBF7E9] px-2 py-0.5 rounded-md border border-[#D4AF37]/20">30-Day Trend</span>
           </div>
 
           <div className="h-32 flex items-end justify-between gap-2 pt-4 px-2">
             {[40, 65, 80, 50, 90, 75, 100].map((val, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-1">
                 <div className="w-full flex items-end gap-1 h-full">
-                  <div className="bg-[#19160E] w-1/2 rounded-t-xs transition-all" style={{ height: `${val}%` }} title={`Deposits: ${val}%`} />
+                  <div className="bg-[#FBF7E9] w-1/2 rounded-t-xs transition-all" style={{ height: `${val}%` }} title={`Deposits: ${val}%`} />
                   <div className="bg-[#D4AF37] w-1/2 rounded-t-xs transition-all" style={{ height: `${val * 0.4}%` }} title={`Withdrawals: ${val * 0.4}%`} />
                 </div>
                 <span className="text-[9px] text-slate-400 font-mono">W{i + 1}</span>
@@ -202,9 +202,9 @@ export default function AdminDashboardPage() {
             ))}
           </div>
 
-          <div className="flex items-center justify-center space-x-4 text-[11px] font-medium text-[#A8A49B] pt-2 border-t border-[#1E1E26]">
+          <div className="flex items-center justify-center space-x-4 text-[11px] font-medium text-[#4A4A52] pt-2 border-t border-[#EFEFEB]">
             <div className="flex items-center space-x-1.5">
-              <span className="w-2.5 h-2.5 rounded-xs bg-[#19160E]" />
+              <span className="w-2.5 h-2.5 rounded-xs bg-[#FBF7E9]" />
               <span>Deposits</span>
             </div>
             <div className="flex items-center space-x-1.5">
@@ -215,13 +215,13 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Graph 2: Investor Registration Curve */}
-        <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
+        <div className="bg-white border border-[#E5E5E0] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-[#F5F2EA] uppercase tracking-wider flex items-center space-x-1.5">
-              <Users className="w-4 h-4 text-[#F2D06B]" />
+            <h3 className="text-xs font-bold text-[#0E0E10] uppercase tracking-wider flex items-center space-x-1.5">
+              <Users className="w-4 h-4 text-[#8F6F12]" />
               <span>User Acquisition Growth</span>
             </h3>
-            <span className="text-[10px] font-medium text-[#F2D06B] bg-[#D4AF37]/15 px-2 py-0.5 rounded-md border border-[#D4AF37]/30">+24% MoM</span>
+            <span className="text-[10px] font-medium text-[#8F6F12] bg-[#FBF7E9] px-2 py-0.5 rounded-md border border-[#EEDCA3]">+24% MoM</span>
           </div>
 
           <div className="h-32 flex items-end justify-between gap-2 pt-4 px-2">
@@ -233,28 +233,28 @@ export default function AdminDashboardPage() {
             ))}
           </div>
 
-          <div className="text-[11px] text-[#A8A49B] text-center pt-2 border-t border-[#1E1E26] font-normal">
+          <div className="text-[11px] text-[#4A4A52] text-center pt-2 border-t border-[#EFEFEB] font-normal">
             Steady upward trajectory in active investor accounts.
           </div>
         </div>
 
         {/* Graph 3: Active Yield Packages */}
-        <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
+        <div className="bg-white border border-[#E5E5E0] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-[#F5F2EA] uppercase tracking-wider flex items-center space-x-1.5">
-              <TrendingUp className="w-4 h-4 text-[#F2D06B]" />
+            <h3 className="text-xs font-bold text-[#0E0E10] uppercase tracking-wider flex items-center space-x-1.5">
+              <TrendingUp className="w-4 h-4 text-[#8F6F12]" />
               <span>Active Yield Packages</span>
             </h3>
-            <span className="text-[10px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/25">Healthy</span>
+            <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">Healthy</span>
           </div>
 
           <div className="h-32 flex items-center justify-center relative">
-            <div className="w-24 h-24 rounded-full border-8 border-[#1E1E26] border-t-[#D4AF37] border-r-[#D4AF37] flex items-center justify-center">
-              <span className="font-mono tabular-nums font-bold text-[#F5F2EA] text-xs">84% Paid</span>
+            <div className="w-24 h-24 rounded-full border-8 border-[#EFEFEB] border-t-[#D4AF37] border-r-[#D4AF37] flex items-center justify-center">
+              <span className="font-mono tabular-nums font-bold text-[#0E0E10] text-xs">84% Paid</span>
             </div>
           </div>
 
-          <div className="flex justify-between text-[10px] text-[#A8A49B] font-medium pt-2 border-t border-[#1E1E26]">
+          <div className="flex justify-between text-[10px] text-[#4A4A52] font-medium pt-2 border-t border-[#EFEFEB]">
             <span>Starter: 45%</span>
             <span>Silver: 35%</span>
             <span>Gold: 20%</span>
@@ -265,12 +265,12 @@ export default function AdminDashboardPage() {
 
       {/* KYC Pending Banner */}
       {stats.pendingKyc > 0 && (
-        <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center justify-between shadow-xs">
+        <div className="bg-[#FBF7E9] border border-[#EEDCA3] rounded-2xl p-4 flex items-center justify-between shadow-xs">
           <div className="flex items-center gap-3">
-            <FileCheck className="w-5 h-5 text-[#F2D06B]" />
+            <FileCheck className="w-5 h-5 text-[#8F6F12]" />
             <div>
               <div className="text-sm font-semibold text-amber-900">{stats.pendingKyc} KYC Verification{stats.pendingKyc > 1 ? "s" : ""} Awaiting Review</div>
-              <div className="text-xs text-[#F2D06B] font-normal">Documents submitted by users require manual approval.</div>
+              <div className="text-xs text-[#8F6F12] font-normal">Documents submitted by users require manual approval.</div>
             </div>
           </div>
           <Link href="/admin/kyc" className="px-3.5 py-1.5 rounded-lg bg-amber-700 text-white text-xs font-semibold hover:bg-amber-800 transition-colors">
@@ -283,12 +283,12 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         {/* Recent Deposits */}
-        <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+        <div className="bg-white border border-[#E5E5E0] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
           <div className="flex items-center justify-between mb-5">
-            <h3 className="text-sm font-bold text-[#F5F2EA] flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#D6D2C9]" /> Recent Deposits
+            <h3 className="text-sm font-bold text-[#0E0E10] flex items-center gap-2">
+              <Clock className="w-4 h-4 text-[#4A4A52]" /> Recent Deposits
             </h3>
-            <Link href="/admin/deposits" className="text-xs text-[#A8A49B] hover:text-[#F5F2EA] font-semibold">
+            <Link href="/admin/deposits" className="text-xs text-[#4A4A52] hover:text-[#0E0E10] font-semibold">
               View All ({stats.pendingDeposits} Pending) →
             </Link>
           </div>
@@ -296,14 +296,14 @@ export default function AdminDashboardPage() {
             {recentDeposits.length === 0 ? (
               <div className="text-xs text-zinc-400 py-6 text-center">No deposit records found.</div>
             ) : recentDeposits.map((dep: any) => (
-              <div key={dep.id} className="flex items-center justify-between p-3 rounded-xl bg-[#141419] border border-[#25252E] text-xs">
+              <div key={dep.id} className="flex items-center justify-between p-3 rounded-xl bg-[#F7F7F5] border border-[#E5E5E0] text-xs">
                 <div>
-                  <div className="font-semibold text-[#F5F2EA] uppercase">{dep.gateway || dep.gateway_name || "USDT TRC20"}</div>
+                  <div className="font-semibold text-[#0E0E10] uppercase">{dep.gateway || dep.gateway_name || "USDT TRC20"}</div>
                   <div className="text-[10px] text-zinc-400 font-mono tabular-nums">{dep.transaction_id || dep.trx_id || "—"}</div>
                 </div>
                 <div className="text-right">
-                  <div className="font-mono tabular-nums font-bold text-[#F5F2EA]">${Number(dep.amount || dep.final_amount || 0).toFixed(2)}</div>
-                  <span className={`text-[10px] font-medium uppercase ${dep.status === "pending" ? "text-amber-600" : dep.status === "approved" ? "text-emerald-400" : "text-rose-400"}`}>
+                  <div className="font-mono tabular-nums font-bold text-[#0E0E10]">${Number(dep.amount || dep.final_amount || 0).toFixed(2)}</div>
+                  <span className={`text-[10px] font-medium uppercase ${dep.status === "pending" ? "text-amber-600" : dep.status === "approved" ? "text-emerald-700" : "text-rose-600"}`}>
                     {dep.status}
                   </span>
                 </div>
@@ -313,12 +313,12 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Recent Withdrawals */}
-        <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+        <div className="bg-white border border-[#E5E5E0] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
           <div className="flex items-center justify-between mb-5">
-            <h3 className="text-sm font-bold text-[#F5F2EA] flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#D6D2C9]" /> Recent Withdrawals
+            <h3 className="text-sm font-bold text-[#0E0E10] flex items-center gap-2">
+              <Clock className="w-4 h-4 text-[#4A4A52]" /> Recent Withdrawals
             </h3>
-            <Link href="/admin/withdrawals" className="text-xs text-[#A8A49B] hover:text-[#F5F2EA] font-semibold">
+            <Link href="/admin/withdrawals" className="text-xs text-[#4A4A52] hover:text-[#0E0E10] font-semibold">
               View All ({stats.pendingWithdrawals} Pending) →
             </Link>
           </div>
@@ -326,14 +326,14 @@ export default function AdminDashboardPage() {
             {recentWithdrawals.length === 0 ? (
               <div className="text-xs text-zinc-400 py-6 text-center">No withdrawal records found.</div>
             ) : recentWithdrawals.map((w: any) => (
-              <div key={w.id} className="flex items-center justify-between p-3 rounded-xl bg-[#141419] border border-[#25252E] text-xs">
+              <div key={w.id} className="flex items-center justify-between p-3 rounded-xl bg-[#F7F7F5] border border-[#E5E5E0] text-xs">
                 <div>
-                  <div className="font-semibold text-[#F5F2EA]">{w.method_name}</div>
+                  <div className="font-semibold text-[#0E0E10]">{w.method_name}</div>
                   <div className="text-[10px] text-zinc-400">{new Date(w.created_at).toLocaleDateString()}</div>
                 </div>
                 <div className="text-right">
-                  <div className="font-mono tabular-nums font-bold text-[#F5F2EA]">${Number(w.net_amount || w.amount || 0).toFixed(2)}</div>
-                  <span className={`text-[10px] font-medium uppercase ${w.status === "pending" ? "text-amber-600" : w.status === "approved" ? "text-emerald-400" : "text-rose-400"}`}>
+                  <div className="font-mono tabular-nums font-bold text-[#0E0E10]">${Number(w.net_amount || w.amount || 0).toFixed(2)}</div>
+                  <span className={`text-[10px] font-medium uppercase ${w.status === "pending" ? "text-amber-600" : w.status === "approved" ? "text-emerald-700" : "text-rose-600"}`}>
                     {w.status}
                   </span>
                 </div>

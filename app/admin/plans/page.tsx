@@ -235,8 +235,8 @@ export default function AdminPlansPage() {
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Investment Packages Configuration</h1>
-          <p className="text-xs text-[#A8A49B] mt-1">Manage return rates, deposit bounds, compounding intervals, and plan visibility.</p>
+          <h1 className="text-2xl font-extrabold text-[#0E0E10]">Investment Packages Configuration</h1>
+          <p className="text-xs text-[#4A4A52] mt-1">Manage return rates, deposit bounds, compounding intervals, and plan visibility.</p>
         </div>
 
         <button
@@ -256,10 +256,10 @@ export default function AdminPlansPage() {
           <span className="text-xs font-semibold">Loading investment plans...</span>
         </div>
       ) : plans.length === 0 ? (
-        <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-12 text-center space-y-4">
+        <div className="bg-white border border-[#E5E5E0] rounded-2xl p-12 text-center space-y-4">
           <TrendingUp className="w-10 h-10 text-slate-400 mx-auto" />
-          <h3 className="text-base font-bold text-[#E8E2D2]">No Investment Plans Found</h3>
-          <p className="text-xs text-[#A8A49B] max-w-sm mx-auto">Create your first investment tier to allow investors to allocate funds.</p>
+          <h3 className="text-base font-bold text-[#0E0E10]">No Investment Plans Found</h3>
+          <p className="text-xs text-[#4A4A52] max-w-sm mx-auto">Create your first investment tier to allow investors to allocate funds.</p>
           <button
             onClick={handleOpenCreate}
             className="minimal-btn-primary px-4 py-2 rounded-xl text-xs font-bold"
@@ -272,8 +272,8 @@ export default function AdminPlansPage() {
           {plans.map((plan) => (
             <div
               key={plan.id}
-              className={`minimal-card p-6 border-[#25252E] flex flex-col justify-between space-y-4 relative transition-all ${
-                !plan.is_active ? "opacity-60 bg-[#141419] border-dashed" : "bg-[#111115] hover:border-indigo-200"
+              className={`minimal-card p-6 border-[#E5E5E0] flex flex-col justify-between space-y-4 relative transition-all ${
+                !plan.is_active ? "opacity-60 bg-[#F7F7F5] border-dashed" : "bg-white hover:border-indigo-200"
               }`}
             >
               <div>
@@ -290,46 +290,46 @@ export default function AdminPlansPage() {
                     title={plan.is_active ? "Click to Disable" : "Click to Enable"}
                   >
                     {plan.is_active ? (
-                      <ToggleRight className="w-6 h-6 text-emerald-400" />
+                      <ToggleRight className="w-6 h-6 text-emerald-700" />
                     ) : (
                       <ToggleLeft className="w-6 h-6 text-slate-400" />
                     )}
-                    <span className={`text-[10px] font-bold ${plan.is_active ? "text-emerald-400" : "text-slate-400"}`}>
+                    <span className={`text-[10px] font-bold ${plan.is_active ? "text-emerald-700" : "text-slate-400"}`}>
                       {plan.is_active ? "ACTIVE" : "DISABLED"}
                     </span>
                   </button>
                 </div>
 
-                <h3 className="text-lg font-extrabold text-[#F5F2EA] mt-3">{plan.name}</h3>
-                <p className="text-xs text-[#A8A49B] mt-1 line-clamp-2">{plan.description || "Structured yield investment package."}</p>
+                <h3 className="text-lg font-extrabold text-[#0E0E10] mt-3">{plan.name}</h3>
+                <p className="text-xs text-[#4A4A52] mt-1 line-clamp-2">{plan.description || "Structured yield investment package."}</p>
 
                 {/* Metrics Table */}
-                <div className="mt-4 pt-4 border-t border-[#1E1E26] space-y-2 text-xs">
+                <div className="mt-4 pt-4 border-t border-[#EFEFEB] space-y-2 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-[#A8A49B]">Return Rate:</span>
+                    <span className="text-[#4A4A52]">Return Rate:</span>
                     <span className="font-extrabold text-indigo-600 font-mono">
                       {plan.roi_percentage}% {plan.payout_interval_hours === 168 ? "/ week" : plan.payout_interval_hours === 24 ? "/ day" : `/ ${plan.payout_interval_hours}h`}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#A8A49B]">Interval Frequency:</span>
-                    <span className="font-bold text-[#F5F2EA]">
+                    <span className="text-[#4A4A52]">Interval Frequency:</span>
+                    <span className="font-bold text-[#0E0E10]">
                       {plan.payout_interval_hours === 168 ? "Every Week (168h)" : plan.payout_interval_hours === 24 ? "Every Day (24h)" : `${plan.payout_interval_hours} Hours`}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#A8A49B]">Total Duration:</span>
-                    <span className="font-bold text-[#F5F2EA]">{plan.total_payout_periods} Periods</span>
+                    <span className="text-[#4A4A52]">Total Duration:</span>
+                    <span className="font-bold text-[#0E0E10]">{plan.total_payout_periods} Periods</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#A8A49B]">Min - Max Deposit:</span>
-                    <span className="font-mono font-extrabold text-[#F5F2EA]">
+                    <span className="text-[#4A4A52]">Min - Max Deposit:</span>
+                    <span className="font-mono font-extrabold text-[#0E0E10]">
                       ${Number(plan.min_amount).toLocaleString()} - ${Number(plan.max_amount).toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#A8A49B]">Capital Return:</span>
-                    <span className={`font-bold ${plan.capital_back ? "text-emerald-400" : "text-slate-400"}`}>
+                    <span className="text-[#4A4A52]">Capital Return:</span>
+                    <span className={`font-bold ${plan.capital_back ? "text-emerald-700" : "text-slate-400"}`}>
                       {plan.capital_back ? "Yes (Principal Returned)" : "No"}
                     </span>
                   </div>
@@ -337,11 +337,11 @@ export default function AdminPlansPage() {
               </div>
 
               {/* Action Buttons: Edit & Delete */}
-              <div className="pt-4 border-t border-[#1E1E26] flex items-center justify-between gap-2">
+              <div className="pt-4 border-t border-[#EFEFEB] flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => handleOpenEdit(plan)}
-                  className="flex-1 py-2 px-3 rounded-xl border border-[#25252E] hover:border-indigo-300 hover:bg-indigo-50/50 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="flex-1 py-2 px-3 rounded-xl border border-[#E5E5E0] hover:border-indigo-300 hover:bg-indigo-50/50 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>Edit Package</span>
@@ -351,7 +351,7 @@ export default function AdminPlansPage() {
                   type="button"
                   disabled={deletingId === plan.id}
                   onClick={() => handleDeletePlan(plan)}
-                  className="p-2 rounded-xl border border-rose-500/25 text-rose-400 hover:bg-rose-500/10 hover:border-rose-300 transition-all cursor-pointer disabled:opacity-50"
+                  className="p-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition-all cursor-pointer disabled:opacity-50"
                   title="Delete Package"
                 >
                   {deletingId === plan.id ? (
@@ -370,18 +370,18 @@ export default function AdminPlansPage() {
       {/* Create / Edit Plan Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 w-full max-w-xl space-y-4 shadow-2xl relative text-[#E8E2D2] max-h-[90vh] overflow-y-auto">
+          <div className="bg-white border border-[#E5E5E0] rounded-2xl p-6 w-full max-w-xl space-y-4 shadow-2xl relative text-[#0E0E10] max-h-[90vh] overflow-y-auto">
             
-            <div className="flex items-center justify-between border-b border-[#1E1E26] pb-3">
+            <div className="flex items-center justify-between border-b border-[#EFEFEB] pb-3">
               <div>
-                <h3 className="text-sm font-extrabold text-[#F5F2EA]">
+                <h3 className="text-sm font-extrabold text-[#0E0E10]">
                   {editingPlan ? `Edit Package: ${editingPlan.name}` : "Create New Investment Package"}
                 </h3>
                 <p className="text-[11px] text-slate-400">Configure yields, deposit boundaries, and duration intervals.</p>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-[#D6D2C9] p-1.5 rounded-lg hover:bg-[#1A1A22] transition-colors"
+                className="text-slate-400 hover:text-[#4A4A52] p-1.5 rounded-lg hover:bg-[#F2F2EE] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -389,9 +389,9 @@ export default function AdminPlansPage() {
 
             {msg && (
               <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-                msg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
+                msg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-600"
               }`}>
-                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
+                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
                 <span>{msg.text}</span>
               </div>
             )}
@@ -400,52 +400,52 @@ export default function AdminPlansPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 
                 <div>
-                  <label className="block text-xs font-bold text-[#D6D2C9] uppercase tracking-wider mb-1">Package Name</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Package Name</label>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Gold Package"
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-semibold"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-semibold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#D6D2C9] uppercase tracking-wider mb-1">Badge Tag</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Badge Tag</label>
                   <input
                     type="text"
                     value={badge}
                     onChange={(e) => setBadge(e.target.value)}
                     placeholder="e.g. Most Popular, Exclusive"
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-semibold"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-semibold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#D6D2C9] uppercase tracking-wider mb-1">Minimum Deposit ($)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Minimum Deposit ($)</label>
                   <input
                     type="number"
                     required
                     value={minAmount}
                     onChange={(e) => setMinAmount(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-mono"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#D6D2C9] uppercase tracking-wider mb-1">Maximum Deposit ($)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Maximum Deposit ($)</label>
                   <input
                     type="number"
                     required
                     value={maxAmount}
                     onChange={(e) => setMaxAmount(e.target.value)}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-mono"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#D6D2C9] uppercase tracking-wider mb-1">Return Rate (%)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Return Rate (%)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -453,52 +453,52 @@ export default function AdminPlansPage() {
                     value={roiPercentage}
                     onChange={(e) => setRoiPercentage(e.target.value)}
                     placeholder="e.g. 6.0"
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-mono font-bold"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#D6D2C9] uppercase tracking-wider mb-1">Interval (Hours)</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Interval (Hours)</label>
                   <input
                     type="number"
                     required
                     value={intervalHours}
                     onChange={(e) => setIntervalHours(e.target.value)}
                     placeholder="168 for Weekly, 24 for Daily"
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-mono"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-mono"
                   />
                   <span className="text-[10px] text-slate-400">168 = 1 Week | 24 = 1 Day</span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#D6D2C9] uppercase tracking-wider mb-1">Total Payout Periods</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Total Payout Periods</label>
                   <input
                     type="number"
                     required
                     value={totalPeriods}
                     onChange={(e) => setTotalPeriods(e.target.value)}
                     placeholder="e.g. 16 periods"
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-mono"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-mono"
                   />
                 </div>
 
                 <div className="flex flex-col justify-center space-y-2 pt-2">
-                  <label className="flex items-center space-x-2 text-xs text-[#D6D2C9] font-semibold cursor-pointer">
+                  <label className="flex items-center space-x-2 text-xs text-[#4A4A52] font-semibold cursor-pointer">
                     <input
                       type="checkbox"
                       checked={capitalBack}
                       onChange={(e) => setCapitalBack(e.target.checked)}
-                      className="rounded border-[#32323E] text-indigo-600 focus:ring-0"
+                      className="rounded border-[#D4D4CE] text-indigo-600 focus:ring-0"
                     />
                     <span>Capital Return at Completion</span>
                   </label>
 
-                  <label className="flex items-center space-x-2 text-xs text-[#D6D2C9] font-semibold cursor-pointer">
+                  <label className="flex items-center space-x-2 text-xs text-[#4A4A52] font-semibold cursor-pointer">
                     <input
                       type="checkbox"
                       checked={isActive}
                       onChange={(e) => setIsActive(e.target.checked)}
-                      className="rounded border-[#32323E] text-emerald-400 focus:ring-0"
+                      className="rounded border-[#D4D4CE] text-emerald-700 focus:ring-0"
                     />
                     <span>Active for New Investors</span>
                   </label>
@@ -507,13 +507,13 @@ export default function AdminPlansPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#D6D2C9] uppercase tracking-wider mb-1">Description / Special Features</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Description / Special Features</label>
                 <textarea
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g. 6.0% weekly return. Includes 🏠 Company House Loan Eligibility..."
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
@@ -521,7 +521,7 @@ export default function AdminPlansPage() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#25252E] text-xs font-bold text-[#A8A49B] hover:bg-[#141419] cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-[#E5E5E0] text-xs font-bold text-[#4A4A52] hover:bg-[#F7F7F5] cursor-pointer"
                 >
                   Cancel
                 </button>

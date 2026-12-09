@@ -12,7 +12,7 @@ import GoogleTranslateBridge from "@/components/common/GoogleTranslateBridge";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full dark" suppressHydrationWarning>
+    <html lang="en" className="h-full" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className="min-h-full flex flex-col font-sans antialiased text-[#F4F3EF] bg-[#09090B]"
+        className="min-h-full flex flex-col font-sans antialiased text-[#0E0E10] bg-[#F7F7F5]"
         suppressHydrationWarning
       >
         <LanguageProvider>

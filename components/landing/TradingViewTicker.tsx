@@ -27,7 +27,7 @@ export default function TradingViewTicker() {
       showSymbolLogo: true,
       isTransparent: true,
       displayMode: "adaptive",
-      colorTheme: "dark",
+      colorTheme: "light",
       locale: "en",
     });
 
@@ -45,18 +45,18 @@ export default function TradingViewTicker() {
   ];
 
   return (
-    <div className="w-full bg-[#0D0D11] border-y border-[#25252E] py-2 relative z-30">
+    <div className="w-full bg-[#F7F7F5] border-b border-[#E5E5E0] py-2 relative z-30">
       {useFallback ? (
-        <div className="max-w-[1160px] mx-auto px-4 flex items-center justify-between overflow-x-auto text-xs space-x-6">
-          <div className="flex items-center space-x-1.5 text-[10px] font-semibold text-[#F2D06B] bg-[#D4AF37]/10 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+        <div className="max-w-6xl mx-auto px-5 flex items-center justify-between overflow-x-auto text-xs space-x-6">
+          <div className="flex items-center space-x-1.5 text-[10px] font-semibold text-[#8F6F12] bg-[#FBF7E9] px-2.5 py-1 rounded-full border border-[#EEDCA3] shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
             <span>LIVE MARKETS</span>
           </div>
           {fallbackCoins.map((c) => (
             <div key={c.symbol} className="flex items-center space-x-2 font-mono tabular-nums font-medium shrink-0">
-              <span className="text-[#A8A49B] text-[11px] font-bold">{c.symbol}</span>
-              <span className="text-[#F5F2EA] text-xs font-bold">{c.price}</span>
-              <span className="text-emerald-400 font-semibold text-[10px]">{c.change}</span>
+              <span className="text-[#7A7A82] text-[11px] font-bold">{c.symbol}</span>
+              <span className="text-[#0E0E10] text-xs font-bold">{c.price}</span>
+              <span className="text-emerald-700 font-semibold text-[10px]">{c.change}</span>
             </div>
           ))}
         </div>

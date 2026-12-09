@@ -8,7 +8,7 @@ export default function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative pt-20 pb-28 overflow-hidden hm-hero-bg border-b border-[#1E1E26]">
+    <section className="relative pt-20 pb-28 overflow-hidden hm-hero-bg border-b border-[#EFEFEB]">
 
       {/* Subtle background mesh */}
       <div className="absolute inset-0 hm-hero-bg pointer-events-none" />
@@ -33,11 +33,11 @@ export default function HeroSection() {
 
         {/* Headline */}
         <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-5xl sm:text-7xl font-bold text-[#F5F2EA] leading-[1.08] tracking-tight">
+          <h1 className="text-5xl sm:text-7xl font-bold text-[#0E0E10] leading-[1.08] tracking-tight">
             {t.hero.titleStart}{" "}
             <span className="hm-gradient-text">{t.hero.titleHighlight}</span>
           </h1>
-          <p className="mt-7 text-[17px] text-[#A8A49B] max-w-2xl mx-auto leading-relaxed font-normal">
+          <p className="mt-7 text-[17px] text-[#4A4A52] max-w-2xl mx-auto leading-relaxed font-normal">
             {t.hero.subtitle}
           </p>
 
@@ -86,7 +86,7 @@ export default function HeroSection() {
               <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center mx-auto mb-3">
                 <Icon className="w-4.5 h-4.5 text-indigo-600" />
               </div>
-              <div className="text-2xl sm:text-3xl font-bold text-[#F5F2EA] font-mono tracking-tight"
+              <div className="text-2xl sm:text-3xl font-bold text-[#0E0E10] font-mono tracking-tight"
                 dangerouslySetInnerHTML={{ __html: value }} />
               <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mt-1.5"
                 dangerouslySetInnerHTML={{ __html: label }} />

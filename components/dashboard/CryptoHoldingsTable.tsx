@@ -29,14 +29,14 @@ export default function CryptoHoldingsTable({
   };
 
   return (
-    <div className="bg-[#111115] border border-[#25252E] rounded-[10px] p-6 shadow-2xs">
+    <div className="bg-white border border-[#E5E5E0] rounded-[10px] p-6 shadow-2xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
         <div>
-          <h3 className="text-base font-bold text-[#F5F2EA]">Portfolio Asset Breakdown</h3>
-          <p className="text-xs text-[#A8A49B]">Real-time asset allocations and verified on-chain custody balances</p>
+          <h3 className="text-base font-bold text-[#0E0E10]">Portfolio Asset Breakdown</h3>
+          <p className="text-xs text-[#4A4A52]">Real-time asset allocations and verified on-chain custody balances</p>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-[#A8A49B] font-medium">
-          <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+        <div className="flex items-center gap-1.5 text-xs text-[#4A4A52] font-medium">
+          <ShieldCheck className="w-4 h-4 text-[#C9A227]" />
           <span>Cold Custody Backed</span>
         </div>
       </div>
@@ -44,7 +44,7 @@ export default function CryptoHoldingsTable({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-[#25252E] text-[#6F6C65] uppercase text-[10px] font-mono tracking-wider">
+            <tr className="border-b border-[#E5E5E0] text-[#7A7A82] uppercase text-[10px] font-mono tracking-wider">
               <th className="pb-3 pl-2">Asset</th>
               <th className="pb-3">Network</th>
               <th className="pb-3 text-right">Holdings</th>
@@ -53,53 +53,53 @@ export default function CryptoHoldingsTable({
               <th className="pb-3 text-center pr-2">Quick Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#16161C]">
+          <tbody className="divide-y divide-[#EFEFEB]">
             {assets.map((asset) => {
               const usdValue = asset.balance * (asset.priceUsd || 0);
               const sharePercent = totalUsdValue > 0 ? (usdValue / totalUsdValue) * 100 : 0;
               const isPositive = asset.change24h >= 0;
 
               return (
-                <tr key={asset.symbol} className="hover:bg-[#0A0A0C] transition-colors">
+                <tr key={asset.symbol} className="hover:bg-[#F7F7F5] transition-colors">
                   {/* Asset name & icon */}
                   <td className="py-3.5 pl-2">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-[7px] bg-[#0A0A0C] border border-[#25252E] flex items-center justify-center text-[#F5F2EA] shadow-2xs">
+                      <div className="w-9 h-9 rounded-[7px] bg-[#F7F7F5] border border-[#E5E5E0] flex items-center justify-center text-[#0E0E10] shadow-2xs">
                         <CryptoCoinIcon symbol={asset.symbol} className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-sm text-[#F5F2EA]">{asset.symbol}</span>
-                          <span className="text-xs text-[#6F6C65] font-medium hidden sm:inline">({asset.name})</span>
+                          <span className="font-bold text-sm text-[#0E0E10]">{asset.symbol}</span>
+                          <span className="text-xs text-[#7A7A82] font-medium hidden sm:inline">({asset.name})</span>
                         </div>
-                        <span className="text-[10px] text-[#6F6C65] font-medium sm:hidden block">{asset.name}</span>
+                        <span className="text-[10px] text-[#7A7A82] font-medium sm:hidden block">{asset.name}</span>
                       </div>
                     </div>
                   </td>
 
                   {/* Network */}
                   <td className="py-3.5">
-                    <span className="inline-block px-2.5 py-0.5 rounded-[5px] bg-[#0A0A0C] border border-[#25252E] text-[#A8A49B] font-medium text-[11px]">
+                    <span className="inline-block px-2.5 py-0.5 rounded-[5px] bg-[#F7F7F5] border border-[#E5E5E0] text-[#4A4A52] font-medium text-[11px]">
                       {asset.network}
                     </span>
                   </td>
 
                   {/* Holdings */}
                   <td className="py-3.5 text-right font-mono">
-                    <div className="font-bold text-[#F5F2EA] text-[13px]">
+                    <div className="font-bold text-[#0E0E10] text-[13px]">
                       {fmtCrypto(asset.balance)} {asset.symbol}
                     </div>
-                    <div className="text-[11px] text-[#6F6C65] font-medium">
+                    <div className="text-[11px] text-[#7A7A82] font-medium">
                       ≈ ${fmtUsd(usdValue)}
                     </div>
                   </td>
 
                   {/* Live Price & Change */}
                   <td className="py-3.5 text-right font-mono">
-                    <div className="font-bold text-[#F5F2EA] text-[13px]">
+                    <div className="font-bold text-[#0E0E10] text-[13px]">
                       ${fmtUsd(asset.priceUsd)}
                     </div>
-                    <div className={`text-[10px] font-bold ${isPositive ? "text-[#F2D06B]" : "text-rose-400"}`}>
+                    <div className={`text-[10px] font-bold ${isPositive ? "text-[#8F6F12]" : "text-rose-600"}`}>
                       {isPositive ? "+" : ""}{asset.change24h.toFixed(2)}%
                     </div>
                   </td>
@@ -107,12 +107,12 @@ export default function CryptoHoldingsTable({
                   {/* Portfolio Share */}
                   <td className="py-3.5 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <span className="font-mono font-bold text-[#A8A49B] text-[11px] w-12 text-right">
+                      <span className="font-mono font-bold text-[#4A4A52] text-[11px] w-12 text-right">
                         {sharePercent.toFixed(1)}%
                       </span>
-                      <div className="w-16 h-1.5 rounded-full bg-[#1C1C24] overflow-hidden">
+                      <div className="w-16 h-1.5 rounded-full bg-[#F2F2EE] overflow-hidden">
                         <div
-                          className="h-full bg-[#14110B] rounded-full transition-all duration-500"
+                          className="h-full bg-[#0E0E10] rounded-full transition-all duration-500"
                           style={{ width: `${Math.min(100, Math.max(sharePercent, 3))}%` }}
                         />
                       </div>
@@ -125,20 +125,20 @@ export default function CryptoHoldingsTable({
                       <button
                         type="button"
                         onClick={() => onDeposit(asset.symbol)}
-                        className="py-1.5 px-3 rounded-[6px] bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-[11px] font-bold flex items-center gap-1 shadow-2xs transition-all cursor-pointer"
+                        className="py-1.5 px-3 rounded-[6px] bg-[#0E0E10] hover:bg-[#232329] text-white text-[11px] font-bold flex items-center gap-1 shadow-2xs transition-all cursor-pointer"
                         title={`Deposit ${asset.symbol}`}
                       >
-                        <ArrowDownRight className="w-3 h-3 text-[#F2D06B]" />
+                        <ArrowDownRight className="w-3 h-3 text-[#8F6F12]" />
                         <span>Deposit</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => onWithdraw(asset.symbol)}
-                        className="py-1.5 px-3 rounded-[6px] bg-[#0A0A0C] hover:bg-[#1C1C24] border border-[#25252E] text-[#F5F2EA] text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer"
+                        className="py-1.5 px-3 rounded-[6px] bg-[#F7F7F5] hover:bg-[#F2F2EE] border border-[#E5E5E0] text-[#0E0E10] text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer"
                         title={`Withdraw ${asset.symbol}`}
                       >
-                        <ArrowUpRight className="w-3 h-3 text-[#A8A49B]" />
+                        <ArrowUpRight className="w-3 h-3 text-[#4A4A52]" />
                         <span>Withdraw</span>
                       </button>
                     </div>

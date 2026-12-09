@@ -89,36 +89,36 @@ export default function AdminStaffPage() {
     <div className="space-y-6 max-w-4xl">
       
       <div>
-        <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Admin Staff & Roles Management</h1>
-        <p className="text-xs text-[#A8A49B] mt-1">Promote team members to Admin privileges and manage backend access.</p>
+        <h1 className="text-2xl font-extrabold text-[#0E0E10]">Admin Staff & Roles Management</h1>
+        <p className="text-xs text-[#4A4A52] mt-1">Promote team members to Admin privileges and manage backend access.</p>
       </div>
 
       {msg && (
         <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-          msg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
+          msg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-600"
         }`}>
-          {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
+          {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
           <span>{msg.text}</span>
         </div>
       )}
 
       {/* Add Staff Form */}
-      <div className="minimal-card p-6 border-[#25252E] space-y-4">
-        <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+      <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+        <h3 className="text-sm font-extrabold text-[#0E0E10] flex items-center space-x-2">
           <UserPlus className="w-4 h-4 text-indigo-600" />
           <span>Promote User to Admin Staff</span>
         </h3>
 
         <form onSubmit={handlePromoteAdmin} className="flex flex-col sm:flex-row items-center gap-3">
           <div className="w-full sm:flex-1">
-            <label className="block text-[10px] font-bold text-[#A8A49B] uppercase tracking-wider mb-1">User Email Address</label>
+            <label className="block text-[10px] font-bold text-[#4A4A52] uppercase tracking-wider mb-1">User Email Address</label>
             <input
               type="email"
               required
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
               placeholder="e.g. staff@alpha-assets.com"
-              className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+              className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
             />
           </div>
 
@@ -133,18 +133,18 @@ export default function AdminStaffPage() {
       </div>
 
       {/* Active Admins List */}
-      <div className="minimal-card p-6 border-[#25252E] space-y-4">
-        <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+      <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+        <h3 className="text-sm font-extrabold text-[#0E0E10] flex items-center space-x-2">
           <ShieldCheck className="w-4 h-4 text-indigo-600" />
           <span>Active Super Admin & Staff Accounts</span>
         </h3>
 
         <div className="space-y-3">
           {admins.map((adm) => (
-            <div key={adm.id} className="flex items-center justify-between p-4 rounded-xl bg-[#141419] border border-[#25252E] text-xs">
+            <div key={adm.id} className="flex items-center justify-between p-4 rounded-xl bg-[#F7F7F5] border border-[#E5E5E0] text-xs">
               <div>
-                <div className="font-extrabold text-[#F5F2EA]">{adm.full_name || "Admin Staff"}</div>
-                <div className="text-[11px] text-[#A8A49B] font-mono">{adm.email}</div>
+                <div className="font-extrabold text-[#0E0E10]">{adm.full_name || "Admin Staff"}</div>
+                <div className="text-[11px] text-[#4A4A52] font-mono">{adm.email}</div>
               </div>
 
               <div className="flex items-center space-x-3">
@@ -155,7 +155,7 @@ export default function AdminStaffPage() {
                 <button
                   type="button"
                   onClick={() => handleDemoteAdmin(adm.id)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                   title="Demote to Regular User"
                 >
                   <Trash2 className="w-4 h-4" />

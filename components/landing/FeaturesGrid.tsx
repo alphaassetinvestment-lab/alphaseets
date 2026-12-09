@@ -48,20 +48,20 @@ export default function FeaturesGrid() {
   ];
 
   return (
-    <section id="features" className="py-24 bg-[#0A0A0C] border-b border-[#D4AF37]/30 relative overflow-hidden text-white">
+    <section id="features" className="py-24 bg-[#F7F7F5] border-b border-[#EEDCA3] relative overflow-hidden text-white">
       {/* Background ambient glows */}
       <div className="absolute top-1/4 left-10 w-96 h-96 bg-[#D4AF37]/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#FBF7E9] rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs font-semibold text-[#D6D2C9] shadow-md backdrop-blur-md mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FBF7E9] border border-[#EEDCA3] text-xs font-semibold text-[#4A4A52] shadow-md backdrop-blur-md mb-4">
             <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
             <span>Institutional Grade De-Risking</span>
-            <span className="text-[#D4AF37]/40">|</span>
-            <span className="text-[#D4AF37] font-mono">Key Features</span>
+            <span className="text-[#C9A227]/40">|</span>
+            <span className="text-[#C9A227] font-mono">Key Features</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
@@ -70,7 +70,7 @@ export default function FeaturesGrid() {
               Capital Protection
             </span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#E5C158] leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-4 text-sm sm:text-base text-[#8F6F12] leading-relaxed max-w-2xl mx-auto">
             Our non-custodial architecture pairs military-grade smart contract escrow with autonomous AI telemetry to protect your portfolio through every market cycle.
           </p>
         </div>
@@ -82,33 +82,33 @@ export default function FeaturesGrid() {
             return (
               <div
                 key={idx}
-                className="group relative bg-[#111115] hover:bg-[#062123] border border-[#D4AF37]/30 hover:border-[#D4AF37]/70 rounded-2xl p-7 lg:p-8 transition-all duration-300 shadow-xl flex flex-col justify-between"
+                className="group relative bg-white hover:bg-[#062123] border border-[#EEDCA3] hover:border-[#D4AF37]/70 rounded-2xl p-7 lg:p-8 transition-all duration-300 shadow-xl flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-[#19160E] border border-[#D4AF37]/40 text-[#D4AF37] flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition-transform">
+                      <div className="w-12 h-12 rounded-xl bg-[#FBF7E9] border border-[#EEDCA3] text-[#C9A227] flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition-transform">
                         <span>{feat.emoji}</span>
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C9A227] bg-[#FBF7E9] border border-[#EEDCA3] px-2.5 py-0.5 rounded-full">
                           {feat.badge}
                         </span>
                       </div>
                     </div>
 
-                    <span className="text-2xl font-black font-mono text-[#F2D06B] group-hover:text-[#D4AF37]/40 transition-colors">
+                    <span className="text-2xl font-black font-mono text-[#8F6F12] group-hover:text-[#C9A227]/40 transition-colors">
                       0{idx + 1}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-black text-white group-hover:text-[#D4AF37] transition-colors mb-1.5">
+                  <h3 className="text-xl font-black text-white group-hover:text-[#C9A227] transition-colors mb-1.5">
                     {feat.title}
                   </h3>
-                  <div className="text-xs font-semibold text-[#E5C158] font-mono mb-3.5">
+                  <div className="text-xs font-semibold text-[#8F6F12] font-mono mb-3.5">
                     {feat.subtitle}
                   </div>
-                  <p className="text-sm text-[#D6D2C9]/85 leading-relaxed font-normal mb-6">
+                  <p className="text-sm text-[#4A4A52]/85 leading-relaxed font-normal mb-6">
                     {feat.description}
                   </p>
 
@@ -116,16 +116,16 @@ export default function FeaturesGrid() {
                   <div className="space-y-2 py-3 border-t border-[#D4AF37]/70">
                     {feat.highlights.map((h, i) => (
                       <div key={i} className="flex items-center gap-2 text-xs text-[#d2d7df]">
-                        <CheckCircle className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                        <CheckCircle className="w-3.5 h-3.5 text-[#C9A227] shrink-0" />
                         <span>{h}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#D4AF37]/60 flex items-center justify-between text-xs font-mono text-[#E5C158]">
+                <div className="mt-6 pt-4 border-t border-[#D4AF37]/60 flex items-center justify-between text-xs font-mono text-[#8F6F12]">
                   <span>Specification V2.4</span>
-                  <span className="text-[#D4AF37] font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                  <span className="text-[#C9A227] font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                     Security Details <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -135,18 +135,18 @@ export default function FeaturesGrid() {
         </div>
 
         {/* Bottom Banner CTA */}
-        <div className="mt-14 bg-gradient-to-r from-[#111115] via-[#121216]/50 to-[#111115] border border-[#D4AF37]/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="mt-14 bg-gradient-to-r from-[#111115] via-[#121216]/50 to-[#111115] border border-[#EEDCA3] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div>
             <h4 className="text-base sm:text-lg font-bold text-white mb-1">
               Ready to secure your crypto with autonomous AI risk protection?
             </h4>
-            <p className="text-xs sm:text-sm text-[#E5C158]">
+            <p className="text-xs sm:text-sm text-[#8F6F12]">
               Deploy your smart contract vault in under 2 minutes. No KYC, zero withdrawal counterparty risk.
             </p>
           </div>
           <Link
             href="/dashboard"
-            className="shrink-0 px-7 py-3 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#F5F2EA] text-xs font-extrabold flex items-center gap-2 transition-all shadow-lg shadow-[#D4AF37]/25 cursor-pointer active:scale-95"
+            className="shrink-0 px-7 py-3 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0E0E10] text-xs font-extrabold flex items-center gap-2 transition-all shadow-lg shadow-[#D4AF37]/25 cursor-pointer active:scale-95"
           >
             <span>Launch App & Connect Vault</span>
             <ArrowRight className="w-4 h-4" />

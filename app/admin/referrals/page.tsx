@@ -74,36 +74,36 @@ export default function AdminReferralsPage() {
     <div className="space-y-6 max-w-4xl">
       
       <div>
-        <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Multi-Tier Referral Settings</h1>
-        <p className="text-xs text-[#A8A49B] mt-1">Configure level-by-level referral commission percentages for downline investors.</p>
+        <h1 className="text-2xl font-extrabold text-[#0E0E10]">Multi-Tier Referral Settings</h1>
+        <p className="text-xs text-[#4A4A52] mt-1">Configure level-by-level referral commission percentages for downline investors.</p>
       </div>
 
       {msg && (
         <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-          msg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
+          msg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-600"
         }`}>
-          {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
+          {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
           <span>{msg.text}</span>
         </div>
       )}
 
       {/* Existing Referral Levels Card */}
-      <div className="minimal-card p-6 border-[#25252E] space-y-6">
-        <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+      <div className="minimal-card p-6 border-[#E5E5E0] space-y-6">
+        <h3 className="text-sm font-extrabold text-[#0E0E10] flex items-center space-x-2">
           <Share2 className="w-4 h-4 text-indigo-600" />
           <span>Active Commission Hierarchy</span>
         </h3>
 
         <div className="space-y-3">
           {levels.map((lvl) => (
-            <div key={lvl.id} className="flex items-center justify-between p-4 rounded-xl bg-[#141419] border border-[#25252E] text-xs">
+            <div key={lvl.id} className="flex items-center justify-between p-4 rounded-xl bg-[#F7F7F5] border border-[#E5E5E0] text-xs">
               <div className="flex items-center space-x-3">
                 <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center font-extrabold font-mono text-indigo-700">
                   L{lvl.level}
                 </div>
                 <div>
-                  <div className="font-extrabold text-[#F5F2EA]">Level {lvl.level} Referrer</div>
-                  <div className="text-[10px] text-[#A8A49B]">Applies on user deposit</div>
+                  <div className="font-extrabold text-[#0E0E10]">Level {lvl.level} Referrer</div>
+                  <div className="text-[10px] text-[#4A4A52]">Applies on user deposit</div>
                 </div>
               </div>
 
@@ -114,15 +114,15 @@ export default function AdminReferralsPage() {
                     step="0.1"
                     defaultValue={lvl.commission_percent}
                     onBlur={(e) => handleUpdateLevel(lvl.id, Number(e.target.value))}
-                    className="w-20 bg-[#111115] border border-[#25252E] rounded-lg px-2 py-1 text-center font-mono font-extrabold text-indigo-600 text-xs focus:outline-none focus:border-indigo-600"
+                    className="w-20 bg-white border border-[#E5E5E0] rounded-lg px-2 py-1 text-center font-mono font-extrabold text-indigo-600 text-xs focus:outline-none focus:border-indigo-600"
                   />
-                  <span className="font-bold text-[#A8A49B]">%</span>
+                  <span className="font-bold text-[#4A4A52]">%</span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handleDeleteLevel(lvl.id)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -133,27 +133,27 @@ export default function AdminReferralsPage() {
       </div>
 
       {/* Add New Referral Level Form */}
-      <div className="minimal-card p-6 border-[#25252E] space-y-4">
-        <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+      <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+        <h3 className="text-sm font-extrabold text-[#0E0E10] flex items-center space-x-2">
           <Plus className="w-4 h-4 text-indigo-600" />
           <span>Add New Commission Tier</span>
         </h3>
 
         <form onSubmit={handleAddLevel} className="flex flex-col sm:flex-row items-center gap-3">
           <div className="w-full sm:w-1/3">
-            <label className="block text-[10px] font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Level Number</label>
+            <label className="block text-[10px] font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Level Number</label>
             <input
               type="number"
               required
               value={newLevelNum}
               onChange={(e) => setNewLevelNum(e.target.value)}
               placeholder="e.g. 4"
-              className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+              className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
             />
           </div>
 
           <div className="w-full sm:w-1/3">
-            <label className="block text-[10px] font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Commission Percentage (%)</label>
+            <label className="block text-[10px] font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Commission Percentage (%)</label>
             <input
               type="number"
               step="0.1"
@@ -161,7 +161,7 @@ export default function AdminReferralsPage() {
               value={newPercent}
               onChange={(e) => setNewPercent(e.target.value)}
               placeholder="e.g. 0.5"
-              className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+              className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
             />
           </div>
 

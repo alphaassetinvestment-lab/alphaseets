@@ -66,32 +66,32 @@ export default function AdminEmailPage() {
     <div className="space-y-6 max-w-4xl">
       
       <div>
-        <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Mass Email Broadcast Center</h1>
-        <p className="text-xs text-[#A8A49B] mt-1">Dispatch announcements, platform updates, and newsletter alerts to all registered investors.</p>
+        <h1 className="text-2xl font-extrabold text-[#0E0E10]">Mass Email Broadcast Center</h1>
+        <p className="text-xs text-[#4A4A52] mt-1">Dispatch announcements, platform updates, and newsletter alerts to all registered investors.</p>
       </div>
 
       {statusMsg && (
         <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-          statusMsg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
+          statusMsg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-600"
         }`}>
-          {statusMsg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
+          {statusMsg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
           <span>{statusMsg.text}</span>
         </div>
       )}
 
-      <div className="minimal-card p-6 border-[#25252E] space-y-6">
-        <h3 className="text-sm font-extrabold text-[#F5F2EA] flex items-center space-x-2">
+      <div className="minimal-card p-6 border-[#E5E5E0] space-y-6">
+        <h3 className="text-sm font-extrabold text-[#0E0E10] flex items-center space-x-2">
           <Mail className="w-4 h-4 text-indigo-600" />
           <span>New Broadcast Announcement</span>
         </h3>
 
         <form onSubmit={handleSendBroadcast} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Target Recipient Audience</label>
+            <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Target Recipient Audience</label>
             <select
               value={targetAudience}
               onChange={(e) => setTargetAudience(e.target.value)}
-              className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-bold"
+              className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-bold"
             >
               <option value="all">All Registered Investors</option>
               <option value="active_investors">Active Depositors Only</option>
@@ -100,26 +100,26 @@ export default function AdminEmailPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Email Subject Line</label>
+            <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Email Subject Line</label>
             <input
               type="text"
               required
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Important Platform Update: New Investment Tiers & Features"
-              className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+              className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">HTML / Plain Text Message Body</label>
+            <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">HTML / Plain Text Message Body</label>
             <textarea
               rows={8}
               required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Dear Investor, we are pleased to announce..."
-              className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-mono"
+              className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-mono"
             />
           </div>
 

@@ -104,8 +104,8 @@ export default function AdminCmsPage() {
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#F5F2EA]">Full Platform Content Manager (CMS)</h1>
-          <p className="text-xs text-[#A8A49B] mt-1">Dynamically manage hero banners, landing sections, testimonials, FAQs, and legal policies.</p>
+          <h1 className="text-2xl font-extrabold text-[#0E0E10]">Full Platform Content Manager (CMS)</h1>
+          <p className="text-xs text-[#4A4A52] mt-1">Dynamically manage hero banners, landing sections, testimonials, FAQs, and legal policies.</p>
         </div>
 
         <button
@@ -121,15 +121,15 @@ export default function AdminCmsPage() {
 
       {msg && (
         <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-          msg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
+          msg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-600"
         }`}>
-          {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
+          {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
           <span>{msg.text}</span>
         </div>
       )}
 
       {/* CMS Navigation Tabs */}
-      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 overflow-x-auto border-b border-[#25252E] pb-2">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 overflow-x-auto border-b border-[#E5E5E0] pb-2">
         {[
           { id: "hero", label: "Hero Banner", icon: Sparkles },
           { id: "about", label: "About Platform", icon: Globe },
@@ -147,7 +147,7 @@ export default function AdminCmsPage() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all whitespace-nowrap cursor-pointer ${
-                active ? "bg-indigo-600 text-white shadow-xs" : "bg-[#111115] text-[#A8A49B] border border-[#25252E] hover:bg-[#141419]"
+                active ? "bg-indigo-600 text-white shadow-xs" : "bg-white text-[#4A4A52] border border-[#E5E5E0] hover:bg-[#F7F7F5]"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -162,47 +162,47 @@ export default function AdminCmsPage() {
 
         {/* Tab 1: Hero Banner */}
         {activeTab === "hero" && (
-          <div className="minimal-card p-6 border-[#25252E] space-y-4">
-            <h3 className="text-sm font-extrabold text-[#F5F2EA]">Homepage Hero Banner Section</h3>
+          <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+            <h3 className="text-sm font-extrabold text-[#0E0E10]">Homepage Hero Banner Section</h3>
             
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Hero Pill Badge</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Hero Pill Badge</label>
                 <input
                   type="text"
                   value={cmsData.hero_badge}
                   onChange={(e) => setCmsData({ ...cmsData, hero_badge: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-bold"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Hero Headline Title</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Hero Headline Title</label>
                 <input
                   type="text"
                   value={cmsData.hero_title}
                   onChange={(e) => setCmsData({ ...cmsData, hero_title: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-bold"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Hero Subtitle Paragraph</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Hero Subtitle Paragraph</label>
                 <textarea
                   rows={3}
                   value={cmsData.hero_subtitle}
                   onChange={(e) => setCmsData({ ...cmsData, hero_subtitle: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Primary CTA Button Text</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Primary CTA Button Text</label>
                 <input
                   type="text"
                   value={cmsData.hero_cta}
                   onChange={(e) => setCmsData({ ...cmsData, hero_cta: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
             </div>
@@ -211,47 +211,47 @@ export default function AdminCmsPage() {
 
         {/* Tab 2: About Platform */}
         {activeTab === "about" && (
-          <div className="minimal-card p-6 border-[#25252E] space-y-4">
-            <h3 className="text-sm font-extrabold text-[#F5F2EA]">About Us Platform Story & Metrics</h3>
+          <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+            <h3 className="text-sm font-extrabold text-[#0E0E10]">About Us Platform Story & Metrics</h3>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">About Section Title</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">About Section Title</label>
                 <input
                   type="text"
                   value={cmsData.about_title}
                   onChange={(e) => setCmsData({ ...cmsData, about_title: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600 font-bold"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Platform Story Body Text</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Platform Story Body Text</label>
                 <textarea
                   rows={4}
                   value={cmsData.about_text}
                   onChange={(e) => setCmsData({ ...cmsData, about_text: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Key Metric 1</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Key Metric 1</label>
                   <input
                     type="text"
                     value={cmsData.about_metric1}
                     onChange={(e) => setCmsData({ ...cmsData, about_metric1: e.target.value })}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Key Metric 2</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Key Metric 2</label>
                   <input
                     type="text"
                     value={cmsData.about_metric2}
                     onChange={(e) => setCmsData({ ...cmsData, about_metric2: e.target.value })}
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
               </div>
@@ -261,12 +261,12 @@ export default function AdminCmsPage() {
 
         {/* Tab 3: How It Works */}
         {activeTab === "how_it_works" && (
-          <div className="minimal-card p-6 border-[#25252E] space-y-4">
-            <h3 className="text-sm font-extrabold text-[#F5F2EA]">How It Works Onboarding Flow Steps</h3>
+          <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+            <h3 className="text-sm font-extrabold text-[#0E0E10]">How It Works Onboarding Flow Steps</h3>
 
             <div className="space-y-4">
               {cmsData.how_it_works?.map((item: any, idx: number) => (
-                <div key={idx} className="bg-[#141419] p-4 rounded-xl border border-[#25252E] space-y-2">
+                <div key={idx} className="bg-[#F7F7F5] p-4 rounded-xl border border-[#E5E5E0] space-y-2">
                   <div className="flex justify-between items-center text-xs font-extrabold text-indigo-600">
                     <span>Step {item.step}</span>
                   </div>
@@ -279,7 +279,7 @@ export default function AdminCmsPage() {
                       setCmsData({ ...cmsData, how_it_works: updated });
                     }}
                     placeholder="Step Title"
-                    className="w-full bg-[#111115] border border-[#25252E] rounded-lg px-3 py-1.5 text-xs text-[#F5F2EA] font-bold"
+                    className="w-full bg-white border border-[#E5E5E0] rounded-lg px-3 py-1.5 text-xs text-[#0E0E10] font-bold"
                   />
                   <input
                     type="text"
@@ -290,7 +290,7 @@ export default function AdminCmsPage() {
                       setCmsData({ ...cmsData, how_it_works: updated });
                     }}
                     placeholder="Step Description"
-                    className="w-full bg-[#111115] border border-[#25252E] rounded-lg px-3 py-1.5 text-xs text-[#A8A49B]"
+                    className="w-full bg-white border border-[#E5E5E0] rounded-lg px-3 py-1.5 text-xs text-[#4A4A52]"
                   />
                 </div>
               ))}
@@ -300,12 +300,12 @@ export default function AdminCmsPage() {
 
         {/* Tab 4: Features */}
         {activeTab === "features" && (
-          <div className="minimal-card p-6 border-[#25252E] space-y-4">
-            <h3 className="text-sm font-extrabold text-[#F5F2EA]">Platform Feature Cards</h3>
+          <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+            <h3 className="text-sm font-extrabold text-[#0E0E10]">Platform Feature Cards</h3>
 
             <div className="space-y-4">
               {cmsData.features?.map((item: any, idx: number) => (
-                <div key={idx} className="bg-[#141419] p-4 rounded-xl border border-[#25252E] space-y-2">
+                <div key={idx} className="bg-[#F7F7F5] p-4 rounded-xl border border-[#E5E5E0] space-y-2">
                   <input
                     type="text"
                     value={item.title}
@@ -315,7 +315,7 @@ export default function AdminCmsPage() {
                       setCmsData({ ...cmsData, features: updated });
                     }}
                     placeholder="Feature Card Title"
-                    className="w-full bg-[#111115] border border-[#25252E] rounded-lg px-3 py-1.5 text-xs text-[#F5F2EA] font-bold"
+                    className="w-full bg-white border border-[#E5E5E0] rounded-lg px-3 py-1.5 text-xs text-[#0E0E10] font-bold"
                   />
                   <input
                     type="text"
@@ -326,7 +326,7 @@ export default function AdminCmsPage() {
                       setCmsData({ ...cmsData, features: updated });
                     }}
                     placeholder="Feature Description"
-                    className="w-full bg-[#111115] border border-[#25252E] rounded-lg px-3 py-1.5 text-xs text-[#A8A49B]"
+                    className="w-full bg-white border border-[#E5E5E0] rounded-lg px-3 py-1.5 text-xs text-[#4A4A52]"
                   />
                 </div>
               ))}
@@ -336,12 +336,12 @@ export default function AdminCmsPage() {
 
         {/* Tab 5: Testimonials */}
         {activeTab === "testimonials" && (
-          <div className="minimal-card p-6 border-[#25252E] space-y-4">
-            <h3 className="text-sm font-extrabold text-[#F5F2EA]">Client Reviews & Testimonials</h3>
+          <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+            <h3 className="text-sm font-extrabold text-[#0E0E10]">Client Reviews & Testimonials</h3>
 
             <div className="space-y-4">
               {cmsData.testimonials?.map((item: any, idx: number) => (
-                <div key={idx} className="bg-[#141419] p-4 rounded-xl border border-[#25252E] space-y-2">
+                <div key={idx} className="bg-[#F7F7F5] p-4 rounded-xl border border-[#E5E5E0] space-y-2">
                   <div className="grid grid-cols-2 gap-2">
                     <input
                       type="text"
@@ -352,7 +352,7 @@ export default function AdminCmsPage() {
                         setCmsData({ ...cmsData, testimonials: updated });
                       }}
                       placeholder="Investor Name"
-                      className="w-full bg-[#111115] border border-[#25252E] rounded-lg px-3 py-1.5 text-xs text-[#F5F2EA] font-bold"
+                      className="w-full bg-white border border-[#E5E5E0] rounded-lg px-3 py-1.5 text-xs text-[#0E0E10] font-bold"
                     />
                     <input
                       type="text"
@@ -363,7 +363,7 @@ export default function AdminCmsPage() {
                         setCmsData({ ...cmsData, testimonials: updated });
                       }}
                       placeholder="Designation / Role"
-                      className="w-full bg-[#111115] border border-[#25252E] rounded-lg px-3 py-1.5 text-xs text-[#A8A49B]"
+                      className="w-full bg-white border border-[#E5E5E0] rounded-lg px-3 py-1.5 text-xs text-[#4A4A52]"
                     />
                   </div>
                   <textarea
@@ -375,7 +375,7 @@ export default function AdminCmsPage() {
                       setCmsData({ ...cmsData, testimonials: updated });
                     }}
                     placeholder="Review Text"
-                    className="w-full bg-[#111115] border border-[#25252E] rounded-lg px-3 py-1.5 text-xs text-[#A8A49B]"
+                    className="w-full bg-white border border-[#E5E5E0] rounded-lg px-3 py-1.5 text-xs text-[#4A4A52]"
                   />
                 </div>
               ))}
@@ -385,12 +385,12 @@ export default function AdminCmsPage() {
 
         {/* Tab 6: FAQ Manager */}
         {activeTab === "faq" && (
-          <div className="minimal-card p-6 border-[#25252E] space-y-4">
-            <h3 className="text-sm font-extrabold text-[#F5F2EA]">FAQ Accordion Entries</h3>
+          <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+            <h3 className="text-sm font-extrabold text-[#0E0E10]">FAQ Accordion Entries</h3>
 
             <div className="space-y-4">
               {cmsData.faqs?.map((item: any, idx: number) => (
-                <div key={idx} className="bg-[#141419] p-4 rounded-xl border border-[#25252E] space-y-2">
+                <div key={idx} className="bg-[#F7F7F5] p-4 rounded-xl border border-[#E5E5E0] space-y-2">
                   <input
                     type="text"
                     value={item.question}
@@ -400,7 +400,7 @@ export default function AdminCmsPage() {
                       setCmsData({ ...cmsData, faqs: updated });
                     }}
                     placeholder="Question Title"
-                    className="w-full bg-[#111115] border border-[#25252E] rounded-lg px-3 py-1.5 text-xs text-[#F5F2EA] font-bold"
+                    className="w-full bg-white border border-[#E5E5E0] rounded-lg px-3 py-1.5 text-xs text-[#0E0E10] font-bold"
                   />
                   <textarea
                     rows={2}
@@ -411,7 +411,7 @@ export default function AdminCmsPage() {
                       setCmsData({ ...cmsData, faqs: updated });
                     }}
                     placeholder="Detailed Answer"
-                    className="w-full bg-[#111115] border border-[#25252E] rounded-lg px-3 py-1.5 text-xs text-[#A8A49B]"
+                    className="w-full bg-white border border-[#E5E5E0] rounded-lg px-3 py-1.5 text-xs text-[#4A4A52]"
                   />
                 </div>
               ))}
@@ -421,47 +421,47 @@ export default function AdminCmsPage() {
 
         {/* Tab 7: Support & Social */}
         {activeTab === "contact" && (
-          <div className="minimal-card p-6 border-[#25252E] space-y-4">
-            <h3 className="text-sm font-extrabold text-[#F5F2EA]">Support Contact & Social Community Links</h3>
+          <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+            <h3 className="text-sm font-extrabold text-[#0E0E10]">Support Contact & Social Community Links</h3>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Support Email</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Support Email</label>
                 <input
                   type="text"
                   value={cmsData.support_email}
                   onChange={(e) => setCmsData({ ...cmsData, support_email: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Support Phone</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Support Phone</label>
                 <input
                   type="text"
                   value={cmsData.support_phone}
                   onChange={(e) => setCmsData({ ...cmsData, support_phone: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Telegram Community</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Telegram Community</label>
                 <input
                   type="text"
                   value={cmsData.telegram_handle}
                   onChange={(e) => setCmsData({ ...cmsData, telegram_handle: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Twitter / X Handle</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Twitter / X Handle</label>
                 <input
                   type="text"
                   value={cmsData.twitter_handle}
                   onChange={(e) => setCmsData({ ...cmsData, twitter_handle: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
             </div>
@@ -470,27 +470,27 @@ export default function AdminCmsPage() {
 
         {/* Tab 8: Legal Terms */}
         {activeTab === "legal" && (
-          <div className="minimal-card p-6 border-[#25252E] space-y-4">
-            <h3 className="text-sm font-extrabold text-[#F5F2EA]">Privacy Policy & Terms of Service Statements</h3>
+          <div className="minimal-card p-6 border-[#E5E5E0] space-y-4">
+            <h3 className="text-sm font-extrabold text-[#0E0E10]">Privacy Policy & Terms of Service Statements</h3>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Privacy Policy Document</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Privacy Policy Document</label>
                 <textarea
                   rows={6}
                   value={cmsData.privacy_policy}
                   onChange={(e) => setCmsData({ ...cmsData, privacy_policy: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Terms of Service Document</label>
+                <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Terms of Service Document</label>
                 <textarea
                   rows={6}
                   value={cmsData.terms_of_service}
                   onChange={(e) => setCmsData({ ...cmsData, terms_of_service: e.target.value })}
-                  className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                  className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                 />
               </div>
             </div>

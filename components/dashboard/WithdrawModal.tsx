@@ -235,23 +235,23 @@ export default function WithdrawModal({
       <div className="hm-modal max-w-lg max-h-[92vh] overflow-y-auto">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-[#D6D2C9] hover:bg-[#1A1A22] transition-colors"
+          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-[#4A4A52] hover:bg-[#F2F2EE] transition-colors"
         >
           <X className="w-4.5 h-4.5" />
         </button>
 
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center text-[#F2D06B]">
-            <ArrowUpRight className="w-5 h-5 text-[#D4AF37]" />
+          <div className="w-10 h-10 rounded-xl bg-[#FBF7E9] border border-[#D4AF37]/20 flex items-center justify-center text-[#8F6F12]">
+            <ArrowUpRight className="w-5 h-5 text-[#C9A227]" />
           </div>
           <div>
-            <h3 className="text-[17px] font-extrabold text-[#F5F2EA]">Withdraw Earnings</h3>
+            <h3 className="text-[17px] font-extrabold text-[#0E0E10]">Withdraw Earnings</h3>
             <p className="text-[12px] text-slate-400 mt-0.5">Transfer settled yield or capital to your external destination</p>
           </div>
         </div>
 
         {error && (
-          <div className="mb-5 bg-rose-500/10 border border-rose-500/25 rounded-xl p-3 flex items-center gap-2.5 text-rose-400 text-[13px] font-medium">
+          <div className="mb-5 bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center gap-2.5 text-rose-600 text-[13px] font-medium">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <span>{error}</span>
           </div>
@@ -261,7 +261,7 @@ export default function WithdrawModal({
 
           {/* Wallet Selector */}
           <div>
-            <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-2">
+            <label className="block text-[11px] font-bold text-[#4A4A52] uppercase tracking-widest mb-2">
               Source Wallet
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -270,31 +270,31 @@ export default function WithdrawModal({
                 onClick={() => setWalletType("interest_wallet")}
                 className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                   walletType === "interest_wallet"
-                    ? "border-[#D4AF37]/30 bg-[#D4AF37]/6 ring-1 ring-[#D4AF37]/40 shadow-xs"
-                    : "border-[#25252E] bg-[#111115] hover:border-[#32323E]"
+                    ? "border-[#EEDCA3] bg-[#D4AF37]/6 ring-1 ring-[#D4AF37]/40 shadow-xs"
+                    : "border-[#E5E5E0] bg-white hover:border-[#D4D4CE]"
                 }`}
               >
-                <p className="text-[11px] font-semibold text-[#A8A49B]">Interest Wallet</p>
-                <p className="text-[18px] font-extrabold text-emerald-400 mt-1 font-mono">${interestBalance.toLocaleString()}</p>
+                <p className="text-[11px] font-semibold text-[#4A4A52]">Interest Wallet</p>
+                <p className="text-[18px] font-extrabold text-emerald-700 mt-1 font-mono">${interestBalance.toLocaleString()}</p>
               </button>
               <button
                 type="button"
                 onClick={() => setWalletType("deposit_wallet")}
                 className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                   walletType === "deposit_wallet"
-                    ? "border-[#D4AF37]/30 bg-[#D4AF37]/6 ring-1 ring-[#D4AF37]/40 shadow-xs"
-                    : "border-[#25252E] bg-[#111115] hover:border-[#32323E]"
+                    ? "border-[#EEDCA3] bg-[#D4AF37]/6 ring-1 ring-[#D4AF37]/40 shadow-xs"
+                    : "border-[#E5E5E0] bg-white hover:border-[#D4D4CE]"
                 }`}
               >
-                <p className="text-[11px] font-semibold text-[#A8A49B]">Deposit Wallet</p>
-                <p className="text-[18px] font-extrabold text-[#F5F2EA] mt-1 font-mono">${depositBalance.toLocaleString()}</p>
+                <p className="text-[11px] font-semibold text-[#4A4A52]">Deposit Wallet</p>
+                <p className="text-[18px] font-extrabold text-[#0E0E10] mt-1 font-mono">${depositBalance.toLocaleString()}</p>
               </button>
             </div>
           </div>
 
           {/* Method */}
           <div>
-            <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-1.5">
+            <label className="block text-[11px] font-bold text-[#4A4A52] uppercase tracking-widest mb-1.5">
               Payout Method
             </label>
             <select
@@ -315,7 +315,7 @@ export default function WithdrawModal({
 
           {/* Amount */}
           <div>
-            <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-1.5">
+            <label className="block text-[11px] font-bold text-[#4A4A52] uppercase tracking-widest mb-1.5">
               Amount (USD)
             </label>
             <input
@@ -333,17 +333,17 @@ export default function WithdrawModal({
 
           {/* ── Payout Destination Type Toggle ── */}
           <div>
-            <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-1.5">
+            <label className="block text-[11px] font-bold text-[#4A4A52] uppercase tracking-widest mb-1.5">
               Payout Destination Type
             </label>
-            <div className="grid grid-cols-2 gap-2 p-1 bg-[#1A1A22] rounded-xl border border-[#25252E]">
+            <div className="grid grid-cols-2 gap-2 p-1 bg-[#F2F2EE] rounded-xl border border-[#E5E5E0]">
               <button
                 type="button"
                 onClick={() => setPayoutMode("qrcode")}
                 className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   payoutMode === "qrcode"
-                    ? "bg-[#19160E] text-white shadow-xs"
-                    : "text-[#A8A49B] hover:text-[#F5F2EA]"
+                    ? "bg-[#FBF7E9] text-white shadow-xs"
+                    : "text-[#4A4A52] hover:text-[#0E0E10]"
                 }`}
               >
                 <QrCode className="w-3.5 h-3.5" />
@@ -355,8 +355,8 @@ export default function WithdrawModal({
                 onClick={() => setPayoutMode("address")}
                 className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   payoutMode === "address"
-                    ? "bg-[#19160E] text-white shadow-xs"
-                    : "text-[#A8A49B] hover:text-[#F5F2EA]"
+                    ? "bg-[#FBF7E9] text-white shadow-xs"
+                    : "text-[#4A4A52] hover:text-[#0E0E10]"
                 }`}
               >
                 <Wallet className="w-3.5 h-3.5" />
@@ -367,20 +367,20 @@ export default function WithdrawModal({
 
           {/* ── Section A: QR Code Payout Mode ── */}
           {payoutMode === "qrcode" && (
-            <div className="bg-[#141419] border border-[#25252E] rounded-2xl p-4 space-y-3">
+            <div className="bg-[#F7F7F5] border border-[#E5E5E0] rounded-2xl p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-[#F2D06B] uppercase tracking-wider flex items-center gap-1.5">
-                  <QrCode className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span className="text-[11px] font-bold text-[#8F6F12] uppercase tracking-wider flex items-center gap-1.5">
+                  <QrCode className="w-3.5 h-3.5 text-[#C9A227]" />
                   <span>Scan to Pay (No Address Typing Required)</span>
                 </span>
-                <span className="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">
                   Instant Scan
                 </span>
               </div>
 
               {savedQrUrl ? (
                 <div className="space-y-3">
-                  <div className="flex items-center gap-4 text-xs font-semibold text-[#E8E2D2]">
+                  <div className="flex items-center gap-4 text-xs font-semibold text-[#0E0E10]">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="radio"
@@ -405,18 +405,18 @@ export default function WithdrawModal({
                   </div>
 
                   {useSavedQr ? (
-                    <div className="flex items-center gap-3 p-3 rounded-xl bg-[#111115] border border-[#25252E] shadow-xs">
+                    <div className="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#E5E5E0] shadow-xs">
                       <img
                         src={savedQrUrl}
                         alt="Saved Payout QR"
-                        className="w-14 h-14 object-contain rounded-lg border border-[#1E1E26] flex-shrink-0"
+                        className="w-14 h-14 object-contain rounded-lg border border-[#EFEFEB] flex-shrink-0"
                       />
                       <div className="text-xs">
-                        <div className="font-extrabold text-[#F5F2EA] flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <div className="font-extrabold text-[#0E0E10] flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                           <span>Saved Payout QR Attached</span>
                         </div>
-                        <p className="text-[11px] text-[#A8A49B] mt-0.5">
+                        <p className="text-[11px] text-[#4A4A52] mt-0.5">
                           Admin will scan this QR code directly to disburse payment. Address input is not needed.
                         </p>
                       </div>
@@ -424,18 +424,18 @@ export default function WithdrawModal({
                   ) : (
                     <div className="space-y-2">
                       {newQrPreview ? (
-                        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#111115] border border-[#25252E]">
+                        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-[#E5E5E0]">
                           <img
                             src={newQrPreview}
                             alt="New QR Preview"
-                            className="w-14 h-14 object-contain rounded-lg border border-[#1E1E26] flex-shrink-0"
+                            className="w-14 h-14 object-contain rounded-lg border border-[#EFEFEB] flex-shrink-0"
                           />
                           <div className="flex-1 text-xs">
-                            <div className="font-bold text-[#E8E2D2]">New QR Selected</div>
+                            <div className="font-bold text-[#0E0E10]">New QR Selected</div>
                             <button
                               type="button"
                               onClick={handleRemoveNewQr}
-                              className="text-rose-400 hover:text-rose-400 text-[11px] font-bold mt-1 inline-flex items-center gap-1 cursor-pointer"
+                              className="text-rose-600 hover:text-rose-600 text-[11px] font-bold mt-1 inline-flex items-center gap-1 cursor-pointer"
                             >
                               <Trash2 className="w-3 h-3" />
                               <span>Remove</span>
@@ -443,9 +443,9 @@ export default function WithdrawModal({
                           </div>
                         </div>
                       ) : (
-                        <label className="border border-dashed border-[#32323E] hover:border-[#D4AF37]/30 rounded-xl p-4 flex items-center justify-center gap-3 cursor-pointer bg-[#111115] transition-colors">
+                        <label className="border border-dashed border-[#D4D4CE] hover:border-[#EEDCA3] rounded-xl p-4 flex items-center justify-center gap-3 cursor-pointer bg-white transition-colors">
                           <UploadCloud className="w-5 h-5 text-slate-400" />
-                          <span className="text-xs font-semibold text-[#A8A49B]">Choose PNG, JPG, or WEBP QR image</span>
+                          <span className="text-xs font-semibold text-[#4A4A52]">Choose PNG, JPG, or WEBP QR image</span>
                           <input
                             type="file"
                             accept="image/png,image/jpeg,image/webp"
@@ -460,18 +460,18 @@ export default function WithdrawModal({
               ) : (
                 <div className="space-y-2">
                   {newQrPreview ? (
-                    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#111115] border border-[#25252E]">
+                    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-[#E5E5E0]">
                       <img
                         src={newQrPreview}
                         alt="New QR Preview"
-                        className="w-14 h-14 object-contain rounded-lg border border-[#1E1E26] flex-shrink-0"
+                        className="w-14 h-14 object-contain rounded-lg border border-[#EFEFEB] flex-shrink-0"
                       />
                       <div className="flex-1 text-xs">
-                        <div className="font-bold text-[#E8E2D2]">QR Code Attached</div>
+                        <div className="font-bold text-[#0E0E10]">QR Code Attached</div>
                         <button
                           type="button"
                           onClick={handleRemoveNewQr}
-                          className="text-rose-400 hover:text-rose-400 text-[11px] font-bold mt-1 inline-flex items-center gap-1 cursor-pointer"
+                          className="text-rose-600 hover:text-rose-600 text-[11px] font-bold mt-1 inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Trash2 className="w-3 h-3" />
                           <span>Remove</span>
@@ -479,9 +479,9 @@ export default function WithdrawModal({
                       </div>
                     </div>
                   ) : (
-                    <label className="border-2 border-dashed border-[#32323E] hover:border-[#D4AF37]/30 rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer bg-[#111115] hover:bg-[#141419] transition-colors">
+                    <label className="border-2 border-dashed border-[#D4D4CE] hover:border-[#EEDCA3] rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer bg-white hover:bg-[#F7F7F5] transition-colors">
                       <UploadCloud className="w-7 h-7 text-slate-400 mb-1" />
-                      <span className="text-xs font-bold text-[#D6D2C9]">Upload Wallet / Payment QR Code</span>
+                      <span className="text-xs font-bold text-[#4A4A52]">Upload Wallet / Payment QR Code</span>
                       <span className="text-[10px] text-slate-400 mt-0.5">Admin will scan to disburse funds directly</span>
                       <input
                         type="file"
@@ -493,12 +493,12 @@ export default function WithdrawModal({
                   )}
 
                   {newQrPreview && (
-                    <label className="flex items-center gap-2 cursor-pointer text-[11px] text-[#A8A49B] pt-1">
+                    <label className="flex items-center gap-2 cursor-pointer text-[11px] text-[#4A4A52] pt-1">
                       <input
                         type="checkbox"
                         checked={saveToProfile}
                         onChange={(e) => setSaveToProfile(e.target.checked)}
-                        className="rounded text-[#F2D06B] focus:ring-[#D4AF37]"
+                        className="rounded text-[#8F6F12] focus:ring-[#D4AF37]"
                       />
                       <span>Save this QR code to my profile for future withdrawals</span>
                     </label>
@@ -507,8 +507,8 @@ export default function WithdrawModal({
               )}
 
               {/* Optional Memo or Text Address */}
-              <div className="pt-2 border-t border-[#25252E]">
-                <label className="block text-[11px] font-medium text-[#A8A49B] mb-1">
+              <div className="pt-2 border-t border-[#E5E5E0]">
+                <label className="block text-[11px] font-medium text-[#4A4A52] mb-1">
                   Memo or Wallet Address <span className="text-slate-400">(Optional with QR Code)</span>
                 </label>
                 <input
@@ -526,7 +526,7 @@ export default function WithdrawModal({
           {payoutMode === "address" && (
             <div className="space-y-4">
               <div>
-                <label className="block text-[11px] font-bold text-[#A8A49B] uppercase tracking-widest mb-1.5">
+                <label className="block text-[11px] font-bold text-[#4A4A52] uppercase tracking-widest mb-1.5">
                   Destination Address / Account Info <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -540,33 +540,33 @@ export default function WithdrawModal({
               </div>
 
               {/* Optional QR Attachment in Address Mode */}
-              <div className="bg-[#141419] border border-[#25252E] rounded-xl p-3">
+              <div className="bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl p-3">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-semibold text-[#A8A49B] flex items-center gap-1.5">
+                  <span className="text-[11px] font-semibold text-[#4A4A52] flex items-center gap-1.5">
                     <QrCode className="w-3.5 h-3.5 text-slate-400" />
                     <span>Attach QR Code Backup (Optional)</span>
                   </span>
                 </div>
 
                 {savedQrUrl && useSavedQr ? (
-                  <div className="flex items-center gap-3 p-2 bg-[#111115] rounded-lg border border-[#25252E] text-xs">
+                  <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-[#E5E5E0] text-xs">
                     <img src={savedQrUrl} alt="QR" className="w-10 h-10 object-contain rounded flex-shrink-0" />
-                    <span className="text-[11px] text-[#A8A49B]">Saved profile QR will also be sent with this request.</span>
+                    <span className="text-[11px] text-[#4A4A52]">Saved profile QR will also be sent with this request.</span>
                   </div>
                 ) : (
                   newQrPreview ? (
-                    <div className="flex items-center gap-3 p-2 bg-[#111115] rounded-lg border border-[#25252E] text-xs">
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-[#E5E5E0] text-xs">
                       <img src={newQrPreview} alt="QR" className="w-10 h-10 object-contain rounded flex-shrink-0" />
                       <button
                         type="button"
                         onClick={handleRemoveNewQr}
-                        className="text-rose-400 text-[11px] font-bold"
+                        className="text-rose-600 text-[11px] font-bold"
                       >
                         Remove
                       </button>
                     </div>
                   ) : (
-                    <label className="border border-dashed border-[#32323E] rounded-lg p-2.5 flex items-center justify-center gap-2 cursor-pointer bg-[#111115] hover:bg-[#141419] text-xs text-[#A8A49B]">
+                    <label className="border border-dashed border-[#D4D4CE] rounded-lg p-2.5 flex items-center justify-center gap-2 cursor-pointer bg-white hover:bg-[#F7F7F5] text-xs text-[#4A4A52]">
                       <UploadCloud className="w-4 h-4 text-slate-400" />
                       <span>Attach QR Image (Optional)</span>
                       <input
@@ -590,7 +590,7 @@ export default function WithdrawModal({
             <button
               type="submit"
               disabled={loading}
-              className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-[13px] font-bold shadow-xs cursor-pointer flex items-center gap-2 transition-all"
+              className="py-2.5 px-5 rounded-xl bg-[#0E0E10] hover:bg-[#232329] text-white text-[13px] font-bold shadow-xs cursor-pointer flex items-center gap-2 transition-all"
             >
               {loading ? (
                 <><Loader2 className="w-4 h-4 animate-spin" /><span>Processing…</span></>

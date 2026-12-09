@@ -107,8 +107,8 @@ export default function AdminKycPage() {
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#F5F2EA]">KYC Document Verification Queue</h1>
-          <p className="text-xs text-[#A8A49B] mt-1">Inspect identity document submissions and manage account compliance.</p>
+          <h1 className="text-2xl font-extrabold text-[#0E0E10]">KYC Document Verification Queue</h1>
+          <p className="text-xs text-[#4A4A52] mt-1">Inspect identity document submissions and manage account compliance.</p>
         </div>
 
         <div className="flex items-center space-x-2">
@@ -117,7 +117,7 @@ export default function AdminKycPage() {
               key={status}
               onClick={() => setFilterStatus(status)}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase transition-all cursor-pointer ${
-                filterStatus === status ? "bg-indigo-600 text-white shadow-sm" : "bg-[#111115] text-[#A8A49B] border border-[#25252E] hover:bg-[#141419]"
+                filterStatus === status ? "bg-indigo-600 text-white shadow-sm" : "bg-white text-[#4A4A52] border border-[#E5E5E0] hover:bg-[#F7F7F5]"
               }`}
             >
               {status}
@@ -127,11 +127,11 @@ export default function AdminKycPage() {
       </div>
 
       {/* KYC Table */}
-      <div className="minimal-card p-6 border-[#25252E]">
+      <div className="minimal-card p-6 border-[#E5E5E0]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#25252E] text-[#A8A49B] uppercase text-[10px] tracking-wider">
+              <tr className="border-b border-[#E5E5E0] text-[#4A4A52] uppercase text-[10px] tracking-wider">
                 <th className="pb-3">Investor</th>
                 <th className="pb-3">Document Type</th>
                 <th className="pb-3">Document Number</th>
@@ -140,7 +140,7 @@ export default function AdminKycPage() {
                 <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1E1E26]">
+            <tbody className="divide-y divide-[#EFEFEB]">
               {filteredRequests.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-slate-400 text-xs font-medium">
@@ -149,23 +149,23 @@ export default function AdminKycPage() {
                 </tr>
               ) : (
                 filteredRequests.map((req) => (
-                  <tr key={req.id} className="hover:bg-[#141419] transition-colors">
+                  <tr key={req.id} className="hover:bg-[#F7F7F5] transition-colors">
                     <td className="py-3">
-                      <div className="font-extrabold text-[#F5F2EA]">{req.profiles?.full_name || "Investor"}</div>
-                      <div className="text-[11px] text-[#A8A49B] font-mono">{req.profiles?.email}</div>
+                      <div className="font-extrabold text-[#0E0E10]">{req.profiles?.full_name || "Investor"}</div>
+                      <div className="text-[11px] text-[#4A4A52] font-mono">{req.profiles?.email}</div>
                     </td>
-                    <td className="py-3 font-extrabold text-[#F5F2EA]">{req.document_type}</td>
-                    <td className="py-3 font-mono font-bold text-[#F5F2EA]">{req.document_number || "-"}</td>
+                    <td className="py-3 font-extrabold text-[#0E0E10]">{req.document_type}</td>
+                    <td className="py-3 font-mono font-bold text-[#0E0E10]">{req.document_number || "-"}</td>
                     <td className="py-3">
                       <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
-                        req.status === "approved" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/25" :
-                        req.status === "rejected" ? "bg-rose-500/10 text-rose-400 border border-rose-500/25" :
-                        "bg-[#D4AF37]/10 text-[#F2D06B] border border-[#D4AF37]/30"
+                        req.status === "approved" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" :
+                        req.status === "rejected" ? "bg-rose-50 text-rose-600 border border-rose-200" :
+                        "bg-[#FBF7E9] text-[#8F6F12] border border-[#EEDCA3]"
                       }`}>
                         {req.status}
                       </span>
                     </td>
-                    <td className="py-3 text-[#A8A49B] text-[11px]">{new Date(req.submitted_at).toLocaleDateString()}</td>
+                    <td className="py-3 text-[#4A4A52] text-[11px]">{new Date(req.submitted_at).toLocaleDateString()}</td>
                     <td className="py-3 text-right">
                       <button
                         type="button"
@@ -190,32 +190,32 @@ export default function AdminKycPage() {
       {/* KYC Review Modal */}
       {selectedReq && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative text-[#E8E2D2]">
+          <div className="bg-white border border-[#E5E5E0] rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative text-[#0E0E10]">
             
-            <div className="flex items-center justify-between border-b border-[#1E1E26] pb-3">
-              <h3 className="text-sm font-extrabold text-[#F5F2EA]">Inspect KYC Submission</h3>
-              <button onClick={() => setSelectedReq(null)} className="text-slate-400 hover:text-[#D6D2C9] p-1 rounded-lg hover:bg-[#1A1A22] transition-colors">
+            <div className="flex items-center justify-between border-b border-[#EFEFEB] pb-3">
+              <h3 className="text-sm font-extrabold text-[#0E0E10]">Inspect KYC Submission</h3>
+              <button onClick={() => setSelectedReq(null)} className="text-slate-400 hover:text-[#4A4A52] p-1 rounded-lg hover:bg-[#F2F2EE] transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="bg-[#141419] border border-[#25252E] rounded-xl p-4 space-y-2 text-xs">
+            <div className="bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl p-4 space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-[#A8A49B]">Investor Email:</span>
-                <span className="font-extrabold text-[#F5F2EA]">{selectedReq.profiles?.email}</span>
+                <span className="text-[#4A4A52]">Investor Email:</span>
+                <span className="font-extrabold text-[#0E0E10]">{selectedReq.profiles?.email}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#A8A49B]">Document Type:</span>
-                <span className="font-extrabold text-[#F5F2EA]">{selectedReq.document_type}</span>
+                <span className="text-[#4A4A52]">Document Type:</span>
+                <span className="font-extrabold text-[#0E0E10]">{selectedReq.document_type}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#A8A49B]">Document Number:</span>
-                <span className="font-mono font-bold text-[#F5F2EA]">{selectedReq.document_number || "-"}</span>
+                <span className="text-[#4A4A52]">Document Number:</span>
+                <span className="font-mono font-bold text-[#0E0E10]">{selectedReq.document_number || "-"}</span>
               </div>
 
-              <div className="pt-2 border-t border-[#25252E] space-y-2">
+              <div className="pt-2 border-t border-[#E5E5E0] space-y-2">
                 <div>
-                  <span className="text-[#A8A49B] block mb-1 font-semibold">Document Front Image:</span>
+                  <span className="text-[#4A4A52] block mb-1 font-semibold">Document Front Image:</span>
                   <a
                     href={selectedReq.document_front_url}
                     target="_blank"
@@ -229,7 +229,7 @@ export default function AdminKycPage() {
 
                 {selectedReq.document_back_url && (
                   <div>
-                    <span className="text-[#A8A49B] block mb-1 font-semibold">Document Back Image:</span>
+                    <span className="text-[#4A4A52] block mb-1 font-semibold">Document Back Image:</span>
                     <a
                       href={selectedReq.document_back_url}
                       target="_blank"
@@ -246,9 +246,9 @@ export default function AdminKycPage() {
 
             {msg && (
               <div className={`p-3 rounded-xl text-xs flex items-center space-x-2 font-semibold ${
-                msg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400" : "bg-rose-500/10 border border-rose-500/25 text-rose-400"
+                msg.type === "success" ? "bg-emerald-50 border border-emerald-200 text-emerald-700" : "bg-rose-50 border border-rose-200 text-rose-600"
               }`}>
-                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />}
+                {msg.type === "success" ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" /> : <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />}
                 <span>{msg.text}</span>
               </div>
             )}
@@ -256,13 +256,13 @@ export default function AdminKycPage() {
             {selectedReq.status === "pending" && (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#A8A49B] uppercase tracking-wider mb-1">Admin Feedback / Review Note</label>
+                  <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Admin Feedback / Review Note</label>
                   <input
                     type="text"
                     value={feedback}
                     onChange={(e) => setFeedback(e.target.value)}
                     placeholder="Feedback for investor..."
-                    className="w-full bg-[#141419] border border-[#25252E] rounded-xl px-3 py-2 text-xs text-[#F5F2EA] focus:outline-none focus:border-indigo-600"
+                    className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600"
                   />
                 </div>
 
@@ -271,7 +271,7 @@ export default function AdminKycPage() {
                     type="button"
                     disabled={submitting}
                     onClick={() => handleRejectKyc(selectedReq.id)}
-                    className="py-2.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/25 hover:bg-rose-100 cursor-pointer"
+                    className="py-2.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 cursor-pointer"
                   >
                     {submitting ? "Processing..." : "Reject Document"}
                   </button>
