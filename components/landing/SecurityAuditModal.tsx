@@ -49,7 +49,7 @@ export default function SecurityAuditModal({ isOpen, onClose }: SecurityAuditMod
               </span>
             </div>
             <p className="text-xs text-[#D6D2C9] leading-relaxed">
-              Audited by independent Web3 security researchers. The smart contract escrow engine adheres strictly to non-custodial constraints: no administrator or automated AI agent holds withdrawal rights.
+              Audited by independent Web3 security researchers. The smart contract escrow engine adheres strictly to non-custodial constraints: no administrator or automated settlement engine holds withdrawal rights.
             </p>
           </div>
 

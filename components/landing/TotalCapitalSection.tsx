@@ -5,7 +5,7 @@ export default function TotalCapitalSection() {
     { label: "Total Escrowed Capital", value: "$256.4M+" },
     { label: "Active Investor Vaults", value: "124,500+" },
     { label: "Total Payouts Disbursed", value: "$48.2M+" },
-    { label: "AI Engine Uptime", value: "99.98%" },
+    { label: "Platform Uptime", value: "99.98%" },
   ];
 
   return (

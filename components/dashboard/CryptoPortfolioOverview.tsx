@@ -42,8 +42,8 @@ export default function CryptoPortfolioOverview({
   const displayCoins =
     holdingCoins.length > 0
       ? holdingCoins
-      : assets.filter((a) => a.symbol === "ATFC").length > 0
-      ? assets.filter((a) => a.symbol === "ATFC")
+      : assets.filter((a) => a.symbol === "USDT").length > 0
+      ? assets.filter((a) => a.symbol === "USDT")
       : assets.slice(0, 1);
 
   return (
@@ -64,7 +64,7 @@ export default function CryptoPortfolioOverview({
           <p className="text-xs text-[#9F9EA4]">
             {holdingCoins.length > 0
               ? `Allocated across ${holdingCoins.length} active asset${holdingCoins.length > 1 ? "s" : ""}`
-              : "Deposit into ATFC or any supported asset to begin."}
+              : "Deposit into USDT or any supported asset to begin."}
           </p>
         </div>
 

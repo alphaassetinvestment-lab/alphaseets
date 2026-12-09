@@ -71,7 +71,7 @@ export default function LoginPage() {
             {[
               { icon: TrendingUp,  label: "Automated daily ROI compounding & yield telemetry" },
               { icon: ShieldCheck, label: "Smart contract audited & cold storage segregated" },
-              { icon: Zap,         label: "Instant ATFC, BTC, ETH & multi-chain transfers" },
+              { icon: Zap,         label: "Instant USDT, BTC, ETH & multi-chain transfers" },
             ].map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-[8px] bg-[#D4AF37]/12 border border-[#D4AF37]/25 flex items-center justify-center flex-shrink-0 text-[#F2D06B]">
@@ -87,35 +87,35 @@ export default function LoginPage() {
         <div className="relative z-10 pt-6 border-t border-[#25252E] flex items-center justify-between text-xs text-[#A8A49B]">
           <span className="inline-flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
-            AI Sovereign Engine Online
+            Private Custody Engine Online
           </span>
           <span className="font-mono text-[11px] text-[#D4AF37]">v3.2 Audited</span>
         </div>
       </div>
 
-      {/* ── Right Form Container ── */}
-      <div className="flex-1 flex flex-col justify-center items-center p-6 sm:p-12">
+      {/* ── Right Form Container (Clean White) ── */}
+      <div className="flex-1 flex flex-col justify-center items-center p-6 sm:p-12 bg-white text-[#0B0B0D]">
         <div className="w-full max-w-[400px]">
 
           {/* Mobile brand header */}
           <Link href="/" className="flex items-center gap-2.5 mb-8 lg:hidden no-underline">
             <BrandMark size={34} />
-            <span className="text-[20px] font-bold tracking-tight text-[#F5F2EA]">
-              Alpha<span className="font-light text-[#D4AF37]">Assets</span>
+            <span className="text-[20px] font-bold tracking-tight text-[#0B0B0D]">
+              Alpha<span className="font-normal text-[#94741C]">Assets</span>
             </span>
           </Link>
 
           <div className="mb-7">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#F5F2EA] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0B0B0D] tracking-tight">
               Sign in to account
             </h1>
-            <p className="text-[#A8A49B] text-sm mt-1.5 font-normal">
+            <p className="text-[#52525B] text-sm mt-1.5 font-normal">
               Enter your investor credentials to access your private vault
             </p>
           </div>
 
           {error && (
-            <div className="mb-5 bg-red-500/10 border border-red-500/30 rounded-[10px] p-3.5 flex items-start gap-2.5 text-red-400 text-xs font-normal">
+            <div className="mb-5 bg-red-50 border border-red-200 rounded-[10px] p-3.5 flex items-start gap-2.5 text-red-600 text-xs font-normal">
               <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -124,11 +124,11 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} className="space-y-4">
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider mb-1.5">
+              <label htmlFor="email" className="block text-[11px] font-bold text-[#0B0B0D] uppercase tracking-wider mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6C65] pointer-events-none" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] pointer-events-none" />
                 <input
                   id="email"
                   type="email"
@@ -136,7 +136,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   placeholder="investor@example.com"
-                  className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#25252E] bg-[#111115] text-[#F5F2EA] text-sm placeholder:text-[#6F6C65] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors"
+                  className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#D4D4D8] bg-white text-[#0B0B0D] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#09090B] focus:ring-1 focus:ring-[#09090B] transition-colors"
                 />
               </div>
             </div>
@@ -144,15 +144,15 @@ export default function LoginPage() {
             {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="password" className="text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider">
+                <label htmlFor="password" className="text-[11px] font-bold text-[#0B0B0D] uppercase tracking-wider">
                   Password
                 </label>
-                <Link href="/faq" className="text-xs text-[#A8A49B] hover:text-[#F2D06B] font-medium no-underline">
+                <Link href="/faq" className="text-xs text-[#52525B] hover:text-[#0B0B0D] font-medium no-underline">
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6C65] pointer-events-none" />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] pointer-events-none" />
                 <input
                   id="password"
                   type={showPw ? "text" : "password"}
@@ -160,12 +160,12 @@ export default function LoginPage() {
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full h-11 pl-10 pr-10 rounded-[10px] border border-[#25252E] bg-[#111115] text-[#F5F2EA] text-sm placeholder:text-[#6F6C65] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors"
+                  className="w-full h-11 pl-10 pr-10 rounded-[10px] border border-[#D4D4D8] bg-white text-[#0B0B0D] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#09090B] focus:ring-1 focus:ring-[#09090B] transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPw(!showPw)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6F6C65] hover:text-[#D4AF37] cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#0B0B0D] cursor-pointer"
                 >
                   {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -176,27 +176,27 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[46px] rounded-[10px] bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-sm font-bold flex items-center justify-center gap-2 shadow-[0_6px_24px_rgba(212,175,55,0.28)] active:scale-[0.99] transition-all cursor-pointer mt-2"
+              className="w-full min-h-[46px] rounded-[10px] bg-[#09090B] hover:bg-[#1C1C20] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer mt-2"
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
                   <span>Signing in…</span>
                 </>
               ) : (
                 <>
                   <span>Sign In to Account</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 text-[#D4AF37]" />
                 </>
               )}
             </button>
           </form>
 
           {/* Create Account Link */}
-          <div className="mt-8 pt-6 border-t border-[#25252E] text-center">
-            <p className="text-sm text-[#A8A49B] font-normal">
+          <div className="mt-8 pt-6 border-t border-[#E4E4E7] text-center">
+            <p className="text-sm text-[#52525B] font-normal">
               Don&apos;t have an account?{" "}
-              <Link href="/register" className="font-bold text-[#F2D06B] hover:underline transition-colors no-underline">
+              <Link href="/register" className="font-bold text-[#94741C] hover:underline transition-colors no-underline">
                 Create an account <span aria-hidden="true">→</span>
               </Link>
             </p>

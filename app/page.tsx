@@ -18,8 +18,8 @@ import { createClient } from "@/lib/supabase/client";
 export default function Home() {
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
   const [cms, setCms] = useState({
-    hero_badge: "Non-Custodial AI Wealth Protocol",
-    hero_title: "Autonomous capital,",
+    hero_badge: "Private Digital Wealth & Escrow",
+    hero_title: "Structured capital,",
     hero_title_highlight: "built for stability.",
     hero_subtitle:
       "Protect digital assets against volatility, access collateralized credit, and compound yield on non-custodial smart contract escrow.",
@@ -41,12 +41,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F4F3EF] flex flex-col font-sans">
+    <div className="min-h-screen bg-white text-[#0B0B0D] flex flex-col font-sans">
       <Navbar />
 
       <main className="flex-1">
-        {/* ── 1. Clean Minimalist Hero ── */}
-        <section className="py-24 sm:py-32 border-b border-[#1A1A1E]">
+        {/* ── 1. High-Contrast Obsidian Hero with Crisp White Vault Card ── */}
+        <section className="py-24 sm:py-32 bg-[#09090B] text-[#F4F3EF]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
               {/* Left Narrative */}
@@ -56,13 +56,13 @@ export default function Home() {
                   <span>{cms.hero_badge}</span>
                 </p>
 
-                <h1 className="text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.06] text-[#F4F3EF]">
+                <h1 className="text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.06] text-white">
                   {cms.hero_title}
                   <br />
                   <span className="text-[#D4AF37]">{cms.hero_title_highlight}</span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-[#9F9EA4] max-w-lg leading-relaxed font-normal">
+                <p className="text-base sm:text-lg text-[#A1A1AA] max-w-lg leading-relaxed font-normal">
                   {cms.hero_subtitle}
                 </p>
 
@@ -77,7 +77,7 @@ export default function Home() {
 
                   <button
                     onClick={() => setIsAuditModalOpen(true)}
-                    className="h-12 px-6 rounded-lg border border-[#26262B] hover:border-[#3A3A42] hover:bg-[#111113] text-[#F4F3EF] text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+                    className="h-12 px-6 rounded-lg border border-white/20 hover:border-white/40 hover:bg-white/5 text-white text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
                     <span>{cms.hero_secondary_cta}</span>
@@ -85,38 +85,38 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Right Calm Vault Snapshot */}
+              {/* Right Crisp White Vault Snapshot */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl bg-[#111113] border border-[#202024] p-8 space-y-8">
+                <div className="rounded-2xl bg-white text-[#0B0B0D] border border-white/10 p-8 shadow-2xl space-y-8">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#68676E]">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#71717A]">
                       Escrow Vault #4819
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#D4AF37]">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#94741C] bg-[#FBF7EA] border border-[#ECD99D] px-2.5 py-0.5 rounded-full">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                       Protected
                     </span>
                   </div>
 
                   <div>
-                    <p className="text-xs text-[#9F9EA4] mb-1.5">Total Escrowed Value</p>
-                    <p className="text-4xl font-bold font-mono tracking-tight text-[#F4F3EF]">
-                      $124,500<span className="text-[#68676E]">.00</span>
+                    <p className="text-xs text-[#71717A] mb-1.5">Total Escrowed Value</p>
+                    <p className="text-4xl font-bold font-mono tracking-tight text-[#0B0B0D]">
+                      $124,500<span className="text-[#A1A1AA]">.00</span>
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#1E1E22]">
+                  <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E4E4E7]">
                     <div>
-                      <p className="text-[11px] text-[#68676E] mb-1">Credit Line</p>
-                      <p className="text-sm font-semibold font-mono text-[#F4F3EF]">70% LTV</p>
+                      <p className="text-[11px] text-[#71717A] mb-1">Credit Line</p>
+                      <p className="text-sm font-semibold font-mono text-[#0B0B0D]">70% LTV</p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-[#68676E] mb-1">AI Rebalance</p>
-                      <p className="text-sm font-semibold font-mono text-[#D4AF37]">Active</p>
+                      <p className="text-[11px] text-[#71717A] mb-1">Rebalancing</p>
+                      <p className="text-sm font-semibold font-mono text-[#94741C]">Active</p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-[#68676E] mb-1">Custody</p>
-                      <p className="text-sm font-semibold font-mono text-[#F4F3EF]">Self</p>
+                      <p className="text-[11px] text-[#71717A] mb-1">Custody</p>
+                      <p className="text-sm font-semibold font-mono text-[#0B0B0D]">Self</p>
                     </div>
                   </div>
                 </div>
@@ -128,22 +128,22 @@ export default function Home() {
         {/* ── 2. Subtle Market Ticker ── */}
         <TradingViewTicker />
 
-        {/* ── 3. Three Core Services ── */}
+        {/* ── 3. Three Core Services (Clean White) ── */}
         <ServicesSection />
 
-        {/* ── 4. AI Cryptocurrency Management System ── */}
+        {/* ── 4. AI Cryptocurrency Management System (Warm Ivory + Black Calc) ── */}
         <AiCryptoManagementSection />
 
-        {/* ── 5. ATFC Reserve Deposit ── */}
+        {/* ── 5. ATFC Reserve Deposit (Clean White) ── */}
         <AtfcDepositSection />
 
-        {/* ── 6. Referral Tiers ── */}
+        {/* ── 6. Referral Tiers (Warm Ivory) ── */}
         <ReferralSection />
 
-        {/* ── 7. Protocol Scale Metrics ── */}
+        {/* ── 7. Protocol Scale Metrics (Obsidian Black) ── */}
         <TotalCapitalSection />
 
-        {/* ── 8. Testimonials ── */}
+        {/* ── 8. Testimonials (Clean White) ── */}
         <TestimonialsSection />
       </main>
 

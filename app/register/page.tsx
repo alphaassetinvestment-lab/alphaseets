@@ -55,25 +55,25 @@ function RegisterForm() {
     <form onSubmit={handleRegister} className="space-y-4">
 
       {error && (
-        <div className="bg-red-500/10 border border-red-500/30 rounded-[10px] p-3.5 flex items-start gap-2.5 text-red-400 text-xs font-normal">
+        <div className="bg-red-50 border border-red-200 rounded-[10px] p-3.5 flex items-start gap-2.5 text-red-600 text-xs font-normal">
           <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
       {success && (
-        <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-[10px] p-3.5 flex items-start gap-2.5 text-emerald-400 text-xs font-medium">
-          <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-400" />
+        <div className="bg-emerald-50 border border-emerald-200 rounded-[10px] p-3.5 flex items-start gap-2.5 text-emerald-700 text-xs font-medium">
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-600" />
           <span>{success}</span>
         </div>
       )}
 
       {/* Full Name */}
       <div>
-        <label htmlFor="fullName" className="block text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider mb-1.5">
+        <label htmlFor="fullName" className="block text-[11px] font-bold text-[#0B0B0D] uppercase tracking-wider mb-1.5">
           Full Name
         </label>
         <div className="relative">
-          <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6C65] pointer-events-none" />
+          <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] pointer-events-none" />
           <input
             id="fullName"
             type="text"
@@ -81,18 +81,18 @@ function RegisterForm() {
             value={fullName}
             onChange={e => setFullName(e.target.value)}
             placeholder="John Doe"
-            className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#25252E] bg-[#111115] text-[#F5F2EA] text-sm placeholder:text-[#6F6C65] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors"
+            className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#D4D4D8] bg-white text-[#0B0B0D] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#09090B] focus:ring-1 focus:ring-[#09090B] transition-colors"
           />
         </div>
       </div>
 
       {/* Email */}
       <div>
-        <label htmlFor="email" className="block text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider mb-1.5">
+        <label htmlFor="email" className="block text-[11px] font-bold text-[#0B0B0D] uppercase tracking-wider mb-1.5">
           Email Address
         </label>
         <div className="relative">
-          <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6C65] pointer-events-none" />
+          <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] pointer-events-none" />
           <input
             id="email"
             type="email"
@@ -100,7 +100,7 @@ function RegisterForm() {
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder="investor@example.com"
-            className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#25252E] bg-[#111115] text-[#F5F2EA] text-sm placeholder:text-[#6F6C65] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors"
+            className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#D4D4D8] bg-white text-[#0B0B0D] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#09090B] focus:ring-1 focus:ring-[#09090B] transition-colors"
           />
         </div>
       </div>
@@ -108,11 +108,11 @@ function RegisterForm() {
       {/* Passwords */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label htmlFor="password" className="block text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider mb-1.5">
+          <label htmlFor="password" className="block text-[11px] font-bold text-[#0B0B0D] uppercase tracking-wider mb-1.5">
             Password
           </label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6C65] pointer-events-none" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] pointer-events-none" />
             <input
               id="password"
               type={showPw ? "text" : "password"}
@@ -120,23 +120,23 @@ function RegisterForm() {
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="••••••••••"
-              className="w-full h-11 pl-10 pr-9 rounded-[10px] border border-[#25252E] bg-[#111115] text-[#F5F2EA] text-sm placeholder:text-[#6F6C65] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors"
+              className="w-full h-11 pl-10 pr-9 rounded-[10px] border border-[#D4D4D8] bg-white text-[#0B0B0D] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#09090B] focus:ring-1 focus:ring-[#09090B] transition-colors"
             />
             <button
               type="button"
               onClick={() => setShowPw(!showPw)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6F6C65] hover:text-[#D4AF37] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#0B0B0D] cursor-pointer"
             >
               {showPw ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>
         <div>
-          <label htmlFor="confirm" className="block text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider mb-1.5">
+          <label htmlFor="confirm" className="block text-[11px] font-bold text-[#0B0B0D] uppercase tracking-wider mb-1.5">
             Confirm
           </label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6C65] pointer-events-none" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] pointer-events-none" />
             <input
               id="confirm"
               type="password"
@@ -144,7 +144,7 @@ function RegisterForm() {
               value={confirmPassword}
               onChange={e => setConfirmPassword(e.target.value)}
               placeholder="••••••••••"
-              className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#25252E] bg-[#111115] text-[#F5F2EA] text-sm placeholder:text-[#6F6C65] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors"
+              className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#D4D4D8] bg-white text-[#0B0B0D] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#09090B] focus:ring-1 focus:ring-[#09090B] transition-colors"
             />
           </div>
         </div>
@@ -152,18 +152,18 @@ function RegisterForm() {
 
       {/* Referral */}
       <div>
-        <label htmlFor="referralCode" className="block text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider mb-1.5">
-          Referral Code <span className="text-[#6F6C65] normal-case font-normal">(optional)</span>
+        <label htmlFor="referralCode" className="block text-[11px] font-bold text-[#0B0B0D] uppercase tracking-wider mb-1.5">
+          Referral Code <span className="text-[#71717A] normal-case font-normal">(optional)</span>
         </label>
         <div className="relative">
-          <Share2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6C65] pointer-events-none" />
+          <Share2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717A] pointer-events-none" />
           <input
             id="referralCode"
             type="text"
             value={referralCode}
             onChange={e => setReferralCode(e.target.value)}
             placeholder="e.g. ALPHA789"
-            className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#25252E] bg-[#111115] text-[#F5F2EA] text-sm placeholder:text-[#6F6C65] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors font-mono"
+            className="w-full h-11 pl-10 pr-3.5 rounded-[10px] border border-[#D4D4D8] bg-white text-[#0B0B0D] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#09090B] focus:ring-1 focus:ring-[#09090B] transition-colors font-mono"
           />
         </div>
       </div>
@@ -172,26 +172,26 @@ function RegisterForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full min-h-[46px] rounded-[10px] bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-sm font-bold flex items-center justify-center gap-2 shadow-[0_6px_24px_rgba(212,175,55,0.28)] active:scale-[0.99] transition-all cursor-pointer mt-2"
+        className="w-full min-h-[46px] rounded-[10px] bg-[#09090B] hover:bg-[#1C1C20] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer mt-2"
       >
         {loading ? (
           <>
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
             <span>Creating Account…</span>
           </>
         ) : (
           <>
             <span>Create Investor Account</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 text-[#D4AF37]" />
           </>
         )}
       </button>
 
       {/* Sign in redirect */}
-      <div className="pt-6 border-t border-[#25252E] text-center">
-        <p className="text-sm text-[#A8A49B] font-normal">
+      <div className="pt-6 border-t border-[#E4E4E7] text-center">
+        <p className="text-sm text-[#52525B] font-normal">
           Already registered?{" "}
-          <Link href="/login" className="font-bold text-[#F2D06B] hover:underline transition-colors no-underline">
+          <Link href="/login" className="font-bold text-[#94741C] hover:underline transition-colors no-underline">
             Sign in here <span aria-hidden="true">→</span>
           </Link>
         </p>
@@ -233,14 +233,14 @@ export default function RegisterPage() {
               <span className="font-serif italic font-semibold hm-gradient-text">in 60 seconds.</span>
             </h2>
             <p className="text-[#A8A49B] text-sm mt-4 leading-relaxed font-normal max-w-md">
-              Create an account to unlock collateralized loans, Plan A &amp; B automated yields, and the American Trust Fund (ATFC) sovereign escrow.
+              Create an account to unlock collateralized loans, structured yield portfolios, and non-custodial USDT &amp; multi-asset escrow.
             </p>
           </div>
 
           <div className="space-y-3 pt-2">
             {[
               { icon: TrendingUp,  label: "Plan A (5.0%) & Plan B (8.5%) return tiers" },
-              { icon: ShieldCheck, label: "AI crash shield & 24/7 liquidity protection" },
+              { icon: ShieldCheck, label: "Automated downside shield & 24/7 liquidity protection" },
               { icon: Zap,         label: "3-tier affiliate earnings (5% · 3% · 1%)" },
             ].map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center gap-3">
@@ -263,22 +263,22 @@ export default function RegisterPage() {
         </div>
       </div>
 
-      {/* ── Right Form Container ── */}
-      <div className="flex-1 flex flex-col justify-center items-center p-6 sm:p-12 overflow-y-auto">
+      {/* ── Right Form Container (Clean White) ── */}
+      <div className="flex-1 flex flex-col justify-center items-center p-6 sm:p-12 overflow-y-auto bg-white text-[#0B0B0D]">
         <div className="w-full max-w-[420px]">
 
           <Link href="/" className="flex items-center gap-2.5 mb-8 lg:hidden no-underline">
             <BrandMark size={34} />
-            <span className="text-[20px] font-bold tracking-tight text-[#F5F2EA]">
-              Alpha<span className="font-light text-[#D4AF37]">Assets</span>
+            <span className="text-[20px] font-bold tracking-tight text-[#0B0B0D]">
+              Alpha<span className="font-normal text-[#94741C]">Assets</span>
             </span>
           </Link>
 
           <div className="mb-7">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#F5F2EA] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0B0B0D] tracking-tight">
               Create investor account
             </h1>
-            <p className="text-[#A8A49B] text-sm mt-1.5 font-normal">
+            <p className="text-[#52525B] text-sm mt-1.5 font-normal">
               Join thousands of investors earning automated daily yields
             </p>
           </div>

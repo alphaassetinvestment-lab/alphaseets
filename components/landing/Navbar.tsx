@@ -57,8 +57,8 @@ export default function Navbar() {
 
   const navItems = [
     { label: "Services", href: "/#services" },
-    { label: "AI Engine", href: "/#ai-management" },
-    { label: "ATFC", href: "/#atfc-deposit" },
+    { label: "Portfolios", href: "/#ai-management" },
+    { label: "Treasury", href: "/#atfc-deposit" },
     { label: "Affiliate", href: "/#referral" },
   ];
 

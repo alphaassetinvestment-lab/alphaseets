@@ -25,25 +25,14 @@ interface UserProfile {
 
 const DEFAULT_SUPPORTED_CRYPTO: CryptoAssetItem[] = [
   {
-    symbol: "ATFC",
-    name: "American Trust Fund",
-    network: "Sovereign Trust Escrow",
+    symbol: "USDT",
+    name: "Tether USD",
+    network: "TRC-20",
     balance: 0,
     priceUsd: 1.0,
-    change24h: 0.0,
+    change24h: 0.01,
     requiresTag: false,
-    walletAddress: "0x892aF75dE163B8d6263B2dD6C9eA75d5032F5e71",
-  },
-  {
-    symbol: "XRP",
-    name: "Ripple",
-    network: "XRPL (Ripple Ledger)",
-    balance: 0,
-    priceUsd: 0.584,
-    change24h: 3.42,
-    requiresTag: true,
-    walletAddress: "rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh",
-    tagValue: "583921",
+    walletAddress: "T9yD14Nj9j7x8kL2m1n0PqRsTuVwXyZ3aB",
   },
   {
     symbol: "BTC",
@@ -66,16 +55,6 @@ const DEFAULT_SUPPORTED_CRYPTO: CryptoAssetItem[] = [
     walletAddress: "0x71C83d3b7da5F23e098a5F38A88950d81745Fe1e",
   },
   {
-    symbol: "USDT",
-    name: "Tether USD",
-    network: "TRC-20",
-    balance: 0,
-    priceUsd: 1.0,
-    change24h: 0.01,
-    requiresTag: false,
-    walletAddress: "T9yD14Nj9j7x8kL2m1n0PqRsTuVwXyZ3aB",
-  },
-  {
     symbol: "SOL",
     name: "Solana",
     network: "Solana Mainnet",
@@ -84,6 +63,17 @@ const DEFAULT_SUPPORTED_CRYPTO: CryptoAssetItem[] = [
     change24h: 4.65,
     requiresTag: false,
     walletAddress: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+  },
+  {
+    symbol: "XRP",
+    name: "Ripple",
+    network: "XRPL (Ripple Ledger)",
+    balance: 0,
+    priceUsd: 0.584,
+    change24h: 3.42,
+    requiresTag: true,
+    walletAddress: "rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh",
+    tagValue: "583921",
   },
 ];
 
@@ -99,8 +89,8 @@ export default function DashboardPage() {
   const [isDepositOpen, setIsDepositOpen] = useState(false);
   const [isWithdrawOpen, setIsWithdrawOpen] = useState(false);
   const [isFundOpen, setIsFundOpen] = useState(false);
-  const [modalPreselectedSymbol, setModalPreselectedSymbol] = useState<string>("ATFC");
-  const [modalPreselectedFundSymbol, setModalPreselectedFundSymbol] = useState<string>("ATFC");
+  const [modalPreselectedSymbol, setModalPreselectedSymbol] = useState<string>("USDT");
+  const [modalPreselectedFundSymbol, setModalPreselectedFundSymbol] = useState<string>("USDT");
 
   const fetchDashboardData = useCallback(async () => {
     const supabase = createClient();
@@ -180,27 +170,19 @@ export default function DashboardPage() {
       livePrices,
     });
 
-    // Merge currencies, user balances, and live prices
-    let dbCurrencies = currenciesRes.data && currenciesRes.data.length > 0 ? [...currenciesRes.data] : null;
+    // Merge currencies, user balances, and live prices (excluding legacy ATFC)
+    const dbCurrencies =
+      currenciesRes.data && currenciesRes.data.length > 0
+        ? currenciesRes.data.filter((c: any) => String(c.symbol || "").toUpperCase() !== "ATFC")
+        : null;
 
-    // Ensure ATFC is guaranteed present in dbCurrencies
-    if (dbCurrencies && !dbCurrencies.some((c: any) => c.symbol.toUpperCase() === "ATFC")) {
-      dbCurrencies.unshift({
-        symbol: "ATFC",
-        name: "American Trust Fund",
-        network: "Sovereign Trust Escrow",
-        wallet_address: "0x892aF75dE163B8d6263B2dD6C9eA75d5032F5e71",
-        requires_tag: false,
-      });
-    }
-
-    const baseList = dbCurrencies
+    const baseList = dbCurrencies && dbCurrencies.length > 0
       ? dbCurrencies.map((c: any) => ({
           symbol: c.symbol,
           name: c.name,
           network: c.network,
           balance: userBalancesMap.get(c.symbol.toUpperCase()) || 0,
-          priceUsd: livePrices[c.symbol]?.usd || (c.symbol === "ATFC" ? 1.0 : c.symbol === "USDT" ? 1.0 : 0),
+          priceUsd: livePrices[c.symbol]?.usd || (c.symbol === "USDT" ? 1.0 : 0),
           change24h: livePrices[c.symbol]?.change24h || 0,
           requiresTag: c.requires_tag ?? (c.symbol === "XRP"),
           walletAddress: gatewayAddressMap.get(c.symbol) || c.wallet_address || undefined,
@@ -247,17 +229,17 @@ export default function DashboardPage() {
   }, [cryptoAssets]);
 
   const handleOpenDeposit = (symbol?: string) => {
-    setModalPreselectedSymbol(symbol || "ATFC");
+    setModalPreselectedSymbol(symbol || "USDT");
     setIsDepositOpen(true);
   };
 
   const handleOpenWithdraw = (symbol?: string) => {
-    setModalPreselectedSymbol(symbol || "ATFC");
+    setModalPreselectedSymbol(symbol || "USDT");
     setIsWithdrawOpen(true);
   };
 
   const handleOpenFund = (symbol?: string) => {
-    setModalPreselectedFundSymbol(symbol || "ATFC");
+    setModalPreselectedFundSymbol(symbol || "USDT");
     setIsFundOpen(true);
   };
 
@@ -276,37 +258,37 @@ export default function DashboardPage() {
       <div className="max-w-6xl mx-auto space-y-8">
         
         {/* Clean Minimal Header Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#1E1E22]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E7E5DF]">
           <div>
-            <p className="text-xs text-[#68676E] font-medium">
+            <p className="text-xs text-[#71717A] font-medium">
               Welcome back, {profile?.full_name || "Investor"}
             </p>
-            <h1 className="text-2xl font-bold text-[#F4F3EF] tracking-tight mt-0.5">
+            <h1 className="text-2xl font-bold text-[#0B0B0D] tracking-tight mt-0.5">
               Portfolio Overview
             </h1>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="h-9 px-3.5 rounded-lg bg-[#111113] border border-[#202024] flex items-center gap-2.5 text-xs">
-              <span className="text-[#68676E]">Ref</span>
-              <span className="font-mono font-semibold text-[#D4AF37]">
+            <div className="h-9 px-3.5 rounded-lg bg-white border border-[#E7E5DF] flex items-center gap-2.5 text-xs">
+              <span className="text-[#71717A]">Ref</span>
+              <span className="font-mono font-semibold text-[#94741C]">
                 {profile?.referral_code || "ALPHA789"}
               </span>
               <button
                 onClick={copyReferral}
-                className="text-[#9F9EA4] hover:text-[#F4F3EF] transition-colors cursor-pointer"
+                className="text-[#52525B] hover:text-[#0B0B0D] transition-colors cursor-pointer"
                 title="Copy Referral Link"
               >
-                {copiedRef ? <Check className="w-3.5 h-3.5 text-[#D4AF37]" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedRef ? <Check className="w-3.5 h-3.5 text-[#94741C]" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
             </div>
 
             <button
               onClick={() => fetchDashboardData()}
-              className="h-9 px-3.5 rounded-lg bg-[#111113] hover:bg-[#18181B] border border-[#202024] text-[#F4F3EF] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-9 px-3.5 rounded-lg bg-white hover:bg-[#FAF9F6] border border-[#E7E5DF] text-[#0B0B0D] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Refresh Balances"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#94741C]" />
               <span>Refresh</span>
             </button>
           </div>

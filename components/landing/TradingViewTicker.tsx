@@ -42,7 +42,6 @@ export default function TradingViewTicker() {
     { symbol: "NVDA", price: "$142.60", change: "+3.9%" },
     { symbol: "AAPL", price: "$234.90", change: "+1.2%" },
     { symbol: "TSLA", price: "$228.40", change: "+4.7%" },
-    { symbol: "ATFC/USD", price: "$1.000", change: "0.0%" },
   ];
 
   return (

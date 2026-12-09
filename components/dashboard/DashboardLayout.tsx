@@ -246,22 +246,22 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
         </div>
       </aside>
 
-      {/* ── Main Panel ── */}
-      <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-[#0A0A0C]">
+      {/* ── Main Panel (Clean Light Workspace + Obsidian Sidebar) ── */}
+      <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-[#F7F6F2] text-[#0B0B0D]">
 
         {/* Desktop Header */}
-        <header className="hidden md:flex items-center justify-between px-8 h-20 bg-[#0D0D11]/90 backdrop-blur-md border-b border-[#25252E] flex-shrink-0 z-40">
+        <header className="hidden md:flex items-center justify-between px-8 h-16 bg-white border-b border-[#E7E5DF] flex-shrink-0 z-40">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="flex items-center gap-1.5 text-[12px] font-semibold text-[#A8A49B] hover:text-[#F2D06B] transition-colors no-underline"
+              className="flex items-center gap-1.5 text-[12px] font-semibold text-[#52525B] hover:text-[#0B0B0D] transition-colors no-underline"
             >
-              <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Globe className="w-3.5 h-3.5 text-[#94741C]" />
               <span>{t.nav.backToSite}</span>
             </Link>
-            <span className="text-[#3A3A46]">/</span>
-            <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#F2D06B] bg-[#D4AF37]/10 px-3 py-1 rounded-full border border-[#D4AF37]/30">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+            <span className="text-[#D4D4D8]">/</span>
+            <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#94741C] bg-[#FBF7EA] px-3 py-1 rounded-full border border-[#ECD99D]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
               <span>{t.dashboard.investorWorkspace}</span>
             </div>
           </div>
@@ -273,32 +273,32 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
             <div className="relative">
               <button
                 onClick={handleMarkNotificationsRead}
-                className="relative p-2 rounded-[8px] border border-[#25252E] bg-[#141419] text-[#F5F2EA] hover:border-[#D4AF37]/45 transition-colors cursor-pointer"
+                className="relative p-2 rounded-[8px] border border-[#E7E5DF] bg-white text-[#0B0B0D] hover:border-[#D4AF37] transition-colors cursor-pointer"
                 aria-label="Notifications"
               >
-                <Bell className="w-4 h-4 text-[#D4AF37]" />
+                <Bell className="w-4 h-4 text-[#0B0B0D]" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#D4AF37] text-[#0A0A0C] text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-[#0D0D11]">
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#D4AF37] text-[#09090B] text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-white">
                     {unreadCount}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 top-full mt-2 w-80 bg-[#111115] border border-[#D4AF37]/30 rounded-[12px] shadow-2xl p-3 z-50 space-y-2">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#25252E]">
-                    <span className="text-[13px] font-bold text-[#F5F2EA]">Notifications</span>
-                    <span className="text-[11px] text-[#D4AF37] hover:underline font-semibold cursor-pointer">Mark all read</span>
+                <div className="absolute right-0 top-full mt-2 w-80 bg-white border border-[#E7E5DF] rounded-[12px] shadow-xl p-3 z-50 space-y-2">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#E7E5DF]">
+                    <span className="text-[13px] font-bold text-[#0B0B0D]">Notifications</span>
+                    <span className="text-[11px] text-[#94741C] hover:underline font-semibold cursor-pointer">Mark all read</span>
                   </div>
                   <div className="space-y-1.5 max-h-64 overflow-y-auto">
                     {notifications.length === 0 ? (
-                      <div className="text-[13px] text-[#6F6C65] py-4 text-center">No notifications yet.</div>
+                      <div className="text-[13px] text-[#71717A] py-4 text-center">No notifications yet.</div>
                     ) : (
                       notifications.map((n: any) => (
-                        <div key={n.id} className="p-2.5 rounded-[8px] bg-[#0D0D11] border border-[#25252E]">
-                          <div className="text-[13px] font-semibold text-[#F5F2EA]">{n.title}</div>
-                          <div className="text-[12px] text-[#A8A49B] mt-0.5 leading-snug">{n.message}</div>
-                          <div className="text-[10px] text-[#6F6C65] mt-1 text-right font-mono">{new Date(n.created_at).toLocaleTimeString()}</div>
+                        <div key={n.id} className="p-2.5 rounded-[8px] bg-[#FAF9F6] border border-[#E7E5DF]">
+                          <div className="text-[13px] font-semibold text-[#0B0B0D]">{n.title}</div>
+                          <div className="text-[12px] text-[#52525B] mt-0.5 leading-snug">{n.message}</div>
+                          <div className="text-[10px] text-[#71717A] mt-1 text-right font-mono">{new Date(n.created_at).toLocaleTimeString()}</div>
                         </div>
                       ))
                     )}
@@ -310,18 +310,18 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
             {/* Profile Avatar */}
             <Link
               href="/dashboard/profile"
-              className="flex items-center gap-2.5 pl-3 border-l border-[#25252E] hover:opacity-90 transition-opacity no-underline"
+              className="flex items-center gap-2.5 pl-3 border-l border-[#E7E5DF] hover:opacity-85 transition-opacity no-underline"
             >
               {avatarUrl ? (
-                <img src={avatarUrl} alt="Profile" className="w-8 h-8 rounded-full object-cover border border-[#D4AF37]/40" />
+                <img src={avatarUrl} alt="Profile" className="w-8 h-8 rounded-full object-cover border border-[#D4AF37]/50" />
               ) : (
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#E5C158] to-[#B89225] text-[#0A0A0C] font-bold text-[12px] flex items-center justify-center shadow-xs">
+                <div className="w-8 h-8 rounded-full bg-[#09090B] text-[#D4AF37] font-bold text-[12px] flex items-center justify-center">
                   {userInitial}
                 </div>
               )}
               <div className="hidden lg:block text-left">
-                <div className="text-[13px] font-bold text-[#F5F2EA] leading-none truncate max-w-[120px]">{fullName || "Investor"}</div>
-                <div className="text-[11px] text-[#6F6C65] mt-0.5 truncate max-w-[120px] font-mono">{userEmail}</div>
+                <div className="text-[13px] font-bold text-[#0B0B0D] leading-none truncate max-w-[120px]">{fullName || "Investor"}</div>
+                <div className="text-[11px] text-[#71717A] mt-0.5 truncate max-w-[120px] font-mono">{userEmail}</div>
               </div>
             </Link>
           </div>
