@@ -122,22 +122,22 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
   const userInitial = (fullName || userEmail || "U").charAt(0).toUpperCase();
 
   return (
-    <div className="h-screen overflow-hidden bg-[#0A0A0C] text-[#F5F2EA] flex flex-col md:flex-row">
+    <div className="h-screen overflow-hidden bg-[#F7F7F5] text-[#0E0E10] flex flex-col md:flex-row">
 
-      {/* ── Mobile Top Bar ── */}
-      <div className="md:hidden bg-[#0D0D11] border-b border-[#25252E] px-4 h-16 flex items-center justify-between flex-shrink-0 z-50 sticky top-0">
+      {/* ── Mobile Top Bar (Clean White) ── */}
+      <div className="md:hidden bg-white border-b border-[#E5E5E0] px-4 h-16 flex items-center justify-between flex-shrink-0 z-50 sticky top-0">
         <div className="flex items-center gap-2">
           <Link
             href="/"
-            className="p-1.5 rounded-[8px] border border-[#25252E] text-[#A8A49B] hover:text-[#F2D06B] hover:border-[#D4AF37]/40 flex items-center gap-1 text-[11px] font-medium mr-1 transition-colors no-underline"
+            className="p-1.5 rounded-lg border border-[#E5E5E0] text-[#4A4A52] hover:text-[#0E0E10] hover:bg-[#F7F7F5] flex items-center gap-1 text-[11px] font-medium mr-1 transition-colors no-underline"
           >
-            <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <Globe className="w-3.5 h-3.5 text-[#C9A227]" />
             <span>Site</span>
           </Link>
           <Link href="/dashboard" className="flex items-center gap-2 no-underline">
-            <BrandMark size={30} />
-            <span className="text-[17px] font-bold tracking-tight text-[#F5F2EA]">
-              Alpha<span className="font-light text-[#D4AF37]">Assets</span>
+            <BrandMark size={28} />
+            <span className="text-[17px] font-bold tracking-tight text-[#0E0E10]">
+              Alpha<span className="font-normal text-[#8F6F12]">Assets</span>
             </span>
           </Link>
         </div>
@@ -146,7 +146,7 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2 rounded-[8px] border border-[#D4AF37]/30 text-[#F2D06B] hover:bg-[#16161C] cursor-pointer"
+            className="p-2 rounded-lg border border-[#E5E5E0] text-[#0E0E10] hover:bg-[#F7F7F5] cursor-pointer"
             aria-label="Toggle Navigation"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -154,35 +154,35 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
         </div>
       </div>
 
-      {/* ── Sidebar ── */}
+      {/* ── Crisp White Sidebar ── */}
       <aside className={`
-        fixed inset-y-0 left-0 z-40 w-64 bg-[#0D0D11] border-r border-[#25252E] flex flex-col flex-shrink-0 transition-transform duration-200 md:static md:translate-x-0 md:h-screen
+        fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E5E5E0] flex flex-col flex-shrink-0 transition-transform duration-200 md:static md:translate-x-0 md:h-screen
         ${mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"}
       `}>
         {/* Brand Header */}
-        <div className="h-20 px-5 flex items-center justify-between border-b border-[#25252E] flex-shrink-0 bg-[#0D0D11]">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-[#E5E5E0] flex-shrink-0">
           <Link href="/dashboard" className="flex items-center gap-2.5 group no-underline">
-            <BrandMark size={35} className="group-hover:scale-105 transition-transform" />
+            <BrandMark size={30} />
             <div>
-              <div className="text-[17px] font-bold tracking-[-0.03em] text-[#F5F2EA] leading-none">
-                Alpha<span className="font-light text-[#D4AF37]">Assets</span>
+              <div className="text-[16px] font-bold tracking-[-0.03em] text-[#0E0E10] leading-none">
+                Alpha<span className="font-normal text-[#8F6F12]">Assets</span>
               </div>
-              <div className="text-[10px] text-[#A8A49B] font-medium tracking-wide mt-1 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] inline-block animate-pulse" />
-                Private Vault Rails
+              <div className="text-[10px] text-[#7A7A82] font-medium tracking-wide mt-0.5 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227] inline-block" />
+                Investor Portal
               </div>
             </div>
           </Link>
-          <button onClick={() => setMobileOpen(false)} className="md:hidden p-1.5 text-[#A8A49B] hover:text-[#F5F2EA] cursor-pointer">
+          <button onClick={() => setMobileOpen(false)} className="md:hidden p-1.5 text-[#7A7A82] hover:text-[#0E0E10] cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Navigation Items */}
-        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-5">
+        <nav className="flex-1 overflow-y-auto py-5 px-3 space-y-6">
           {navGroups.map((group, gIdx) => (
             <div key={gIdx} className="space-y-1">
-              <div className="text-[10px] font-mono font-bold text-[#6F6C65] uppercase tracking-wider px-3 mb-1.5">
+              <div className="text-[10px] font-mono font-semibold text-[#7A7A82] uppercase tracking-wider px-3 mb-2">
                 {group.group}
               </div>
               {group.items.map((item) => {
@@ -193,13 +193,13 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-[10px] text-[13.5px] font-medium transition-all no-underline border ${
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors no-underline border ${
                       isActive
-                        ? "bg-[#D4AF37]/14 text-[#F2D06B] font-bold border-[#D4AF37]/30 shadow-[0_0_18px_rgba(212,175,55,0.08)]"
-                        : "text-[#A8A49B] border-transparent hover:bg-[#16161C] hover:text-[#F5F2EA]"
+                        ? "bg-[#FBF7E9] text-[#0E0E10] font-semibold border-[#EEDCA3]"
+                        : "text-[#4A4A52] border-transparent hover:bg-[#F7F7F5] hover:text-[#0E0E10]"
                     }`}
                   >
-                    <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? "text-[#D4AF37]" : "text-[#6F6C65]"}`} />
+                    <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? "text-[#C9A227]" : "text-[#7A7A82]"}`} />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -209,13 +209,13 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="border-t border-[#25252E] p-3 space-y-1.5 flex-shrink-0 bg-[#0D0D11]">
+        <div className="border-t border-[#E5E5E0] p-3 space-y-1.5 flex-shrink-0 bg-white">
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-[8px] text-[12px] font-semibold text-[#F5F2EA] bg-[#141419] border border-[#25252E] hover:border-[#D4AF37]/40 transition-all no-underline"
+            className="flex items-center gap-2 px-3 py-2 rounded-lg text-[12px] font-semibold text-[#0E0E10] bg-[#F7F7F5] border border-[#E5E5E0] hover:border-[#0E0E10] transition-colors no-underline"
           >
-            <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <Globe className="w-3.5 h-3.5 text-[#C9A227]" />
             <span>{t.nav.backToSite}</span>
           </Link>
 
@@ -223,22 +223,22 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
             <Link
               href="/admin"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 px-3 py-2 rounded-[8px] text-[12px] font-bold text-[#0A0A0C] bg-gradient-to-r from-[#E5C158] to-[#D4AF37] hover:brightness-110 transition-all no-underline"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-[12px] font-semibold text-white bg-[#0E0E10] hover:bg-[#232329] transition-colors no-underline"
             >
-              <ShieldAlert className="w-3.5 h-3.5" />
+              <ShieldAlert className="w-3.5 h-3.5 text-[#C9A227]" />
               <span>{t.dashboard.adminPortal}</span>
             </Link>
           )}
 
           <div className="px-3 py-1.5">
-            <div className="text-[13px] font-bold text-[#F5F2EA] truncate">{fullName || "Investor"}</div>
-            <div className="text-[11px] text-[#6F6C65] truncate font-mono">{userEmail}</div>
+            <div className="text-[13px] font-semibold text-[#0E0E10] truncate">{fullName || "Investor"}</div>
+            <div className="text-[11px] text-[#7A7A82] truncate font-mono">{userEmail}</div>
           </div>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-[8px] text-[12px] font-medium text-[#A8A49B] hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[12px] font-medium text-[#4A4A52] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{t.dashboard.signOut}</span>
@@ -246,22 +246,22 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
         </div>
       </aside>
 
-      {/* ── Main Panel (Clean Light Workspace + Obsidian Sidebar) ── */}
-      <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-[#F7F6F2] text-[#0B0B0D]">
+      {/* ── Main Panel (Soft Pearl Workspace) ── */}
+      <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-[#F7F7F5] text-[#0E0E10]">
 
         {/* Desktop Header */}
-        <header className="hidden md:flex items-center justify-between px-8 h-16 bg-white border-b border-[#E7E5DF] flex-shrink-0 z-40">
+        <header className="hidden md:flex items-center justify-between px-8 h-16 bg-white border-b border-[#E5E5E0] flex-shrink-0 z-40">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="flex items-center gap-1.5 text-[12px] font-semibold text-[#52525B] hover:text-[#0B0B0D] transition-colors no-underline"
+              className="flex items-center gap-1.5 text-[12px] font-semibold text-[#4A4A52] hover:text-[#0E0E10] transition-colors no-underline"
             >
-              <Globe className="w-3.5 h-3.5 text-[#94741C]" />
+              <Globe className="w-3.5 h-3.5 text-[#C9A227]" />
               <span>{t.nav.backToSite}</span>
             </Link>
-            <span className="text-[#D4D4D8]">/</span>
-            <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#94741C] bg-[#FBF7EA] px-3 py-1 rounded-full border border-[#ECD99D]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+            <span className="text-[#D4D4CE]">/</span>
+            <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#8F6F12] bg-[#FBF7E9] px-3 py-1 rounded-full border border-[#EEDCA3]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
               <span>{t.dashboard.investorWorkspace}</span>
             </div>
           </div>
@@ -273,32 +273,32 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
             <div className="relative">
               <button
                 onClick={handleMarkNotificationsRead}
-                className="relative p-2 rounded-[8px] border border-[#E7E5DF] bg-white text-[#0B0B0D] hover:border-[#D4AF37] transition-colors cursor-pointer"
+                className="relative p-2 rounded-lg border border-[#E5E5E0] bg-white text-[#0E0E10] hover:border-[#0E0E10] transition-colors cursor-pointer"
                 aria-label="Notifications"
               >
-                <Bell className="w-4 h-4 text-[#0B0B0D]" />
+                <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#D4AF37] text-[#09090B] text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-white">
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#C9A227] text-white text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-white">
                     {unreadCount}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 top-full mt-2 w-80 bg-white border border-[#E7E5DF] rounded-[12px] shadow-xl p-3 z-50 space-y-2">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#E7E5DF]">
-                    <span className="text-[13px] font-bold text-[#0B0B0D]">Notifications</span>
-                    <span className="text-[11px] text-[#94741C] hover:underline font-semibold cursor-pointer">Mark all read</span>
+                <div className="absolute right-0 top-full mt-2 w-80 bg-white border border-[#E5E5E0] rounded-xl shadow-xl p-3 z-50 space-y-2">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#EFEFEB]">
+                    <span className="text-[13px] font-bold text-[#0E0E10]">Notifications</span>
+                    <span className="text-[11px] text-[#8F6F12] hover:underline font-semibold cursor-pointer">Mark all read</span>
                   </div>
                   <div className="space-y-1.5 max-h-64 overflow-y-auto">
                     {notifications.length === 0 ? (
-                      <div className="text-[13px] text-[#71717A] py-4 text-center">No notifications yet.</div>
+                      <div className="text-[13px] text-[#7A7A82] py-4 text-center">No notifications yet.</div>
                     ) : (
                       notifications.map((n: any) => (
-                        <div key={n.id} className="p-2.5 rounded-[8px] bg-[#FAF9F6] border border-[#E7E5DF]">
-                          <div className="text-[13px] font-semibold text-[#0B0B0D]">{n.title}</div>
-                          <div className="text-[12px] text-[#52525B] mt-0.5 leading-snug">{n.message}</div>
-                          <div className="text-[10px] text-[#71717A] mt-1 text-right font-mono">{new Date(n.created_at).toLocaleTimeString()}</div>
+                        <div key={n.id} className="p-2.5 rounded-lg bg-[#F7F7F5] border border-[#E5E5E0]">
+                          <div className="text-[13px] font-semibold text-[#0E0E10]">{n.title}</div>
+                          <div className="text-[12px] text-[#4A4A52] mt-0.5 leading-snug">{n.message}</div>
+                          <div className="text-[10px] text-[#7A7A82] mt-1 text-right font-mono">{new Date(n.created_at).toLocaleTimeString()}</div>
                         </div>
                       ))
                     )}
@@ -310,30 +310,27 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
             {/* Profile Avatar */}
             <Link
               href="/dashboard/profile"
-              className="flex items-center gap-2.5 pl-3 border-l border-[#E7E5DF] hover:opacity-85 transition-opacity no-underline"
+              className="flex items-center gap-2.5 pl-3 border-l border-[#E5E5E0] hover:opacity-85 transition-opacity no-underline"
             >
               {avatarUrl ? (
-                <img src={avatarUrl} alt="Profile" className="w-8 h-8 rounded-full object-cover border border-[#D4AF37]/50" />
+                <img src={avatarUrl} alt="Profile" className="w-8 h-8 rounded-full object-cover border border-[#E5E5E0]" />
               ) : (
-                <div className="w-8 h-8 rounded-full bg-[#09090B] text-[#D4AF37] font-bold text-[12px] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-[#0E0E10] text-[#C9A227] font-bold text-[12px] flex items-center justify-center">
                   {userInitial}
                 </div>
               )}
               <div className="hidden lg:block text-left">
-                <div className="text-[13px] font-bold text-[#0B0B0D] leading-none truncate max-w-[120px]">{fullName || "Investor"}</div>
-                <div className="text-[11px] text-[#71717A] mt-0.5 truncate max-w-[120px] font-mono">{userEmail}</div>
+                <div className="text-[13px] font-semibold text-[#0E0E10] leading-none truncate max-w-[120px]">{fullName || "Investor"}</div>
+                <div className="text-[11px] text-[#7A7A82] mt-0.5 truncate max-w-[120px] font-mono">{userEmail}</div>
               </div>
             </Link>
           </div>
         </header>
 
         {isImpersonating && (
-          <div className="bg-[#D4AF37]/15 border-b border-[#D4AF37]/30 px-4 py-2.5 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[#F2D06B] flex-shrink-0 z-30">
+          <div className="bg-[#FBF7E9] border-b border-[#EEDCA3] px-4 py-2.5 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[#0E0E10] flex-shrink-0 z-30">
             <div className="flex items-center gap-2 font-medium">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F2D06B] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]"></span>
-              </span>
+              <span className="w-2 h-2 rounded-full bg-[#C9A227]" />
               <span>
                 <strong>Admin Impersonation Mode:</strong> Viewing as <strong>{fullName || "Investor"}</strong> ({userEmail})
               </span>
@@ -341,7 +338,7 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
             <button
               type="button"
               onClick={exitImpersonation}
-              className="px-3 py-1 bg-[#D4AF37] hover:bg-[#F2D06B] text-[#0A0A0C] rounded-[7px] text-xs font-bold transition-all cursor-pointer whitespace-nowrap"
+              className="px-3 py-1 bg-[#0E0E10] hover:bg-[#232329] text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
               Exit to Admin
             </button>

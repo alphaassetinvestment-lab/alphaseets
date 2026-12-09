@@ -47,21 +47,31 @@ export default function CryptoPortfolioOverview({
       : assets.slice(0, 1);
 
   return (
-    <div className="rounded-2xl bg-[#111113] border border-[#202024] p-6 sm:p-8 space-y-8">
+    <div className="rounded-2xl bg-white border border-[#E5E5E0] p-6 sm:p-8 space-y-8 shadow-[0_1px_3px_rgba(14,14,16,0.04)]">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-[#68676E]">Total Portfolio Balance</p>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#7A7A82]">
+              Total Portfolio Balance
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8F6F12] bg-[#FBF7E9] border border-[#EEDCA3] px-2 py-0.5 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
+              Live
+            </span>
+          </div>
+
           <div className="flex flex-wrap items-baseline gap-3">
-            <h2 className="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-[#F4F3EF]">
+            <h2 className="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-[#0E0E10]">
               ${fmt(totalUsdValue)}
             </h2>
             {totalWithdrawnUsd > 0 && (
-              <span className="text-xs text-[#68676E] font-mono">
+              <span className="text-xs text-[#7A7A82] font-mono">
                 · Paid out ${fmt(totalWithdrawnUsd)}
               </span>
             )}
           </div>
-          <p className="text-xs text-[#9F9EA4]">
+
+          <p className="text-xs text-[#4A4A52]">
             {holdingCoins.length > 0
               ? `Allocated across ${holdingCoins.length} active asset${holdingCoins.length > 1 ? "s" : ""}`
               : "Deposit into USDT or any supported asset to begin."}
@@ -71,23 +81,23 @@ export default function CryptoPortfolioOverview({
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => onOpenDeposit()}
-            className="h-10 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#E2C269] text-[#09090B] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-10 px-5 rounded-lg bg-[#0E0E10] hover:bg-[#232329] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <ArrowDownRight className="w-4 h-4" />
+            <ArrowDownRight className="w-4 h-4 text-[#C9A227]" />
             <span>Deposit</span>
           </button>
 
           <button
             onClick={() => onOpenWithdraw()}
-            className="h-10 px-5 rounded-lg border border-[#26262B] hover:bg-[#18181B] text-[#F4F3EF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-10 px-5 rounded-lg bg-white border border-[#E5E5E0] hover:border-[#0E0E10] text-[#0E0E10] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <ArrowUpRight className="w-4 h-4 text-[#D4AF37]" />
+            <ArrowUpRight className="w-4 h-4 text-[#C9A227]" />
             <span>Withdraw</span>
           </button>
 
           <button
             onClick={onViewHistory}
-            className="h-10 px-3.5 rounded-lg border border-[#202024] hover:bg-[#18181B] text-[#9F9EA4] hover:text-[#F4F3EF] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-10 px-3.5 rounded-lg bg-white border border-[#E5E5E0] hover:border-[#0E0E10] text-[#4A4A52] hover:text-[#0E0E10] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             title="View Ledger"
           >
             <History className="w-4 h-4" />
@@ -96,11 +106,11 @@ export default function CryptoPortfolioOverview({
         </div>
       </div>
 
-      {/* Active Holdings Strip */}
-      <div className="pt-6 border-t border-[#1E1E22] space-y-3">
+      {/* Primary Holdings Strip */}
+      <div className="pt-6 border-t border-[#EFEFEB] space-y-3">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-[#68676E] font-medium">Primary Holdings</span>
-          <span className="font-mono text-[#9F9EA4]">
+          <span className="text-[#7A7A82] font-medium">Primary Holdings</span>
+          <span className="font-mono text-[#8F6F12] font-medium">
             {holdingCoins.length > 0 ? `${holdingCoins.length} Active` : "Default Reserve"}
           </span>
         </div>
@@ -113,25 +123,25 @@ export default function CryptoPortfolioOverview({
             return (
               <div
                 key={asset.symbol}
-                className="p-4 rounded-xl bg-[#0C0C0E] border border-[#1E1E22] flex items-center justify-between gap-3"
+                className="p-4 rounded-xl bg-[#F7F7F5] border border-[#E5E5E0] flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-[#161619] border border-[#222226] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-[#E5E5E0] flex items-center justify-center shrink-0">
                     <CryptoCoinIcon symbol={asset.symbol} className="w-6 h-6" size={24} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold text-[#F4F3EF]">{asset.symbol}</div>
-                    <div className="text-xs text-[#68676E] truncate">{asset.name}</div>
+                    <div className="text-sm font-semibold text-[#0E0E10]">{asset.symbol}</div>
+                    <div className="text-xs text-[#7A7A82] truncate">{asset.name}</div>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0 font-mono">
-                  <div className="text-sm font-semibold text-[#F4F3EF]">
+                  <div className="text-sm font-semibold text-[#0E0E10]">
                     {fmtCrypto(asset.balance)}
                   </div>
-                  <div className="text-xs text-[#D4AF37]">
+                  <div className="text-xs text-[#8F6F12] font-medium">
                     ${fmt(usdVal)}
-                    {share > 0 ? <span className="text-[#68676E] ml-1">({share.toFixed(0)}%)</span> : null}
+                    {share > 0 ? <span className="text-[#7A7A82] ml-1">({share.toFixed(0)}%)</span> : null}
                   </div>
                 </div>
               </div>

@@ -150,73 +150,73 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!ready) {
     return (
-      <div className="h-screen bg-[#0A0A0C] flex items-center justify-center">
+      <div className="h-screen bg-[#F7F7F5] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-7 h-7 border-2 border-[#D4AF37] border-t-transparent rounded-full animate-spin" />
-          <span className="text-[13px] font-medium text-[#A8A49B]">Verifying admin access…</span>
+          <div className="w-7 h-7 border-2 border-[#C9A227] border-t-transparent rounded-full animate-spin" />
+          <span className="text-[13px] font-medium text-[#4A4A52]">Verifying admin access…</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="h-screen overflow-hidden bg-[#0A0A0C] text-[#F5F2EA] flex flex-col md:flex-row relative">
+    <div className="h-screen overflow-hidden bg-[#F7F7F5] text-[#0E0E10] flex flex-col md:flex-row relative">
 
       {/* Realtime Live Toast Alert */}
       {realtimeToast && (
-        <div className="fixed top-4 right-4 z-50 bg-[#111115] border border-[#D4AF37]/40 rounded-xl p-4 shadow-2xl flex items-center gap-3 animate-fade-in">
-          <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center">
-            <Bell className="w-4 h-4 text-[#D4AF37]" />
+        <div className="fixed top-4 right-4 z-50 bg-white border border-[#EEDCA3] rounded-xl p-4 shadow-xl flex items-center gap-3 animate-fade-in">
+          <div className="w-8 h-8 rounded-lg bg-[#FBF7E9] border border-[#EEDCA3] flex items-center justify-center">
+            <Bell className="w-4 h-4 text-[#C9A227]" />
           </div>
           <div>
-            <div className="text-[13px] font-semibold text-[#F5F2EA]">{realtimeToast.title}</div>
-            <div className="text-[12px] text-[#A8A49B] font-mono tabular-nums">{realtimeToast.desc}</div>
+            <div className="text-[13px] font-semibold text-[#0E0E10]">{realtimeToast.title}</div>
+            <div className="text-[12px] text-[#4A4A52] font-mono tabular-nums">{realtimeToast.desc}</div>
           </div>
         </div>
       )}
 
       {/* Mobile top bar */}
-      <div className="md:hidden bg-[#0D0D11] border-b border-[#25252E] px-4 h-14 flex items-center justify-between sticky top-0 z-50 flex-shrink-0">
+      <div className="md:hidden bg-white border-b border-[#E5E5E0] px-4 h-14 flex items-center justify-between sticky top-0 z-50 flex-shrink-0">
         <div className="flex items-center gap-2">
-          <Link href="/" className="p-1.5 rounded-lg border border-[#25252E] text-[#A8A49B] hover:text-[#F2D06B] flex items-center gap-1 text-[11px] font-bold mr-1 no-underline">
-            <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <Link href="/" className="p-1.5 rounded-lg border border-[#E5E5E0] text-[#4A4A52] hover:text-[#0E0E10] flex items-center gap-1 text-[11px] font-semibold mr-1 no-underline">
+            <Globe className="w-3.5 h-3.5 text-[#C9A227]" />
             <span>Site</span>
           </Link>
-          <BrandMark size={28} />
-          <span className="text-[14px] font-bold text-[#F5F2EA] tracking-tight">
-            Alpha<span className="text-[#D4AF37] font-light">Assets</span> <span className="text-[#6F6C65] font-normal">Admin</span>
+          <BrandMark size={26} />
+          <span className="text-[14px] font-bold text-[#0E0E10] tracking-tight">
+            Alpha<span className="text-[#8F6F12] font-normal">Assets</span> <span className="text-[#7A7A82] font-normal">Admin</span>
           </span>
         </div>
         <div className="flex items-center gap-2">
           <LanguageSelector variant="compact" />
           <button onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-1.5 rounded-lg border border-[#D4AF37]/30 text-[#F2D06B] hover:bg-[#16161C]">
+            className="p-1.5 rounded-lg border border-[#E5E5E0] text-[#0E0E10] hover:bg-[#F7F7F5]">
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* ADMIN SIDEBAR */}
+      {/* CRISP WHITE ADMIN SIDEBAR */}
       <aside className={`
-        fixed inset-y-0 left-0 z-40 w-72 bg-[#0D0D11] border-r border-[#25252E]
+        fixed inset-y-0 left-0 z-40 w-68 bg-white border-r border-[#E5E5E0]
         flex flex-col flex-shrink-0 transition-transform duration-200
         md:static md:translate-x-0 md:h-screen
         ${mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"}
       `}>
         {/* Logo Header */}
-        <div className="flex items-center justify-between px-5 h-16 border-b border-[#25252E] flex-shrink-0">
+        <div className="flex items-center justify-between px-5 h-16 border-b border-[#E5E5E0] flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center">
-              <ShieldAlert className="w-4 h-4 text-[#D4AF37]" />
+            <div className="w-8 h-8 rounded-lg bg-[#0E0E10] flex items-center justify-center">
+              <ShieldAlert className="w-4 h-4 text-[#C9A227]" />
             </div>
             <div>
-              <div className="text-[15px] font-bold text-[#F5F2EA] tracking-tight leading-none">
-                Alpha<span className="text-[#D4AF37] font-light">Assets</span>
+              <div className="text-[15px] font-bold text-[#0E0E10] tracking-tight leading-none">
+                Alpha<span className="text-[#8F6F12] font-normal">Assets</span>
               </div>
-              <div className="text-[10px] text-[#A8A49B] font-medium mt-0.5">{t.admin.adminControlPanel}</div>
+              <div className="text-[10px] text-[#7A7A82] font-medium mt-0.5">{t.admin.adminControlPanel}</div>
             </div>
           </div>
-          <button onClick={() => setMobileOpen(false)} className="md:hidden p-1 text-[#A8A49B] hover:text-[#F5F2EA]">
+          <button onClick={() => setMobileOpen(false)} className="md:hidden p-1 text-[#7A7A82] hover:text-[#0E0E10]">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -228,12 +228,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             const active = pathname === cleanHref;
             return (
               <Link key={cleanHref} href={cleanHref} onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all border-l-2 no-underline ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors border no-underline ${
                   active
-                    ? "bg-[#D4AF37]/12 text-[#F2D06B] font-semibold border-l-[#D4AF37]"
-                    : "text-[#A8A49B] hover:bg-[#16161C] hover:text-[#F5F2EA] border-l-transparent"
+                    ? "bg-[#FBF7E9] text-[#0E0E10] font-semibold border-[#EEDCA3]"
+                    : "text-[#4A4A52] border-transparent hover:bg-[#F7F7F5] hover:text-[#0E0E10]"
                 }`}>
-                <Icon className={`w-4 h-4 flex-shrink-0 ${active ? "text-[#D4AF37]" : "text-[#6F6C65]"}`} />
+                <Icon className={`w-4 h-4 flex-shrink-0 ${active ? "text-[#C9A227]" : "text-[#7A7A82]"}`} />
                 <span>{label}</span>
               </Link>
             );
@@ -241,36 +241,36 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
 
         {/* Bottom Actions */}
-        <div className="px-3 pb-4 pt-3 border-t border-[#25252E] space-y-1 flex-shrink-0">
+        <div className="px-3 pb-4 pt-3 border-t border-[#E5E5E0] space-y-1 flex-shrink-0 bg-white">
           <Link href="/" onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-[#F5F2EA] bg-[#141419] border border-[#25252E] hover:border-[#D4AF37]/40 transition-colors no-underline">
-            <Globe className="w-4 h-4 text-[#D4AF37]" />
+            className="flex items-center gap-2 px-3 py-2 rounded-lg text-[12px] font-semibold text-[#0E0E10] bg-[#F7F7F5] border border-[#E5E5E0] hover:border-[#0E0E10] transition-colors no-underline">
+            <Globe className="w-4 h-4 text-[#C9A227]" />
             <span>{t.admin.backToSite}</span>
           </Link>
 
           <Link href="/dashboard" onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-[#A8A49B] hover:text-[#F5F2EA] hover:bg-[#16161C] transition-colors no-underline">
-            <ArrowLeft className="w-4 h-4 text-[#6F6C65]" />
+            className="flex items-center gap-2 px-3 py-2 rounded-lg text-[12px] font-medium text-[#4A4A52] hover:text-[#0E0E10] hover:bg-[#F7F7F5] transition-colors no-underline">
+            <ArrowLeft className="w-4 h-4 text-[#7A7A82]" />
             <span>{t.admin.returnToDashboard}</span>
           </Link>
 
           <div className="px-3 py-2">
-            <div className="text-[13px] font-semibold text-[#F5F2EA] truncate">{adminEmail}</div>
+            <div className="text-[13px] font-semibold text-[#0E0E10] truncate">{adminEmail}</div>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-              <span className="text-[11px] text-[#A8A49B] font-medium">{t.admin.administrator}</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
+              <span className="text-[11px] text-[#7A7A82] font-medium">{t.admin.administrator}</span>
             </div>
           </div>
 
           <button onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-[#A8A49B] hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer">
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[12px] font-medium text-[#4A4A52] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">
             <LogOut className="w-4 h-4" />
             <span>{t.dashboard.signOut}</span>
           </button>
         </div>
       </aside>
 
-      {/* Main content panel (Clean Pearl Workspace + Jet Black Sidebar) */}
+      {/* Main content panel */}
       <div className="flex-1 flex flex-col h-full min-w-0 relative z-10 bg-[#F7F7F5] text-[#0E0E10]">
 
         {/* Top Desktop Header */}
@@ -323,43 +323,43 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Spotlight Command Modal */}
       {spotlightOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-20 p-4 animate-fade-in"
+          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-start justify-center pt-20 p-4 animate-fade-in"
           onClick={() => setSpotlightOpen(false)}
         >
           <div
-            className="bg-[#111115] border border-[#D4AF37]/35 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden"
+            className="bg-white border border-[#E5E5E0] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 border-b border-[#25252E] flex items-center gap-3">
-              <Search className="w-4 h-4 text-[#D4AF37]" />
+            <div className="p-4 border-b border-[#EFEFEB] flex items-center gap-3">
+              <Search className="w-4 h-4 text-[#C9A227]" />
               <input
                 type="text"
                 autoFocus
                 value={spotlightQuery}
                 onChange={(e) => handleSpotlightSearch(e.target.value)}
                 placeholder="Search investor email, name, or page…"
-                className="flex-1 bg-transparent text-[14px] text-[#F5F2EA] focus:outline-none placeholder-[#6F6C65]"
+                className="flex-1 bg-transparent text-[14px] text-[#0E0E10] focus:outline-none placeholder-[#7A7A82]"
               />
-              <button onClick={() => setSpotlightOpen(false)} className="p-1 text-[#A8A49B] hover:text-[#F5F2EA] rounded-lg hover:bg-[#1C1C24]">
+              <button onClick={() => setSpotlightOpen(false)} className="p-1 text-[#7A7A82] hover:text-[#0E0E10] rounded-lg hover:bg-[#F7F7F5]">
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="p-3 space-y-1.5 max-h-80 overflow-y-auto">
               {!spotlightQuery ? (
-                <div className="text-[13px] text-[#6F6C65] text-center py-6">Type to search investors, transactions…</div>
+                <div className="text-[13px] text-[#7A7A82] text-center py-6">Type to search investors, transactions…</div>
               ) : spotlightResults.length === 0 ? (
-                <div className="text-[13px] text-[#6F6C65] text-center py-6">No results found.</div>
+                <div className="text-[13px] text-[#7A7A82] text-center py-6">No results found.</div>
               ) : (
                 spotlightResults.map((r, i) => (
                   <Link
                     key={i}
                     href={r.href}
                     onClick={() => setSpotlightOpen(false)}
-                    className="flex items-center justify-between p-3 rounded-xl hover:bg-[#16161C] border border-[#25252E] transition-colors no-underline"
+                    className="flex items-center justify-between p-3 rounded-xl hover:bg-[#F7F7F5] border border-[#EFEFEB] transition-colors no-underline"
                   >
                     <div>
-                      <div className="text-[13px] font-semibold text-[#F5F2EA]">{r.title}</div>
-                      <div className="text-[12px] text-[#A8A49B] font-mono">{r.subtitle}</div>
+                      <div className="text-[13px] font-semibold text-[#0E0E10]">{r.title}</div>
+                      <div className="text-[12px] text-[#7A7A82] font-mono">{r.subtitle}</div>
                     </div>
                     <span className="hm-badge hm-badge-brand text-[10px]">{r.type}</span>
                   </Link>
