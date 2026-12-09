@@ -49,7 +49,7 @@ export default function CoreValueBanner() {
                     <div className="w-10 h-10 rounded-xl bg-[#19160E] border border-[#D4AF37]/40 text-[#D4AF37] flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Icon className="w-5 h-5 text-[#D4AF37]" />
                     </div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37] bg-[#D4AF37]/80 border border-[#D4AF37]/40 px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-2.5 py-1 rounded-full">
                       {pillar.badge}
                     </span>
                   </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowDownRight, ArrowUpRight, History, TrendingUp, Coins, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, History } from "lucide-react";
 import { CryptoCoinIcon } from "@/components/crypto/CryptoIcons";
 import { CryptoAssetItem } from "./CryptoAssetCards";
 
@@ -24,7 +24,6 @@ export interface CryptoPortfolioOverviewProps {
 export default function CryptoPortfolioOverview({
   totalUsdValue = 0,
   totalWithdrawnUsd = 0,
-  activeCurrenciesCount = 6,
   assets = [],
   onOpenDeposit,
   onOpenWithdraw,
@@ -39,10 +38,7 @@ export default function CryptoPortfolioOverview({
     return val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: decimals });
   };
 
-  // Filter coins that currently hold balance
   const holdingCoins = assets.filter((a) => (a.balance || 0) > 0);
-
-  // If the user has coins with balance, display those; otherwise default to ATFC
   const displayCoins =
     holdingCoins.length > 0
       ? holdingCoins
@@ -51,152 +47,96 @@ export default function CryptoPortfolioOverview({
       : assets.slice(0, 1);
 
   return (
-    <div className="space-y-4">
-      {/* ── Main Net Worth Card (Stelsuite Dark Band) ── */}
-      <div className="relative overflow-hidden rounded-[14px] bg-[#14110B] text-white p-6 sm:p-8 shadow-xl border border-[#F5F2EA]">
-        
-        {/* Subtle ambient lighting */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          {/* Balance Block */}
-          <div>
-            <div className="flex items-center gap-2 mb-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#141419]/15 text-[#F2D06B] border border-white/10">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
-                Live Portfolio Sync
+    <div className="rounded-2xl bg-[#111113] border border-[#202024] p-6 sm:p-8 space-y-8">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-1.5">
+          <p className="text-xs font-medium text-[#68676E]">Total Portfolio Balance</p>
+          <div className="flex flex-wrap items-baseline gap-3">
+            <h2 className="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-[#F4F3EF]">
+              ${fmt(totalUsdValue)}
+            </h2>
+            {totalWithdrawnUsd > 0 && (
+              <span className="text-xs text-[#68676E] font-mono">
+                · Paid out ${fmt(totalWithdrawnUsd)}
               </span>
-              <span className="text-xs text-[#A8A49B] font-medium">Real-Time Ledger</span>
-            </div>
-
-            <p className="text-[11px] sm:text-[12px] uppercase font-bold tracking-wider text-[#A8A49B]">
-              Total Portfolio Valuation
-            </p>
-            <div className="flex flex-wrap items-baseline gap-3 mt-1.5">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-mono tracking-tight text-white">
-                ${fmt(totalUsdValue)}
-              </h2>
-              <span className="text-xs font-bold text-[#F2D06B] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-[6px] border border-[#F2D06B]/20 flex items-center gap-1 font-mono">
-                <TrendingUp className="w-3.5 h-3.5" />
-                Live Valuation
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-[#D6D2C9]">
-              <span>
-                {holdingCoins.length > 0 ? (
-                  <span className="text-[#F2D06B] font-semibold">
-                    Funds allocated across {holdingCoins.length} active coin{holdingCoins.length > 1 ? "s" : ""}
-                  </span>
-                ) : (
-                  <span>Ready for deposit into American Trust Fund (ATFC) or your preferred asset.</span>
-                )}
-              </span>
-              {totalWithdrawnUsd > 0 && (
-                <span className="text-[#A8A49B] border-l border-white/20 pl-3">
-                  Total Payouts: <strong className="text-white font-mono">${fmt(totalWithdrawnUsd)}</strong>
-                </span>
-              )}
-            </div>
+            )}
           </div>
-
-          {/* Quick Primary Actions (Stelsuite Buttons) */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <button
-              onClick={() => onOpenDeposit()}
-              className="min-h-[44px] px-6 rounded-[7px] bg-[#D4AF37] hover:bg-[#F2D06B] text-[#F5F2EA] text-sm font-bold flex items-center justify-center gap-2 shadow-xs hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer"
-            >
-              <ArrowDownRight className="w-4 h-4 text-[#F5F2EA]" />
-              <span>Deposit</span>
-            </button>
-
-            <button
-              onClick={() => onOpenWithdraw()}
-              className="min-h-[44px] px-6 rounded-[7px] bg-transparent hover:bg-[#111115]/10 text-white border border-white/25 text-sm font-bold flex items-center justify-center gap-2 hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer"
-            >
-              <ArrowUpRight className="w-4 h-4 text-[#F2D06B]" />
-              <span>Withdraw</span>
-            </button>
-
-            <button
-              onClick={onViewHistory}
-              className="min-h-[44px] px-3.5 rounded-[7px] bg-[#111115]/5 hover:bg-[#111115]/10 text-[#D6D2C9] hover:text-white border border-white/15 text-sm font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer"
-              title="View Activity History"
-            >
-              <History className="w-4 h-4" />
-              <span className="hidden sm:inline">Ledger</span>
-            </button>
-          </div>
+          <p className="text-xs text-[#9F9EA4]">
+            {holdingCoins.length > 0
+              ? `Allocated across ${holdingCoins.length} active asset${holdingCoins.length > 1 ? "s" : ""}`
+              : "Deposit into ATFC or any supported asset to begin."}
+          </p>
         </div>
 
-        {/* ── Active Coin Holdings Strip ── */}
-        <div className="relative z-10 mt-6 pt-5 border-t border-white/10">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <Coins className="w-4 h-4 text-[#F2D06B]" />
-              <span className="text-[11px] sm:text-xs uppercase font-bold tracking-wider text-[#D6D2C9]">
-                Where Your Capital Is Stored
-              </span>
-            </div>
-            <span className="text-[11px] text-[#F2D06B] font-mono">
-              {holdingCoins.length > 0
-                ? `${holdingCoins.length} Active Asset${holdingCoins.length > 1 ? "s" : ""}`
-                : "Primary Sovereign Account"}
-            </span>
-          </div>
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={() => onOpenDeposit()}
+            className="h-10 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#E2C269] text-[#09090B] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <ArrowDownRight className="w-4 h-4" />
+            <span>Deposit</span>
+          </button>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {displayCoins.map((asset) => {
-              const usdVal = asset.balance * (asset.priceUsd || 0);
-              const hasBalance = asset.balance > 0;
-              const share = totalUsdValue > 0 ? (usdVal / totalUsdValue) * 100 : 0;
+          <button
+            onClick={() => onOpenWithdraw()}
+            className="h-10 px-5 rounded-lg border border-[#26262B] hover:bg-[#18181B] text-[#F4F3EF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <ArrowUpRight className="w-4 h-4 text-[#D4AF37]" />
+            <span>Withdraw</span>
+          </button>
 
-              return (
-                <div
-                  key={asset.symbol}
-                  className={`p-3.5 rounded-[10px] border transition-all flex items-center justify-between gap-3 ${
-                    hasBalance
-                      ? "bg-[#111115]/10 border-[#F2D06B]/40 shadow-xs"
-                      : "bg-[#111115]/5 border-white/10"
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-[8px] bg-[#111115]/10 border border-white/10 flex items-center justify-center p-1.5 flex-shrink-0">
-                      <CryptoCoinIcon symbol={asset.symbol} className="w-7 h-7" size={28} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-sm font-bold text-white">{asset.symbol}</span>
-                        {hasBalance && (
-                          <span className="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded bg-[#D4AF37]/20 text-[#F2D06B] border border-[#F2D06B]/30">
-                            Active
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs text-[#A8A49B] truncate block">
-                        {asset.name}
-                      </span>
-                    </div>
+          <button
+            onClick={onViewHistory}
+            className="h-10 px-3.5 rounded-lg border border-[#202024] hover:bg-[#18181B] text-[#9F9EA4] hover:text-[#F4F3EF] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            title="View Ledger"
+          >
+            <History className="w-4 h-4" />
+            <span className="hidden sm:inline">Ledger</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Active Holdings Strip */}
+      <div className="pt-6 border-t border-[#1E1E22] space-y-3">
+        <div className="flex items-center justify-between text-xs">
+          <span className="text-[#68676E] font-medium">Primary Holdings</span>
+          <span className="font-mono text-[#9F9EA4]">
+            {holdingCoins.length > 0 ? `${holdingCoins.length} Active` : "Default Reserve"}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {displayCoins.map((asset) => {
+            const usdVal = asset.balance * (asset.priceUsd || 0);
+            const share = totalUsdValue > 0 ? (usdVal / totalUsdValue) * 100 : 0;
+
+            return (
+              <div
+                key={asset.symbol}
+                className="p-4 rounded-xl bg-[#0C0C0E] border border-[#1E1E22] flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-lg bg-[#161619] border border-[#222226] flex items-center justify-center shrink-0">
+                    <CryptoCoinIcon symbol={asset.symbol} className="w-6 h-6" size={24} />
                   </div>
-
-                  <div className="text-right flex-shrink-0 font-mono">
-                    <div className="text-sm font-bold text-white">
-                      {fmtCrypto(asset.balance)} {asset.symbol}
-                    </div>
-                    <div className="text-xs font-semibold text-[#F2D06B]">
-                      ≈ ${fmt(usdVal)} <span className="text-[10px] text-[#A8A49B] font-normal">USD</span>
-                    </div>
-                    {share > 0 && (
-                      <span className="text-[10px] text-[#A8A49B] font-mono">
-                        {share.toFixed(0)}% of total
-                      </span>
-                    )}
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-[#F4F3EF]">{asset.symbol}</div>
+                    <div className="text-xs text-[#68676E] truncate">{asset.name}</div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+
+                <div className="text-right shrink-0 font-mono">
+                  <div className="text-sm font-semibold text-[#F4F3EF]">
+                    {fmtCrypto(asset.balance)}
+                  </div>
+                  <div className="text-xs text-[#D4AF37]">
+                    ${fmt(usdVal)}
+                    {share > 0 ? <span className="text-[#68676E] ml-1">({share.toFixed(0)}%)</span> : null}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

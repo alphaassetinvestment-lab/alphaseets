@@ -57,7 +57,7 @@ export default function FeaturesGrid() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/80 border border-[#D4AF37]/40 text-xs font-semibold text-[#D6D2C9] shadow-md backdrop-blur-md mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs font-semibold text-[#D6D2C9] shadow-md backdrop-blur-md mb-4">
             <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
             <span>Institutional Grade De-Risking</span>
             <span className="text-[#D4AF37]/40">|</span>
@@ -91,7 +91,7 @@ export default function FeaturesGrid() {
                         <span>{feat.emoji}</span>
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37] bg-[#D4AF37]/60 border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full">
                           {feat.badge}
                         </span>
                       </div>

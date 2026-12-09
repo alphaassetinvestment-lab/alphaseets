@@ -126,7 +126,7 @@ export default function DepositPage() {
                 setSelectedSymbol(asset.symbol);
                 setIsDepositOpen(true);
               }}
-              className="bg-[#111115] border border-[#25252E] hover:border-[#F5F2EA] rounded-[10px] p-4 cursor-pointer transition-all hover:shadow-2xs group"
+              className="bg-[#111115] border border-[#25252E] hover:border-[#26262B] rounded-[10px] p-4 cursor-pointer transition-all hover:shadow-2xs group"
             >
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-8 h-8 rounded-[7px] bg-[#0A0A0C] border border-[#25252E] flex items-center justify-center text-[#F5F2EA] group-hover:scale-105 transition-transform">

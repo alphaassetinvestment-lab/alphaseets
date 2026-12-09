@@ -273,51 +273,42 @@ export default function DashboardPage() {
 
   return (
     <DashboardLayout userEmail={profile?.email}>
-      <div className="space-y-8">
+      <div className="max-w-6xl mx-auto space-y-8">
         
-        {/* Executive Terminal Banner */}
-        <div className="relative group overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#0A0A0C] p-6 sm:p-8 shadow-xl text-white">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(58,175,185,0.12),transparent_70%)] pointer-events-none" />
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37]/30 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-          
-          <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="space-y-2.5 max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/60 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-bold uppercase tracking-wider backdrop-blur-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>Crypto Custody Console · Welcome Back, {profile?.full_name || "Investor"}</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-                Institutional Crypto Portfolio
-              </h1>
-              <p className="text-slate-300 text-xs sm:text-sm font-normal leading-relaxed hidden sm:block">
-                Direct blockchain custody accounts. Deposit into American Trust Fund (ATFC), XRP, Bitcoin, Ethereum, USDT, and Solana with live on-chain balances.
-              </p>
-            </div>
+        {/* Clean Minimal Header Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#1E1E22]">
+          <div>
+            <p className="text-xs text-[#68676E] font-medium">
+              Welcome back, {profile?.full_name || "Investor"}
+            </p>
+            <h1 className="text-2xl font-bold text-[#F4F3EF] tracking-tight mt-0.5">
+              Portfolio Overview
+            </h1>
+          </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <div className="flex items-center gap-3">
+            <div className="h-9 px-3.5 rounded-lg bg-[#111113] border border-[#202024] flex items-center gap-2.5 text-xs">
+              <span className="text-[#68676E]">Ref</span>
+              <span className="font-mono font-semibold text-[#D4AF37]">
+                {profile?.referral_code || "ALPHA789"}
+              </span>
               <button
-                onClick={() => fetchDashboardData()}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] border border-[#D4AF37]/40 text-xs font-bold flex items-center justify-center space-x-2 cursor-pointer shadow-xs transition-all hover:border-[#D4AF37]/50"
-                title="Refresh Balances"
+                onClick={copyReferral}
+                className="text-[#9F9EA4] hover:text-[#F4F3EF] transition-colors cursor-pointer"
+                title="Copy Referral Link"
               >
-                <RefreshCw className="w-4 h-4 text-[#D4AF37]" />
-                <span>Refresh Rates</span>
+                {copiedRef ? <Check className="w-3.5 h-3.5 text-[#D4AF37]" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
-
-              <div className="bg-[#D4AF37]/40 border border-[#D4AF37]/30 p-2.5 px-4 rounded-xl flex items-center justify-between gap-3 backdrop-blur-sm">
-                <div>
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Referral ID</div>
-                  <div className="text-xs font-mono font-extrabold text-[#D4AF37]">{profile?.referral_code || "ALPHA789"}</div>
-                </div>
-                <button
-                  onClick={copyReferral}
-                  className="bg-[#0A0A0C] hover:bg-[#19160E] text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-[#D4AF37]/40 cursor-pointer transition-colors shadow-2xs"
-                  title="Copy Referral Link"
-                >
-                  {copiedRef ? <Check className="w-3.5 h-3.5 text-[#D4AF37]" /> : <Copy className="w-3.5 h-3.5" />}
-                </button>
-              </div>
             </div>
+
+            <button
+              onClick={() => fetchDashboardData()}
+              className="h-9 px-3.5 rounded-lg bg-[#111113] hover:bg-[#18181B] border border-[#202024] text-[#F4F3EF] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Refresh Balances"
+            >
+              <RefreshCw className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>Refresh</span>
+            </button>
           </div>
         </div>
 

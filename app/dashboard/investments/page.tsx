@@ -191,7 +191,7 @@ export default function InvestmentsPage() {
             </div>
 
             <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-[#D4AF37]/15/30 border border-[#F2D06B] rounded-[8px] p-4 flex flex-col justify-between">
+              <div className="bg-[#D4AF37]/10 border border-[#F2D06B] rounded-[8px] p-4 flex flex-col justify-between">
                 <div className="text-[10px] font-bold text-[#F2D06B] uppercase">Estimated Yield / Period</div>
                 <div className="text-xl font-mono font-bold text-[#F2D06B] mt-1">
                   +${simDailyYield.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}

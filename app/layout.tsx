@@ -3,8 +3,8 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AlphaAssets — Private AI Risk Protection & Escrow Protocol",
-  description: "Automated AI risk management that converts your crypto assets to stablecoins during market downturns and re-enters on recovery. Non-custodial 24/7 protection powered by smart contract escrow.",
+  title: "AlphaAssets — Non-Custodial AI Wealth & Escrow Protocol",
+  description: "Automated AI risk management, collateralized credit facilities, and non-custodial crypto custody.",
 };
 
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
@@ -12,21 +12,17 @@ import GoogleTranslateBridge from "@/components/common/GoogleTranslateBridge";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className="h-full dark"
-      suppressHydrationWarning
-    >
+    <html lang="en" className="h-full dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
       <body
-        className="min-h-full flex flex-col font-sans antialiased text-[#F5F2EA] bg-[#0A0A0C]"
+        className="min-h-full flex flex-col font-sans antialiased text-[#F4F3EF] bg-[#09090B]"
         suppressHydrationWarning
       >
         <LanguageProvider>

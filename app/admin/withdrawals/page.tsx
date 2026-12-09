@@ -293,7 +293,7 @@ export default function AdminWithdrawalsPage() {
                         className="w-full h-full object-contain rounded-lg"
                       />
                       <div className="absolute inset-x-0 bottom-1 flex justify-center">
-                        <span className="text-[9px] font-extrabold bg-[#D4AF37]/90 text-white px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                        <span className="text-[9px] font-extrabold bg-[#D4AF37]/15 text-white px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                           <Eye className="w-2.5 h-2.5 text-[#D4AF37]" />
                           <span>Click to Zoom</span>
                         </span>

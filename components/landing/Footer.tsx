@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ShieldCheck, Mail, Phone, MapPin, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ShieldCheck, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import LanguageSelector from "@/components/common/LanguageSelector";
@@ -16,7 +16,6 @@ export default function Footer() {
     support_email: "support@alphaassets.io",
     support_phone: "+1 (800) 555-0100",
     support_address: "75 Wall Street, Financial District, New York, NY 10005",
-    telegram_handle: "@alphaassets_official",
   });
 
   useEffect(() => {
@@ -29,108 +28,82 @@ export default function Footer() {
 
   return (
     <>
-      {/* ── Luxury Gold & Obsidian Callout Band ── */}
-      <section className="relative bg-gradient-to-b from-[#17130B] via-[#100E09] to-[#0A0A0C] text-[#F5F2EA] border-t border-[#D4AF37]/30 overflow-hidden">
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[640px] h-[220px] rounded-full bg-[#D4AF37]/15 blur-[100px]" />
-
-        <div className="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-6 py-20 text-center flex flex-col items-center justify-center">
-          <p className="hm-section-label mb-4">
-            Non-Custodial · Instant Settlement · Zero Holding Risk
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-[#F5F2EA] max-w-2xl leading-[1.08]">
-            Preserve &amp; compound wealth with{" "}
-            <span className="font-serif italic font-semibold hm-gradient-text">automated AI precision.</span>
+      {/* Clean Final CTA Band */}
+      <section className="py-24 border-b border-[#1A1A1E] bg-[#0C0C0E]">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-6">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F4F3EF]">
+            Ready to protect and grow your capital?
           </h2>
-          <p className="max-w-lg text-base sm:text-lg text-[#A8A49B] mt-4 leading-relaxed font-normal">
-            Borrow with flexible collateral, allocate to our AI Cryptocurrency Management System, and sleep easy with 24/7 liquidity crash protection.
+          <p className="text-sm sm:text-base text-[#9F9EA4] max-w-lg mx-auto leading-relaxed">
+            Open a self-custodial account in under a minute with full smart-contract transparency.
           </p>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+          <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
-              href="/dashboard"
-              className="min-h-[48px] px-7 rounded-[10px] bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-[0_8px_28px_rgba(212,175,55,0.28)] cursor-pointer no-underline"
+              href="/register"
+              className="h-11 px-6 rounded-lg bg-[#D4AF37] hover:bg-[#E2C269] text-[#09090B] text-sm font-semibold inline-flex items-center gap-1.5 transition-colors no-underline"
             >
-              <span>Launch Private Vault</span>
+              <span>Open Account</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
-
             <button
               onClick={() => setIsAuditModalOpen(true)}
-              className="min-h-[48px] px-6 rounded-[10px] bg-[#141419] border border-[#D4AF37]/35 hover:border-[#D4AF37]/65 hover:bg-[#1C1C24] text-[#F5F2EA] text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="h-11 px-5 rounded-lg border border-[#26262B] hover:bg-[#141417] text-[#F4F3EF] text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-              <span>Read Security Audit</span>
+              <span>Security Audit</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* ── Main Obsidian Footer ── */}
-      <footer className="bg-[#060608] border-t border-[#25252E] py-16 text-[13px] text-[#A8A49B] relative">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
-
+      {/* Minimal Footer */}
+      <footer className="bg-[#09090B] py-16 text-[13px] text-[#9F9EA4]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
-
-            {/* Brand Column */}
-            <div className="space-y-4 md:col-span-1">
+            <div className="space-y-4">
               <Link href="/" className="flex items-center gap-2.5 no-underline">
-                <BrandMark size={34} />
-                <span className="text-[19px] font-bold tracking-[-0.04em] text-[#F5F2EA]">
-                  Alpha<span className="font-light text-[#D4AF37]">Assets</span>
+                <BrandMark size={28} />
+                <span className="text-[17px] font-bold tracking-[-0.03em] text-[#F4F3EF]">
+                  Alpha<span className="font-normal text-[#D4AF37]">Assets</span>
                 </span>
               </Link>
-              
-              <p className="text-[#A8A49B] leading-relaxed text-[13px] font-normal">
+              <p className="text-xs text-[#68676E] leading-relaxed">
                 {t.footer.description}
               </p>
-              
-              <button
-                onClick={() => setIsAuditModalOpen(true)}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D4AF37]/10 hover:bg-[#D4AF37]/18 border border-[#D4AF37]/30 text-[#F2D06B] text-xs font-semibold transition-all cursor-pointer"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>{t.hero.securityAudited}</span>
-              </button>
             </div>
 
-            {/* Quick Links Column */}
             <div>
-              <h4 className="text-[11px] font-bold text-[#D4AF37] uppercase tracking-widest mb-4">
+              <h4 className="text-[11px] font-semibold text-[#F4F3EF] uppercase tracking-wider mb-4">
                 {t.footer.quickLinks}
               </h4>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2.5 text-xs">
                 {[
-                  { label: t.nav.home,         href: "/" },
-                  { label: t.nav.plans,        href: "/plans" },
-                  { label: t.nav.howItWorks,   href: "/how-it-works" },
-                  { label: t.nav.about,        href: "/about" },
-                  { label: t.nav.faq,          href: "/faq" },
-                  { label: t.nav.contact,      href: "/contact" },
+                  { label: t.nav.home, href: "/" },
+                  { label: t.nav.plans, href: "/plans" },
+                  { label: t.nav.howItWorks, href: "/how-it-works" },
+                  { label: t.nav.about, href: "/about" },
+                  { label: t.nav.faq, href: "/faq" },
+                  { label: t.nav.contact, href: "/contact" },
                 ].map((l) => (
                   <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      className="text-[#A8A49B] hover:text-[#F2D06B] transition-colors font-medium flex items-center gap-1.5 group no-underline"
-                    >
-                      <ArrowRight className="w-3 h-3 text-[#D4AF37] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-                      <span>{l.label}</span>
+                    <Link href={l.href} className="text-[#9F9EA4] hover:text-[#F4F3EF] transition-colors no-underline">
+                      {l.label}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Support Column */}
             <div>
-              <h4 className="text-[11px] font-bold text-[#D4AF37] uppercase tracking-widest mb-4">
+              <h4 className="text-[11px] font-semibold text-[#F4F3EF] uppercase tracking-wider mb-4">
                 {t.footer.support}
               </h4>
-              <ul className="space-y-3 text-[#A8A49B] text-[13px]">
-                <li className="flex items-center gap-2 font-normal hover:text-[#F5F2EA] transition-colors">
+              <ul className="space-y-3 text-xs text-[#9F9EA4]">
+                <li className="flex items-center gap-2">
                   <Mail className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
                   <span>{cms.support_email}</span>
                 </li>
-                <li className="flex items-center gap-2 font-normal hover:text-[#F5F2EA] transition-colors">
+                <li className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
                   <span>{cms.support_phone}</span>
                 </li>
@@ -141,26 +114,22 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Language Selector Column */}
             <div className="space-y-4">
-              <h4 className="text-[11px] font-bold text-[#D4AF37] uppercase tracking-widest mb-2">
+              <h4 className="text-[11px] font-semibold text-[#F4F3EF] uppercase tracking-wider">
                 {t.footer.selectLanguage}
               </h4>
               <LanguageSelector variant="footer" dropDirection="up" />
             </div>
-
           </div>
 
-          {/* Bottom Bar */}
-          <div className="pt-8 border-t border-[#1E1E26] flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#6F6C65]">
+          <div className="pt-8 border-t border-[#1A1A1E] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#68676E]">
             <span>© {new Date().getFullYear()} AlphaAssets Inc. {t.footer.allRightsReserved}</span>
-            <div className="flex gap-6 font-medium">
-              <Link href="/faq" className="hover:text-[#F2D06B] transition-colors no-underline">{t.footer.privacyPolicy}</Link>
-              <Link href="/faq" className="hover:text-[#F2D06B] transition-colors no-underline">{t.footer.termsOfService}</Link>
-              <Link href="/contact" className="hover:text-[#F2D06B] transition-colors no-underline">{t.footer.support}</Link>
+            <div className="flex gap-6">
+              <Link href="/faq" className="hover:text-[#F4F3EF] transition-colors no-underline">{t.footer.privacyPolicy}</Link>
+              <Link href="/faq" className="hover:text-[#F4F3EF] transition-colors no-underline">{t.footer.termsOfService}</Link>
+              <Link href="/contact" className="hover:text-[#F4F3EF] transition-colors no-underline">{t.footer.support}</Link>
             </div>
           </div>
-
         </div>
 
         <SecurityAuditModal

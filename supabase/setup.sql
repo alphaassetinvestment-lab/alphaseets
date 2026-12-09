@@ -51,6 +51,25 @@ CREATE TABLE IF NOT EXISTS public.profiles (
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- Ensure all required columns exist if public.profiles was pre-created by a starter template
+ALTER TABLE public.profiles
+    ADD COLUMN IF NOT EXISTS email TEXT,
+    ADD COLUMN IF NOT EXISTS full_name TEXT,
+    ADD COLUMN IF NOT EXISTS username TEXT,
+    ADD COLUMN IF NOT EXISTS phone TEXT,
+    ADD COLUMN IF NOT EXISTS avatar_url TEXT,
+    ADD COLUMN IF NOT EXISTS role user_role DEFAULT 'user',
+    ADD COLUMN IF NOT EXISTS deposit_wallet NUMERIC(15, 2) DEFAULT 0.00,
+    ADD COLUMN IF NOT EXISTS interest_wallet NUMERIC(15, 2) DEFAULT 0.00,
+    ADD COLUMN IF NOT EXISTS payout_qr_code_url TEXT,
+    ADD COLUMN IF NOT EXISTS payout_address TEXT,
+    ADD COLUMN IF NOT EXISTS payout_method TEXT,
+    ADD COLUMN IF NOT EXISTS referral_code TEXT DEFAULT substring(md5(random()::text) FROM 1 FOR 8),
+    ADD COLUMN IF NOT EXISTS referred_by UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+    ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'active',
+    ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ DEFAULT NOW(),
+    ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW();
+
 -- 3.2 INVESTMENT PLANS
 CREATE TABLE IF NOT EXISTS public.investment_plans (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -131,6 +150,10 @@ CREATE TABLE IF NOT EXISTS public.deposits (
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE public.deposits
+    ADD COLUMN IF NOT EXISTS crypto_symbol TEXT,
+    ADD COLUMN IF NOT EXISTS crypto_amount NUMERIC(28, 8),
+    ADD COLUMN IF NOT EXISTS tx_hash TEXT;
 
 -- 3.7 WITHDRAWALS
 CREATE TABLE IF NOT EXISTS public.withdrawals (
@@ -152,6 +175,13 @@ CREATE TABLE IF NOT EXISTS public.withdrawals (
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE public.withdrawals
+    ADD COLUMN IF NOT EXISTS wallet_type wallet_type DEFAULT 'interest_wallet',
+    ADD COLUMN IF NOT EXISTS qr_code_url TEXT,
+    ADD COLUMN IF NOT EXISTS crypto_symbol TEXT,
+    ADD COLUMN IF NOT EXISTS crypto_amount NUMERIC(28, 8),
+    ADD COLUMN IF NOT EXISTS destination_address TEXT,
+    ADD COLUMN IF NOT EXISTS destination_tag TEXT;
 
 -- 3.8 REFERRAL LEVELS & COMMISSIONS
 CREATE TABLE IF NOT EXISTS public.referral_levels (
@@ -192,6 +222,8 @@ CREATE TABLE IF NOT EXISTS public.gateways (
     status BOOLEAN DEFAULT true,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE public.gateways
+    ADD COLUMN IF NOT EXISTS qr_code_url TEXT;
 
 CREATE TABLE IF NOT EXISTS public.withdraw_methods (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -313,16 +345,18 @@ INSERT INTO public.system_settings (id, meta)
 VALUES (1, '{}'::jsonb)
 ON CONFLICT (id) DO NOTHING;
 
--- 4.2 Official Investment Packages
+-- 4.2 Official Investment Packages (safe even if name has no unique constraint)
 INSERT INTO public.investment_plans (name, badge, description, min_amount, max_amount, roi_percentage, payout_interval_hours, total_payout_periods, capital_back, is_active)
-VALUES
-('Regular Package',  'Starter Tier',   '2.5% weekly return with principal returned at maturity.', 500.00, 2000.00, 2.50, 168, 8, true, true),
-('Silver Package',   'Growth Tier',    '4.0% weekly return with multi-tier affiliate earnings.', 3000.00, 5000.00, 4.00, 168, 12, true, true),
-('Gold Package',     'Most Popular',   '6.0% weekly return with dedicated account management.', 10000.00, 20000.00, 6.00, 168, 16, true, true),
-('VIP Package',      'High Yield',     '10.0% weekly return with custom vault storage & 24/7 support.', 50000.00, 200000.00, 10.00, 168, 24, true, true),
-('Ultimate Package', 'Executive Tier', '12.0% weekly return with institutional cold custody & private wealth advisory.', 500000.00, 3000000.00, 12.00, 168, 36, true, true),
-('Elites Package',   'Exclusive Tier', '15.5% weekly return. Eligible for company house loan financing with installment terms.', 5000000.00, 20000000.00, 15.50, 168, 52, true, true)
-ON CONFLICT (name) DO NOTHING;
+SELECT v.name, v.badge, v.description, v.min_amount, v.max_amount, v.roi_percentage, v.payout_interval_hours, v.total_payout_periods, v.capital_back, v.is_active
+FROM (VALUES
+    ('Regular Package',  'Starter Tier',   '2.5% weekly return with principal returned at maturity.', 500.00, 2000.00, 2.50, 168, 8, true, true),
+    ('Silver Package',   'Growth Tier',    '4.0% weekly return with multi-tier affiliate earnings.', 3000.00, 5000.00, 4.00, 168, 12, true, true),
+    ('Gold Package',     'Most Popular',   '6.0% weekly return with dedicated account management.', 10000.00, 20000.00, 6.00, 168, 16, true, true),
+    ('VIP Package',      'High Yield',     '10.0% weekly return with custom vault storage & 24/7 support.', 50000.00, 200000.00, 10.00, 168, 24, true, true),
+    ('Ultimate Package', 'Executive Tier', '12.0% weekly return with institutional cold custody & private wealth advisory.', 500000.00, 3000000.00, 12.00, 168, 36, true, true),
+    ('Elites Package',   'Exclusive Tier', '15.5% weekly return. Eligible for company house loan financing with installment terms.', 5000000.00, 20000000.00, 15.50, 168, 52, true, true)
+) AS v(name, badge, description, min_amount, max_amount, roi_percentage, payout_interval_hours, total_payout_periods, capital_back, is_active)
+WHERE NOT EXISTS (SELECT 1 FROM public.investment_plans p WHERE p.name = v.name);
 
 -- 4.3 Default Gateways
 INSERT INTO public.gateways (name, code, is_automatic, min_limit, max_limit, wallet_address, instructions)
@@ -1272,3 +1306,29 @@ CREATE POLICY "Users delete own storage objects" ON storage.objects
         bucket_id IN ('deposit-proofs', 'kyc-documents', 'payout-qrcodes')
         AND (auth.uid()::text = (storage.foldername(name))[1] OR public.is_admin())
     );
+
+-- ==============================================================================
+-- 10. KEEP RENDER AWAKE (pg_cron + pg_net every 10 minutes)
+-- Render free instances spin down after 15 minutes of inactivity.
+-- ==============================================================================
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+CREATE EXTENSION IF NOT EXISTS pg_net;
+
+DO $$
+BEGIN
+    PERFORM cron.unschedule('keep-render-awake');
+EXCEPTION WHEN OTHERS THEN
+    NULL;
+END $$;
+
+SELECT cron.schedule(
+    'keep-render-awake',
+    '*/10 * * * *',
+    $$
+    SELECT net.http_get(
+        url := 'https://alphaseets.onrender.com',
+        timeout_milliseconds := 10000
+    );
+    $$
+);
+

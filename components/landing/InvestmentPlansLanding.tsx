@@ -85,8 +85,8 @@ export default function InvestmentPlansLanding() {
             }}
             className={`cursor-pointer rounded-[14px] p-8 transition-all duration-200 flex flex-col justify-between border ${
               selectedPlan === "planA"
-                ? "bg-[#111115] border-[#F5F2EA] shadow-xl ring-2 ring-[#F5F2EA]/10"
-                : "bg-[#111115] border-[#25252E] hover:border-[#F5F2EA]/40 shadow-xs"
+                ? "bg-[#111115] border-[#26262B] shadow-xl ring-2 ring-[#F5F2EA]/10"
+                : "bg-[#111115] border-[#25252E] hover:border-[#26262B]/40 shadow-xs"
             }`}
           >
             <div>
@@ -144,8 +144,8 @@ export default function InvestmentPlansLanding() {
             }}
             className={`cursor-pointer rounded-[14px] p-8 transition-all duration-200 flex flex-col justify-between border relative ${
               selectedPlan === "planB"
-                ? "bg-[#111115] border-[#F5F2EA] shadow-2xl ring-2 ring-[#F5F2EA]/10"
-                : "bg-[#111115] border-[#25252E] hover:border-[#F5F2EA]/40 shadow-xs"
+                ? "bg-[#111115] border-[#26262B] shadow-2xl ring-2 ring-[#F5F2EA]/10"
+                : "bg-[#111115] border-[#25252E] hover:border-[#26262B]/40 shadow-xs"
             }`}
           >
             {/* Pill */}

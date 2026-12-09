@@ -15,7 +15,7 @@ export default function HowItWorks() {
 
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="flex justify-center mb-3.5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#D4AF37]/40 bg-[#D4AF37]/80 text-[#D4AF37] shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#D4AF37]/40 bg-[#D4AF37]/15 text-[#D4AF37] shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>Simple 3-Step Protection</span>
             </div>

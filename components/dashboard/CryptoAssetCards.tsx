@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { ArrowDownRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { CryptoCoinIcon } from "@/components/crypto/CryptoIcons";
 
 export interface CryptoAssetItem {
@@ -30,36 +30,29 @@ export default function CryptoAssetCards({ assets, onDeposit, onWithdraw }: Cryp
     return val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: decimals });
   };
 
-  const fmtUsd = (val: number) => {
-    return val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  };
+  const fmtUsd = (val: number) =>
+    val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  // Keep ATFC first, then active balances, then standard crypto
   const sortedAssets = useMemo(() => {
     return [...assets].sort((a, b) => {
       if (a.symbol === "ATFC") return -1;
       if (b.symbol === "ATFC") return 1;
-      const valA = a.balance * (a.priceUsd || 0);
-      const valB = b.balance * (b.priceUsd || 0);
-      return valB - valA;
+      return b.balance * (b.priceUsd || 0) - a.balance * (a.priceUsd || 0);
     });
   }, [assets]);
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h3 className="text-base sm:text-lg font-bold text-[#F5F2EA] tracking-tight">
-            Your Crypto Accounts
-          </h3>
-          <p className="text-xs text-[#A8A49B] mt-0.5">
-            Direct on-chain custody vaults with real-time exchange rates
-          </p>
-        </div>
+      <div>
+        <h3 className="text-base font-semibold text-[#F4F3EF] tracking-tight">
+          Custody Accounts
+        </h3>
+        <p className="text-xs text-[#68676E] mt-0.5">
+          Direct on-chain balances with live market valuation
+        </p>
       </div>
 
-      {/* Card Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {sortedAssets.map((asset) => {
           const hasBalance = (asset.balance || 0) > 0;
           const usdValue = asset.balance * (asset.priceUsd || 0);
@@ -68,39 +61,33 @@ export default function CryptoAssetCards({ assets, onDeposit, onWithdraw }: Cryp
           return (
             <div
               key={asset.symbol}
-              className={`bg-[#111115] border rounded-[10px] p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden group ${
-                hasBalance ? "border-[#D4AF37]/60 bg-[#0A0A0C]" : "border-[#25252E]"
+              className={`rounded-2xl bg-[#111113] border p-5 flex flex-col justify-between gap-5 transition-colors ${
+                hasBalance ? "border-[#D4AF37]/35" : "border-[#202024] hover:border-[#2E2E34]"
               }`}
             >
-              <div>
-                {/* Header: Official Logo, Names, Tag, 24h change */}
-                <div className="flex items-start justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-[8px] bg-[#0A0A0C] p-1.5 border border-[#25252E] flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-200">
-                      <CryptoCoinIcon symbol={asset.symbol} className="w-7 h-7" size={28} />
+              <div className="space-y-4">
+                {/* Top Row */}
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#18181B] border border-[#242429] flex items-center justify-center shrink-0">
+                      <CryptoCoinIcon symbol={asset.symbol} className="w-6 h-6" size={24} />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-base font-bold text-[#F5F2EA] tracking-tight">
-                          {asset.symbol}
-                        </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-semibold text-[#F4F3EF]">{asset.symbol}</span>
                         {asset.requiresTag && (
-                          <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 tracking-wide">
-                            Tag Req
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#D4AF37]/10 text-[#D4AF37]">
+                            Tag
                           </span>
                         )}
                       </div>
-                      <span className="text-xs text-[#6F6C65] font-medium block truncate max-w-[110px]">
-                        {asset.name}
-                      </span>
+                      <span className="text-xs text-[#68676E] block truncate">{asset.name}</span>
                     </div>
                   </div>
 
                   <span
-                    className={`text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-[5px] flex-shrink-0 font-mono ${
-                      isPositive
-                        ? "bg-[#D4AF37]/15 text-[#F2D06B] border border-[#F2D06B]"
-                        : "bg-rose-500/10 text-rose-400 border border-rose-500/25"
+                    className={`text-xs font-mono font-medium shrink-0 ${
+                      isPositive ? "text-emerald-400" : "text-rose-400"
                     }`}
                   >
                     {isPositive ? "+" : ""}
@@ -108,73 +95,38 @@ export default function CryptoAssetCards({ assets, onDeposit, onWithdraw }: Cryp
                   </span>
                 </div>
 
-                {/* Balance Display Card */}
-                <div
-                  className={`mb-3 p-3 rounded-[8px] border ${
-                    hasBalance
-                      ? "bg-[#D4AF37]/15/30 border-[#F2D06B]"
-                      : "bg-[#0A0A0C] border-[#25252E]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#6F6C65]">
-                      {asset.symbol} Balance
-                    </span>
-                    {hasBalance && (
-                      <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase text-[#F2D06B] bg-[#D4AF37]/15 px-1.5 py-0.2 rounded">
-                        <CheckCircle2 className="w-2.5 h-2.5" />
-                        Active
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-baseline justify-between gap-1">
-                    <p className="text-lg sm:text-xl font-bold text-[#F5F2EA] font-mono tracking-tight truncate">
+                {/* Balance */}
+                <div className="p-3.5 rounded-xl bg-[#0C0C0E] border border-[#1C1C20]">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <p className="text-lg font-bold font-mono text-[#F4F3EF] truncate">
                       {fmtCrypto(asset.balance)}
                     </p>
-                    <span className="text-xs font-semibold text-[#6F6C65] font-mono flex-shrink-0">
-                      {asset.symbol}
-                    </span>
+                    <span className="text-xs font-mono text-[#68676E]">{asset.symbol}</span>
                   </div>
-
-                  <p className="text-xs font-medium text-[#A8A49B] font-mono mt-0.5">
-                    ≈ ${fmtUsd(usdValue)}{" "}
-                    <span className="text-[10px] font-normal text-[#6F6C65]">USD</span>
-                  </p>
-                </div>
-
-                {/* Live Market Price & Network */}
-                <div className="space-y-1 text-[11px] text-[#A8A49B] mb-3 px-0.5 font-medium">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#6F6C65]">Rate:</span>
-                    <span className="font-mono font-bold text-[#F5F2EA]">
-                      1 {asset.symbol} = ${fmtUsd(asset.priceUsd)}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#6F6C65]">Network:</span>
-                    <span className="text-[#F5F2EA] font-semibold truncate max-w-[130px]">{asset.network}</span>
+                  <div className="flex items-center justify-between mt-1 text-xs font-mono">
+                    <span className="text-[#9F9EA4]">${fmtUsd(usdValue)}</span>
+                    <span className="text-[#68676E]">@${fmtUsd(asset.priceUsd)}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Action Buttons: Direct Deposit & Withdraw */}
-              <div className="pt-2.5 border-t border-[#25252E] grid grid-cols-2 gap-2">
+              {/* Actions */}
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={() => onDeposit(asset.symbol)}
-                  className="py-2 px-2.5 rounded-[7px] bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-[11px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer shadow-2xs"
+                  className="h-9 rounded-lg bg-[#D4AF37] hover:bg-[#E2C269] text-[#09090B] text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer"
                 >
-                  <ArrowDownRight className="w-3.5 h-3.5 text-[#F2D06B]" />
+                  <ArrowDownRight className="w-3.5 h-3.5" />
                   <span>Deposit</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onWithdraw(asset.symbol)}
-                  className="py-2 px-2.5 rounded-[7px] bg-[#0A0A0C] hover:bg-[#1C1C24] border border-[#25252E] text-[#F5F2EA] text-[11px] font-semibold flex items-center justify-center gap-1 transition-all cursor-pointer"
+                  className="h-9 rounded-lg border border-[#242429] hover:bg-[#18181B] text-[#F4F3EF] text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors cursor-pointer"
                 >
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#A8A49B]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#9F9EA4]" />
                   <span>Withdraw</span>
                 </button>
               </div>

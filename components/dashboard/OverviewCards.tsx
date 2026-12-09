@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Wallet, TrendingUp, Zap, RefreshCw, ArrowDownRight, ArrowUpRight, Plus, ShieldCheck } from "lucide-react";
+import { Wallet, TrendingUp, Zap, RefreshCw, ArrowDownRight, ArrowUpRight, Plus } from "lucide-react";
 
 interface OverviewCardsProps {
   depositBalance?: number;
@@ -26,109 +26,75 @@ export default function OverviewCards({
     n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-
-      {/* ── Deposit Wallet ── */}
-      <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-[#D4AF37]/40 transition-all duration-200 flex flex-col justify-between relative overflow-hidden group">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-[#19160E]" />
-        <div>
-          <div className="flex items-start justify-between mb-3">
-            <div>
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Deposit Wallet</p>
-              <p className="text-[26px] font-extrabold text-[#F5F2EA] tracking-tight font-mono leading-none">
-                ${fmt(depositBalance)}
-              </p>
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/8 border border-[#D4AF37]/15 flex items-center justify-center flex-shrink-0 text-[#F2D06B] group-hover:scale-105 transition-transform">
-              <Wallet className="w-5 h-5" />
-            </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      {/* Deposit Wallet */}
+      <div className="rounded-2xl bg-[#111113] border border-[#202024] p-5 flex flex-col justify-between gap-5">
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="text-xs text-[#68676E] font-medium mb-1">Deposit Wallet</p>
+            <p className="text-2xl font-bold font-mono text-[#F4F3EF]">${fmt(depositBalance)}</p>
           </div>
-          <p className="text-[11px] text-slate-400 font-medium mb-4">Available liquid capital for investments</p>
+          <Wallet className="w-4 h-4 text-[#D4AF37]" />
         </div>
         <button
           onClick={onOpenDeposit}
-          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#E5C158] via-[#D4AF37] to-[#B89225] hover:brightness-110 text-[#0A0A0C] text-[12px] font-bold flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
+          className="h-9 rounded-lg bg-[#D4AF37] hover:bg-[#E2C269] text-[#09090B] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
-          <ArrowDownRight className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <ArrowDownRight className="w-3.5 h-3.5" />
           <span>Deposit Funds</span>
         </button>
       </div>
 
-      {/* ── Interest Wallet ── */}
-      <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-[#D4AF37]/50 transition-all duration-200 flex flex-col justify-between relative overflow-hidden group">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1A160D] to-[#D4AF37]" />
-        <div>
-          <div className="flex items-start justify-between mb-3">
-            <div>
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Interest Earnings</p>
-              <p className="text-[26px] font-extrabold text-emerald-400 tracking-tight font-mono leading-none">
-                ${fmt(interestBalance)}
-              </p>
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/25 flex items-center justify-center flex-shrink-0 text-[#F2D06B] group-hover:scale-105 transition-transform">
-              <TrendingUp className="w-5 h-5 text-[#D4AF37]" />
-            </div>
+      {/* Interest Wallet */}
+      <div className="rounded-2xl bg-[#111113] border border-[#202024] p-5 flex flex-col justify-between gap-5">
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="text-xs text-[#68676E] font-medium mb-1">Interest Earnings</p>
+            <p className="text-2xl font-bold font-mono text-emerald-400">${fmt(interestBalance)}</p>
           </div>
-          <p className="text-[11px] text-slate-400 font-medium mb-4">Realized yield ready for payout or transfer</p>
+          <TrendingUp className="w-4 h-4 text-emerald-400" />
         </div>
         <button
           onClick={onOpenWithdraw}
-          className="w-full py-2.5 rounded-xl bg-[#16161C] hover:bg-[#D4AF37]/15 text-[#F2D06B] border border-[#D4AF37]/30 text-[12px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+          className="h-9 rounded-lg border border-[#26262B] hover:bg-[#18181B] text-[#F4F3EF] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
           <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span>Request Payout</span>
         </button>
       </div>
 
-      {/* ── Total Invested ── */}
-      <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-[#D4AF37]/40 transition-all duration-200 flex flex-col justify-between relative overflow-hidden group">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-[#0A0A0C]" />
-        <div>
-          <div className="flex items-start justify-between mb-3">
-            <div>
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Active Capital</p>
-              <p className="text-[26px] font-extrabold text-[#F5F2EA] tracking-tight font-mono leading-none">
-                ${fmt(totalInvested)}
-              </p>
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-[#1A1A22] border border-[#25252E] flex items-center justify-center flex-shrink-0 text-[#E8E2D2] group-hover:scale-105 transition-transform">
-              <Zap className="w-5 h-5 text-[#F2D06B]" />
-            </div>
+      {/* Active Capital */}
+      <div className="rounded-2xl bg-[#111113] border border-[#202024] p-5 flex flex-col justify-between gap-5">
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="text-xs text-[#68676E] font-medium mb-1">Active Capital</p>
+            <p className="text-2xl font-bold font-mono text-[#F4F3EF]">${fmt(totalInvested)}</p>
           </div>
-          <p className="text-[11px] text-slate-400 font-medium mb-4">Capital locked in automated compounding</p>
+          <Zap className="w-4 h-4 text-[#D4AF37]" />
         </div>
         <button
           onClick={onOpenInvest}
-          className="w-full py-2.5 rounded-xl bg-[#111115] hover:bg-[#141419] text-[#E8E2D2] border border-[#25252E] hover:border-[#D4AF37]/40 text-[12px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+          className="h-9 rounded-lg border border-[#26262B] hover:bg-[#18181B] text-[#F4F3EF] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
-          <Plus className="w-3.5 h-3.5 text-[#F2D06B]" />
+          <Plus className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span>Invest In Plan</span>
         </button>
       </div>
 
-      {/* ── Total Payouts ── */}
-      <div className="bg-[#111115] border border-[#25252E] rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-[#D4AF37]/50 transition-all duration-200 flex flex-col justify-between relative overflow-hidden group">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-[#D4AF37]" />
-        <div>
-          <div className="flex items-start justify-between mb-3">
-            <div>
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Total Payouts</p>
-              <p className="text-[26px] font-extrabold text-[#F5F2EA] tracking-tight font-mono leading-none">
-                ${fmt(totalWithdrawn)}
-              </p>
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-[#1A1A22] border border-[#25252E] flex items-center justify-center flex-shrink-0 text-[#E8E2D2] group-hover:scale-105 transition-transform">
-              <RefreshCw className="w-5 h-5 text-[#D4AF37]" />
-            </div>
+      {/* Total Payouts */}
+      <div className="rounded-2xl bg-[#111113] border border-[#202024] p-5 flex flex-col justify-between gap-5">
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="text-xs text-[#68676E] font-medium mb-1">Total Payouts</p>
+            <p className="text-2xl font-bold font-mono text-[#F4F3EF]">${fmt(totalWithdrawn)}</p>
           </div>
-          <p className="text-[11px] text-slate-400 font-medium mb-4">Total principal and profit settled</p>
+          <RefreshCw className="w-4 h-4 text-[#68676E]" />
         </div>
-        <div className="w-full py-2.5 rounded-xl bg-[#0A0A0C] text-[#D4AF37] border border-[#D4AF37]/30 text-[11px] font-bold flex items-center justify-center gap-2 tracking-wide font-mono shadow-xs">
-          <span className="w-2 h-2 rounded-full bg-[#D4AF37] inline-block animate-pulse" />
-          <span>AUDITED LEDGER · VERIFIED</span>
+        <div className="h-9 rounded-lg bg-[#0C0C0E] border border-[#1E1E22] text-[#9F9EA4] text-[11px] font-mono flex items-center justify-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+          <span>Audited Ledger</span>
         </div>
       </div>
-
     </div>
   );
 }

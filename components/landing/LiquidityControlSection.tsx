@@ -158,7 +158,7 @@ export default function LiquidityControlSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/80 border border-[#D4AF37]/40 text-xs font-semibold text-[#D6D2C9] shadow-md backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs font-semibold text-[#D6D2C9] shadow-md backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
             <span>Liquidity Control Hub</span>
             <span className="text-[#D4AF37]/40">|</span>
