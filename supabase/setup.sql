@@ -1388,3 +1388,55 @@ SET raw_user_meta_data = jsonb_set(COALESCE(u.raw_user_meta_data, '{}'::jsonb), 
 FROM public.profiles p
 WHERE p.id = u.id AND p.role = 'admin'::public.user_role;
 
+-- ==============================================================================
+-- 12. SCHEMA & TABLE GRANTS FOR SUPABASE API ROLES (RLS enforces row access)
+-- Fixes "permission denied for table profiles / investment_plans"
+-- ==============================================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO authenticated, service_role;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO anon;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO anon, authenticated, service_role;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO anon;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;
+
+-- ==============================================================================
+-- 13. SUPPORT TICKETS / USER MESSAGING TABLE
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.support_tickets (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    message TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open',
+    admin_reply TEXT,
+    replied_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_support_tickets_user ON public.support_tickets(user_id);
+CREATE INDEX IF NOT EXISTS idx_support_tickets_status ON public.support_tickets(status, created_at DESC);
+
+ALTER TABLE public.support_tickets ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Anyone can create support tickets" ON public.support_tickets;
+CREATE POLICY "Anyone can create support tickets" ON public.support_tickets
+    FOR INSERT WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Users view own support tickets" ON public.support_tickets;
+CREATE POLICY "Users view own support tickets" ON public.support_tickets
+    FOR SELECT USING (auth.uid() = user_id OR public.is_admin());
+
+DROP POLICY IF EXISTS "Admins manage support tickets" ON public.support_tickets;
+CREATE POLICY "Admins manage support tickets" ON public.support_tickets
+    FOR ALL USING (public.is_admin());
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.support_tickets TO authenticated, service_role;
+GRANT INSERT ON public.support_tickets TO anon;
+

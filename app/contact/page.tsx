@@ -11,23 +11,28 @@ import { createClient } from "@/lib/supabase/client";
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setErrorMsg(null);
     try {
-      const supabase = createClient();
-      await supabase.from("notifications").insert({
-        title: `Contact Ticket: ${formData.subject || "General Inquiry"}`,
-        message: `From: ${formData.name} (${formData.email})\n\n${formData.message}`,
-        type: "info",
-        is_read: false,
+      const res = await fetch("/api/support", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
       });
-    } catch (err) {
-      console.error("Failed to insert contact ticket:", err);
+      const json = await res.json();
+      if (!res.ok || !json?.success) {
+        setErrorMsg(json?.error || "Unable to send your message right now. Please try again.");
+      } else {
+        setSubmitted(true);
+      }
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Network error while submitting your message.");
     } finally {
-      setSubmitted(true);
       setSubmitting(false);
     }
   };
@@ -135,6 +140,11 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    {errorMsg && (
+                      <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                        {errorMsg}
+                      </div>
+                    )}
                     <div>
                       <label className="block text-xs font-bold text-[#4A4A52] uppercase tracking-wider mb-1">Your Full Name</label>
                       <input

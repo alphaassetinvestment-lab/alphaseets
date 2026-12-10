@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import {
   LayoutDashboard, ArrowDownRight, ArrowUpRight,
   History, Users, User, ShieldCheck, Key, ShieldAlert,
-  LogOut, TrendingUp, Menu, X, Bell, Globe
+  LogOut, TrendingUp, Menu, X, Bell, Globe, MessageSquare
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -115,6 +115,7 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
         { label: t.dashboard.kycVerification,  href: "/dashboard/kyc",          icon: ShieldCheck },
         { label: t.dashboard.twoFactor,        href: "/dashboard/two-factor",   icon: Key },
         { label: t.dashboard.referrals,        href: "/dashboard/referral",     icon: Users },
+        { label: "Support",                    href: "/dashboard/support",      icon: MessageSquare },
       ],
     },
   ];

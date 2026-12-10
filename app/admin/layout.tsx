@@ -8,7 +8,7 @@ import {
   ArrowUpRight, TrendingUp, Share2, FileCheck, Settings,
   ArrowLeft, LogOut, Menu, X, CreditCard, Wallet,
   FileText, Newspaper, Layout, Mail, ShieldCheck, Wrench,
-  Search, Bell, Globe
+  Search, Bell, Globe, MessageSquare
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -141,6 +141,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: t.admin.blogNewsCms,      href: "/admin/blogs",            icon: Newspaper },
     { label: t.admin.landingPageCms,   href: "/admin/cms",              icon: Layout },
     { label: t.admin.emailBroadcast,   href: "/admin/email",            icon: Mail },
+    { label: "Support Tickets",        href: "/admin/support",          icon: MessageSquare },
     { label: t.admin.staffRoles,       href: "/admin/staff",            icon: ShieldCheck },
     { label: t.admin.systemMaintenance,href: "/admin/maintenance",      icon: Wrench },
     { label: t.admin.systemSettings,   href: "/admin/settings",         icon: Settings },
