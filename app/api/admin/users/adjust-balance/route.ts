@@ -177,6 +177,23 @@ export async function POST(req: Request) {
         return NextResponse.json({ success: false, error: upsertErr.message }, { status: 500 });
       }
 
+      // Keep profiles.deposit_wallet in sync when crediting/deducting USD-pegged USDT so user can invest right away
+      if (symbol === "USDT") {
+        const { data: prof } = await supabase
+          .from("profiles")
+          .select("deposit_wallet")
+          .eq("id", userId)
+          .maybeSingle();
+        if (prof) {
+          const curFiat = Number(prof.deposit_wallet || 0);
+          const nextFiat = Math.max(0, isSubtract ? curFiat - numAmount : curFiat + numAmount);
+          await supabase
+            .from("profiles")
+            .update({ deposit_wallet: nextFiat, updated_at: new Date().toISOString() })
+            .eq("id", userId);
+        }
+      }
+
       const trxRef = `ADM-${symbol}-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
       const desc = remark || `Admin ${isSubtract ? "deduction" : "credit"} of ${numAmount} ${symbol}`;
 

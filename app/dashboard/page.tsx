@@ -200,6 +200,7 @@ export default function DashboardPage() {
     // Resolve user crypto balances cleanly without double-counting
     const userBalancesMap = resolveUserCryptoBalances({
       profileDepositWallet: Number(profileRes.data?.deposit_wallet || 0),
+      profileInterestWallet: Number(profileRes.data?.interest_wallet || 0),
       cryptoBalances: balancesRes.data,
       approvedDeposits: depositsRes.data,
       livePrices,

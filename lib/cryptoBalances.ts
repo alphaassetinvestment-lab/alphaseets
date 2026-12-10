@@ -1,11 +1,12 @@
 /**
  * Calculates accurate cryptocurrency balances for a user based on
  * explicit crypto balance records, approved deposits, and profile wallet funds.
- * Guarantees no double-counting between profile deposit_wallet and coin records.
+ * Maps unallocated fiat/legacy ATFC credits cleanly to USDT without double-counting.
  */
 
 export interface BalanceResolutionParams {
   profileDepositWallet: number;
+  profileInterestWallet?: number;
   cryptoBalances?: Array<{ symbol: string; balance: number | string }> | null;
   approvedDeposits?: Array<{
     gateway_name?: string | null;
@@ -18,29 +19,55 @@ export interface BalanceResolutionParams {
   livePrices?: Record<string, { usd: number; change24h?: number }>;
 }
 
+function getFallbackPrice(sym: string, livePrices: Record<string, { usd: number; change24h?: number }>): number {
+  if (livePrices[sym]?.usd) return livePrices[sym].usd;
+  switch (sym) {
+    case "BTC": return 67850;
+    case "ETH": return 3480;
+    case "SOL": return 154.5;
+    case "XRP": return 0.584;
+    default: return 1.0;
+  }
+}
+
 export function resolveUserCryptoBalances({
   profileDepositWallet = 0,
+  profileInterestWallet = 0,
   cryptoBalances,
   approvedDeposits,
   livePrices = {},
 }: BalanceResolutionParams): Map<string, number> {
   const userBalancesMap = new Map<string, number>();
 
-  // 1. If explicit user_crypto_balances exist with positive balances, use them
+  // 1. Load explicit user_crypto_balances (folding any legacy ATFC into USDT)
   let hasExplicit = false;
+  let explicitTotalUsd = 0;
+
   if (cryptoBalances && cryptoBalances.length > 0) {
     cryptoBalances.forEach((b) => {
       const bal = Number(b.balance || 0);
-      if (bal > 0) hasExplicit = true;
-      userBalancesMap.set(b.symbol.toUpperCase(), bal);
+      const rawSym = String(b.symbol || "").toUpperCase();
+      const sym = rawSym === "ATFC" ? "USDT" : rawSym;
+      if (bal > 0) {
+        hasExplicit = true;
+        explicitTotalUsd += bal * getFallbackPrice(sym, livePrices);
+      }
+      userBalancesMap.set(sym, (userBalancesMap.get(sym) || 0) + bal);
     });
   }
 
+  const totalFiatWallets = Number(profileDepositWallet || 0) + Number(profileInterestWallet || 0);
+
   if (hasExplicit) {
+    // If admin credited fiat deposit_wallet / interest_wallet beyond explicit crypto rows, reflect the excess in USDT
+    if (totalFiatWallets > explicitTotalUsd + 0.01) {
+      const excess = totalFiatWallets - explicitTotalUsd;
+      userBalancesMap.set("USDT", (userBalancesMap.get("USDT") || 0) + excess);
+    }
     return userBalancesMap;
   }
 
-  // 2. Otherwise compute from approved deposits & profile.deposit_wallet
+  // 2. Otherwise compute from approved deposits & profile fiat wallets
   const depositsByCoin = new Map<string, number>();
   let totalApprovedDepositsUsd = 0;
 
@@ -51,9 +78,8 @@ export function resolveUserCryptoBalances({
       const gName = String(dep.gateway_name || "").toUpperCase();
       let sym = "";
       if (dep.crypto_symbol) {
-        sym = String(dep.crypto_symbol).toUpperCase();
-      } else if (gName.includes("ATFC") || gName.includes("AMERICAN TRUST")) {
-        sym = "ATFC";
+        const raw = String(dep.crypto_symbol).toUpperCase();
+        sym = raw === "ATFC" ? "USDT" : raw;
       } else if (gName.includes("XRP") || gName.includes("RIPPLE")) {
         sym = "XRP";
       } else if (gName.includes("BTC") || gName.includes("BITCOIN")) {
@@ -62,14 +88,12 @@ export function resolveUserCryptoBalances({
         sym = "ETH";
       } else if (gName.includes("SOL") || gName.includes("SOLANA")) {
         sym = "SOL";
-      } else if (gName.includes("USDT") || gName.includes("TETHER")) {
-        sym = "USDT";
       } else {
-        sym = "ATFC";
+        sym = "USDT";
       }
 
       const depUsd = dep.crypto_amount
-        ? Number(dep.crypto_amount) * (livePrices[sym]?.usd || (sym === "BTC" ? 67850 : sym === "ETH" ? 3480 : sym === "XRP" ? 0.584 : 1.0))
+        ? Number(dep.crypto_amount) * getFallbackPrice(sym, livePrices)
         : Number(dep.final_amount || dep.amount || 0);
 
       depositsByCoin.set(sym, (depositsByCoin.get(sym) || 0) + depUsd);
@@ -77,34 +101,29 @@ export function resolveUserCryptoBalances({
     });
   }
 
-  const walletTotal = Number(profileDepositWallet || 0);
-
-  if (walletTotal > 0) {
+  if (totalFiatWallets > 0) {
     if (totalApprovedDepositsUsd > 0) {
-      // Allocate proportional to deposits if wallet was spent, or 1:1 if unchanged
-      const scale = walletTotal < totalApprovedDepositsUsd
-        ? walletTotal / totalApprovedDepositsUsd
-        : 1.0;
+      const scale =
+        totalFiatWallets < totalApprovedDepositsUsd
+          ? totalFiatWallets / totalApprovedDepositsUsd
+          : 1.0;
 
       depositsByCoin.forEach((depUsd, sym) => {
-        const coinPrice = livePrices[sym]?.usd || (sym === "BTC" ? 67850 : sym === "ETH" ? 3480 : sym === "XRP" ? 0.584 : 1.0);
+        const coinPrice = getFallbackPrice(sym, livePrices);
         const activeUsd = depUsd * scale;
         const coinQty = coinPrice > 0 ? activeUsd / coinPrice : activeUsd;
-        userBalancesMap.set(sym, coinQty);
+        userBalancesMap.set(sym, (userBalancesMap.get(sym) || 0) + coinQty);
       });
 
-      // Any excess cash beyond tracked deposits (e.g. manual admin credit) goes to default ATFC
-      if (walletTotal > totalApprovedDepositsUsd) {
-        const excess = walletTotal - totalApprovedDepositsUsd;
-        const currentAtfc = userBalancesMap.get("ATFC") || 0;
-        userBalancesMap.set("ATFC", currentAtfc + excess);
+      if (totalFiatWallets > totalApprovedDepositsUsd) {
+        const excess = totalFiatWallets - totalApprovedDepositsUsd;
+        userBalancesMap.set("USDT", (userBalancesMap.get("USDT") || 0) + excess);
       }
     } else {
-      // Direct admin credit / unallocated balance -> 100% in ATFC
-      userBalancesMap.set("ATFC", walletTotal);
+      // Direct admin credit / unallocated balance -> 100% visible in USDT
+      userBalancesMap.set("USDT", totalFiatWallets);
     }
   }
 
   return userBalancesMap;
 }
-
