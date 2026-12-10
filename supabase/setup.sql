@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 
     -- Status & Metadata
     status TEXT DEFAULT 'active',
+    is_banned BOOLEAN DEFAULT false,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -67,6 +68,7 @@ ALTER TABLE public.profiles
     ADD COLUMN IF NOT EXISTS referral_code TEXT DEFAULT substring(md5(random()::text) FROM 1 FOR 8),
     ADD COLUMN IF NOT EXISTS referred_by UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
     ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'active',
+    ADD COLUMN IF NOT EXISTS is_banned BOOLEAN DEFAULT false,
     ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ DEFAULT NOW(),
     ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW();
 
@@ -86,6 +88,17 @@ CREATE TABLE IF NOT EXISTS public.investment_plans (
     is_active BOOLEAN DEFAULT true,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE public.investment_plans
+    ADD COLUMN IF NOT EXISTS badge TEXT DEFAULT 'Popular',
+    ADD COLUMN IF NOT EXISTS description TEXT,
+    ADD COLUMN IF NOT EXISTS min_amount NUMERIC(15, 2) DEFAULT 10.00,
+    ADD COLUMN IF NOT EXISTS max_amount NUMERIC(15, 2) DEFAULT 1000.00,
+    ADD COLUMN IF NOT EXISTS fixed_amount NUMERIC(15, 2) DEFAULT NULL,
+    ADD COLUMN IF NOT EXISTS roi_percentage NUMERIC(5, 2) DEFAULT 2.50,
+    ADD COLUMN IF NOT EXISTS payout_interval_hours NUMERIC(10, 4) DEFAULT 168,
+    ADD COLUMN IF NOT EXISTS total_payout_periods INT DEFAULT 8,
+    ADD COLUMN IF NOT EXISTS capital_back BOOLEAN DEFAULT true,
+    ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT true;
 
 -- 3.3 USER INVESTMENTS
 CREATE TABLE IF NOT EXISTS public.user_investments (
@@ -192,6 +205,17 @@ CREATE TABLE IF NOT EXISTS public.referral_levels (
     is_active BOOLEAN DEFAULT true,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE public.investment_plans
+    ADD COLUMN IF NOT EXISTS badge TEXT DEFAULT 'Popular',
+    ADD COLUMN IF NOT EXISTS description TEXT,
+    ADD COLUMN IF NOT EXISTS min_amount NUMERIC(15, 2) DEFAULT 10.00,
+    ADD COLUMN IF NOT EXISTS max_amount NUMERIC(15, 2) DEFAULT 1000.00,
+    ADD COLUMN IF NOT EXISTS fixed_amount NUMERIC(15, 2) DEFAULT NULL,
+    ADD COLUMN IF NOT EXISTS roi_percentage NUMERIC(5, 2) DEFAULT 2.50,
+    ADD COLUMN IF NOT EXISTS payout_interval_hours NUMERIC(10, 4) DEFAULT 168,
+    ADD COLUMN IF NOT EXISTS total_payout_periods INT DEFAULT 8,
+    ADD COLUMN IF NOT EXISTS capital_back BOOLEAN DEFAULT true,
+    ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT true;
 
 CREATE TABLE IF NOT EXISTS public.referral_commissions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -1331,4 +1355,36 @@ SELECT cron.schedule(
     );
     $$
 );
+
+-- ==============================================================================
+-- 11. BACKFILL EXISTING auth.users INTO public.profiles & SYNC ADMIN ROLES
+-- Ensures any users who registered before setup.sql ran appear in /admin/users.
+-- ==============================================================================
+INSERT INTO public.profiles (id, email, full_name, username, role)
+SELECT
+    u.id,
+    u.email,
+    COALESCE(u.raw_user_meta_data->>'full_name', split_part(u.email, '@', 1)),
+    COALESCE(u.raw_user_meta_data->>'username', split_part(u.email, '@', 1) || '_' || substring(md5(u.id::text) FROM 1 FOR 4)),
+    CASE
+        WHEN COALESCE(u.raw_user_meta_data->>'role', u.raw_app_meta_data->>'role', 'user') = 'admin' THEN 'admin'::public.user_role
+        ELSE 'user'::public.user_role
+    END
+FROM auth.users u
+WHERE NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = u.id)
+ON CONFLICT (id) DO NOTHING;
+
+-- Sync admin role both ways between public.profiles and auth.users
+UPDATE public.profiles p
+SET role = 'admin'::public.user_role
+FROM auth.users u
+WHERE p.id = u.id
+  AND (u.raw_user_meta_data->>'role' = 'admin' OR u.raw_app_meta_data->>'role' = 'admin')
+  AND p.role != 'admin'::public.user_role;
+
+UPDATE auth.users u
+SET raw_user_meta_data = jsonb_set(COALESCE(u.raw_user_meta_data, '{}'::jsonb), '{role}', '"admin"'::jsonb),
+    raw_app_meta_data  = jsonb_set(COALESCE(u.raw_app_meta_data,  '{}'::jsonb), '{role}', '"admin"'::jsonb)
+FROM public.profiles p
+WHERE p.id = u.id AND p.role = 'admin'::public.user_role;
 

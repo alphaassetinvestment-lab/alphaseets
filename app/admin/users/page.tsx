@@ -13,7 +13,7 @@ export default function AdminUsersPage() {
   
   // Balance modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [targetWallet, setTargetWallet] = useState<string>("ATFC");
+  const [targetWallet, setTargetWallet] = useState<string>("USDT");
   const [userCryptoBals, setUserCryptoBals] = useState<Record<string, number>>({});
   const [action, setAction] = useState<"add" | "subtract">("add");
   const [amount, setAmount] = useState("");
@@ -31,6 +31,17 @@ export default function AdminUsersPage() {
   }, []);
 
   const fetchUsers = async () => {
+    try {
+      const res = await fetch("/api/admin/users");
+      const json = await res.json();
+      if (json?.success && Array.isArray(json.data)) {
+        setUsers(json.data);
+        return;
+      }
+    } catch {
+      // Fallback to direct client below
+    }
+
     const supabase = createClient();
     const { data } = await supabase
       .from("profiles")
@@ -45,7 +56,7 @@ export default function AdminUsersPage() {
     setAmount("");
     setRemark("");
     setMsg(null);
-    setTargetWallet("ATFC");
+    setTargetWallet("USDT");
     setIsModalOpen(true);
 
     // Fetch user's current crypto balances
@@ -67,8 +78,20 @@ export default function AdminUsersPage() {
   };
 
   const handleToggleFreezeUser = async (userId: string, currentBanned: boolean) => {
-    const supabase = createClient();
-    await supabase.from("profiles").update({ is_banned: !currentBanned }).eq("id", userId);
+    try {
+      const res = await fetch("/api/admin/users", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId, is_banned: !currentBanned }),
+      });
+      if (!res.ok) {
+        const supabase = createClient();
+        await supabase.from("profiles").update({ is_banned: !currentBanned }).eq("id", userId);
+      }
+    } catch {
+      const supabase = createClient();
+      await supabase.from("profiles").update({ is_banned: !currentBanned }).eq("id", userId);
+    }
     fetchUsers();
   };
 

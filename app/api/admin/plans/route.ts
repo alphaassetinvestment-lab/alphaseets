@@ -1,24 +1,32 @@
 import { NextResponse } from "next/server";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { createClient as createServerSupabase } from "@/lib/supabase/server";
 
-// Helper for privileged admin operations
-function getAdminSupabase() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder.supabase.co";
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder";
-  return createSupabaseClient(supabaseUrl, supabaseServiceKey);
+async function getAdminPlansClient() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (supabaseUrl && serviceKey && serviceKey.trim().length > 20) {
+    return createSupabaseClient(supabaseUrl, serviceKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+  }
+
+  // Fallback to authenticated server client (preserves logged-in admin cookies for RLS)
+  return await createServerSupabase();
 }
 
 // GET all investment plans
 export async function GET() {
   try {
-    const supabase = getAdminSupabase();
+    const supabase = await getAdminPlansClient();
     const { data, error } = await supabase
       .from("investment_plans")
       .select("*")
-      .order("created_at", { ascending: false });
+      .order("min_amount", { ascending: true });
 
     if (error) throw error;
-    return NextResponse.json({ success: true, data });
+    return NextResponse.json({ success: true, data: data || [] });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
   }
@@ -29,10 +37,9 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const { id, ...planData } = body;
-    const supabase = getAdminSupabase();
+    const supabase = await getAdminPlansClient();
 
     if (id) {
-      // Update existing
       const { data, error } = await supabase
         .from("investment_plans")
         .update(planData)
@@ -43,7 +50,6 @@ export async function POST(req: Request) {
       if (error) throw error;
       return NextResponse.json({ success: true, data, message: "Plan updated successfully." });
     } else {
-      // Create new
       const { data, error } = await supabase
         .from("investment_plans")
         .insert([planData])
@@ -68,16 +74,14 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ success: false, error: "Plan ID is required." }, { status: 400 });
     }
 
-    const supabase = getAdminSupabase();
+    const supabase = await getAdminPlansClient();
 
-    // Check if any user investments exist for this plan
-    const { count, error: countErr } = await supabase
+    const { count } = await supabase
       .from("user_investments")
       .select("id", { count: "exact", head: true })
       .eq("plan_id", id);
 
     if (count && count > 0) {
-      // If active investments exist, disable the plan instead of hard deleting to prevent data corruption
       await supabase
         .from("investment_plans")
         .update({ is_active: false })
@@ -90,7 +94,6 @@ export async function DELETE(req: Request) {
       });
     }
 
-    // Hard delete
     const { error: delErr } = await supabase
       .from("investment_plans")
       .delete()
