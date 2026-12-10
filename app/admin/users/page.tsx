@@ -8,6 +8,8 @@ import { createClient } from "@/lib/supabase/client";
 
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<any[]>([]);
+  const [loadingUsers, setLoadingUsers] = useState(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedUser, setSelectedUser] = useState<any | null>(null);
   
@@ -31,24 +33,36 @@ export default function AdminUsersPage() {
   }, []);
 
   const fetchUsers = async () => {
+    setLoadingUsers(true);
+    setFetchError(null);
     try {
       const res = await fetch("/api/admin/users");
       const json = await res.json();
-      if (json?.success && Array.isArray(json.data)) {
+      if (res.ok && json?.success && Array.isArray(json.data)) {
         setUsers(json.data);
+        setLoadingUsers(false);
         return;
       }
-    } catch {
-      // Fallback to direct client below
+      if (json?.error) {
+        setFetchError(json.error);
+      }
+    } catch (e: any) {
+      setFetchError(e?.message || "Failed to reach /api/admin/users");
     }
 
     const supabase = createClient();
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("profiles")
       .select("*")
       .order("created_at", { ascending: false });
 
-    if (data) setUsers(data);
+    if (error) {
+      setFetchError(error.message);
+    } else if (data) {
+      setUsers(data);
+      setFetchError(null);
+    }
+    setLoadingUsers(false);
   };
 
   const handleOpenBalanceModal = async (user: any) => {
@@ -172,6 +186,14 @@ export default function AdminUsersPage() {
           />
         </div>
       </div>
+
+      {/* Error / Status Banner */}
+      {fetchError && (
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>Unable to load users: {fetchError}</span>
+        </div>
+      )}
 
       {/* Users Table */}
       <div className="minimal-card p-6 border-[#E5E5E0]">
