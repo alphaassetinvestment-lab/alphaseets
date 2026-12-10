@@ -327,11 +327,8 @@ export default function AdminUsersPage() {
                   className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] font-semibold focus:outline-none focus:border-indigo-600"
                 >
                   <optgroup label="Dedicated Crypto Custody Accounts">
-                    <option value="ATFC">
-                      ⭐ American Trust Fund (ATFC) — Current: {userCryptoBals["ATFC"]?.toFixed(2) ?? "0.00"} ATFC
-                    </option>
-                    <option value="XRP">
-                      Ripple (XRP) — Current: {userCryptoBals["XRP"]?.toFixed(2) ?? "0.00"} XRP
+                    <option value="USDT">
+                      Tether USD (USDT) — Current: {userCryptoBals["USDT"]?.toFixed(2) ?? "0.00"} USDT
                     </option>
                     <option value="BTC">
                       Bitcoin (BTC) — Current: {userCryptoBals["BTC"]?.toFixed(4) ?? "0.00"} BTC
@@ -339,11 +336,11 @@ export default function AdminUsersPage() {
                     <option value="ETH">
                       Ethereum (ETH) — Current: {userCryptoBals["ETH"]?.toFixed(4) ?? "0.00"} ETH
                     </option>
-                    <option value="USDT">
-                      Tether USD (USDT) — Current: {userCryptoBals["USDT"]?.toFixed(2) ?? "0.00"} USDT
-                    </option>
                     <option value="SOL">
                       Solana (SOL) — Current: {userCryptoBals["SOL"]?.toFixed(2) ?? "0.00"} SOL
+                    </option>
+                    <option value="XRP">
+                      Ripple (XRP) — Current: {userCryptoBals["XRP"]?.toFixed(2) ?? "0.00"} XRP
                     </option>
                   </optgroup>
                   <optgroup label="Platform Cash Wallets (Fiat USD)">
@@ -355,8 +352,8 @@ export default function AdminUsersPage() {
                     </option>
                   </optgroup>
                 </select>
-                <p className="text-[10px] text-slate-400 mt-1">
-                  Selecting a coin (e.g. ATFC or XRP) credits the user&apos;s exact coin custody account directly.
+                <p className="text-[10px] text-[#7A7A82] mt-1">
+                  Selecting a coin (e.g. USDT, BTC, or ETH) credits the user&apos;s custody account directly.
                 </p>
               </div>
 

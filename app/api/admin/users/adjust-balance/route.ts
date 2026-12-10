@@ -1,8 +1,52 @@
 import { NextResponse } from "next/server";
-import { getAdminSupabase } from "@/lib/supabase/admin";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { createClient as createServerSupabase } from "@/lib/supabase/server";
+
+async function getPrivilegedClient() {
+  const serverSupabase = await createServerSupabase();
+  const { data: { user } } = await serverSupabase.auth.getUser();
+
+  if (!user) {
+    return { error: "Unauthorized: Not signed in.", status: 401 as const, client: null };
+  }
+
+  let isAdmin = user.user_metadata?.role === "admin" || user.app_metadata?.role === "admin";
+  if (!isAdmin) {
+    const { data: profile } = await serverSupabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+    if (profile?.role === "admin") isAdmin = true;
+  }
+
+  if (!isAdmin) {
+    return { error: "Forbidden: Admin privileges required.", status: 403 as const, client: null };
+  }
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (supabaseUrl && serviceKey && serviceKey.trim().length > 20) {
+    return {
+      error: null,
+      status: 200 as const,
+      client: createSupabaseClient(supabaseUrl, serviceKey, {
+        auth: { autoRefreshToken: false, persistSession: false },
+      }),
+    };
+  }
+
+  return { error: null, status: 200 as const, client: serverSupabase };
+}
 
 export async function POST(req: Request) {
   try {
+    const { error: authErr, status: authStatus, client: supabase } = await getPrivilegedClient();
+    if (authErr || !supabase) {
+      return NextResponse.json({ success: false, error: authErr }, { status: authStatus });
+    }
+
     const { userId, targetWallet, action, amount, remark } = await req.json();
 
     if (!userId || !targetWallet || !amount || Number(amount) <= 0) {
@@ -11,9 +55,6 @@ export async function POST(req: Request) {
 
     const numAmount = Number(amount);
     const isSubtract = action === "subtract";
-    const supabase = getAdminSupabase();
-
-    // Check if target is fiat wallet or crypto
     const isFiat = targetWallet === "deposit_wallet" || targetWallet === "interest_wallet";
 
     if (isFiat) {
@@ -50,6 +91,8 @@ export async function POST(req: Request) {
       }
 
       const trxRef = `ADM-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+      const desc = remark || `Admin ${isSubtract ? "deduction" : "credit"} (${targetWallet})`;
+
       await supabase.from("transactions").insert({
         user_id: userId,
         type: "admin_adjustment",
@@ -57,11 +100,24 @@ export async function POST(req: Request) {
         amount: numAmount,
         charge: 0,
         post_balance: newBal,
-        description: remark || `Admin balance adjustment (${action})`,
+        description: desc,
         trx_ref: trxRef,
       });
 
-      // Send in-app notification
+      try {
+        await supabase.from("wallet_transactions").insert({
+          user_id: userId,
+          type: isSubtract ? "withdrawal" : "deposit",
+          wallet: targetWallet,
+          amount: isSubtract ? -numAmount : numAmount,
+          charge: 0,
+          post_balance: newBal,
+          description: desc,
+          reference: trxRef,
+          status: "completed",
+        });
+      } catch {}
+
       if (!isSubtract) {
         try {
           await supabase.from("notifications").insert({
@@ -78,11 +134,11 @@ export async function POST(req: Request) {
 
       return NextResponse.json({
         success: true,
-        message: `Successfully ${isSubtract ? "subtracted" : "added"} $${numAmount.toFixed(2)} to ${targetWallet}! New balance: $${newBal.toFixed(2)}`,
+        message: `Successfully ${isSubtract ? "subtracted" : "added"} $${numAmount.toFixed(2)} to ${targetWallet}. New balance: $${newBal.toFixed(2)}`,
         newBalance: newBal,
       });
     } else {
-      // CRYPTO ASSET ADJUSTMENT: ATFC, XRP, BTC, ETH, USDT, SOL
+      // CRYPTO ASSET ADJUSTMENT: USDT, BTC, ETH, SOL, XRP
       const symbol = String(targetWallet).toUpperCase().trim();
 
       const { data: existingBal } = await supabase
@@ -122,24 +178,39 @@ export async function POST(req: Request) {
       }
 
       const trxRef = `ADM-${symbol}-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+      const desc = remark || `Admin ${isSubtract ? "deduction" : "credit"} of ${numAmount} ${symbol}`;
+
       await supabase.from("transactions").insert({
         user_id: userId,
-        type: "admin_crypto_adjustment",
+        type: "admin_adjustment",
         wallet: "deposit_wallet",
         amount: numAmount,
         charge: 0,
         post_balance: newCryptoBal,
-        description: remark || `Admin ${action} of ${numAmount} ${symbol}`,
+        description: desc,
         trx_ref: trxRef,
       });
 
-      // Send in-app notification
+      try {
+        await supabase.from("wallet_transactions").insert({
+          user_id: userId,
+          type: isSubtract ? "withdrawal" : "deposit",
+          wallet: symbol,
+          amount: isSubtract ? -numAmount : numAmount,
+          charge: 0,
+          post_balance: newCryptoBal,
+          description: desc,
+          reference: trxRef,
+          status: "completed",
+        });
+      } catch {}
+
       if (!isSubtract) {
         try {
           await supabase.from("notifications").insert({
             user_id: userId,
             title: `${symbol} Funds Credited`,
-            message: `An administrator has credited ${numAmount} ${symbol} directly to your dedicated custody account!`,
+            message: `An administrator has credited ${numAmount} ${symbol} directly to your custody account.`,
             type: "success",
             is_read: false,
           });
@@ -148,7 +219,7 @@ export async function POST(req: Request) {
 
       return NextResponse.json({
         success: true,
-        message: `Successfully ${isSubtract ? "subtracted" : "credited"} ${numAmount} ${symbol}! New ${symbol} balance: ${newCryptoBal}`,
+        message: `Successfully ${isSubtract ? "subtracted" : "credited"} ${numAmount} ${symbol}. New ${symbol} balance: ${newCryptoBal}`,
         newBalance: newCryptoBal,
         symbol,
       });
@@ -158,4 +229,3 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: false, error: err.message || "Internal server error" }, { status: 500 });
   }
 }
-
