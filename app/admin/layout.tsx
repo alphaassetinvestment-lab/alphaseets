@@ -197,9 +197,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </div>
 
+      {/* Mobile Drawer Backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/35 backdrop-blur-xs md:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* CRISP WHITE ADMIN SIDEBAR */}
       <aside className={`
-        fixed inset-y-0 left-0 z-40 w-68 bg-white border-r border-[#E5E5E0]
+        fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E5E5E0]
         flex flex-col flex-shrink-0 transition-transform duration-200
         md:static md:translate-x-0 md:h-screen
         ${mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"}
@@ -287,13 +296,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </Link>
             <button
               onClick={() => setSpotlightOpen(true)}
-              className="flex items-center gap-3 px-3.5 py-1.5 rounded-lg bg-[#F7F7F5] border border-[#E5E5E0] text-[#7A7A82] hover:border-[#0E0E10] text-[13px] transition-all w-72 justify-between cursor-pointer"
+              className="flex items-center gap-3 px-3.5 py-1.5 rounded-lg bg-[#F7F7F5] border border-[#E5E5E0] text-[#7A7A82] hover:border-[#0E0E10] text-[13px] transition-all w-56 lg:w-72 justify-between cursor-pointer"
             >
-              <div className="flex items-center gap-2">
-                <Search className="w-4 h-4 text-[#C9A227]" />
-                <span>{t.admin.searchPlaceholder}</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <Search className="w-4 h-4 text-[#C9A227] shrink-0" />
+                <span className="truncate whitespace-nowrap">{t.admin.searchPlaceholder}</span>
               </div>
-              <kbd className="px-1.5 py-0.5 bg-white border border-[#E5E5E0] text-[#4A4A52] rounded text-[10px] font-mono">Ctrl K</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white border border-[#E5E5E0] text-[#4A4A52] rounded text-[10px] font-mono shrink-0 whitespace-nowrap">Ctrl K</kbd>
             </button>
           </div>
 

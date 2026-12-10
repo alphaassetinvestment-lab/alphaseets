@@ -470,7 +470,7 @@ export default function AdminWithdrawalsPage() {
               <img
                 src={selectedWithdrawal.qr_code_url || selectedWithdrawal.account_details?.qr_code_url || selectedWithdrawal.profiles?.payout_qr_code_url}
                 alt="Enlarged QR"
-                className="w-72 h-72 sm:w-80 sm:h-80 object-contain rounded-xl"
+                className="w-full max-w-[320px] aspect-square object-contain rounded-xl"
               />
             </div>
 

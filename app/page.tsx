@@ -87,12 +87,12 @@ export default function Home() {
 
               {/* Right Vault Card */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl bg-[#F7F7F5] border border-[#E5E5E0] p-8 space-y-8">
-                  <div className="flex items-center justify-between">
+                <div className="rounded-2xl bg-[#F7F7F5] border border-[#E5E5E0] p-6 sm:p-8 space-y-8">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#7A7A82]">
                       Escrow Vault #4819
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#8F6F12] bg-[#FBF7E9] border border-[#EEDCA3] px-2.5 py-0.5 rounded-full">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#8F6F12] bg-[#FBF7E9] border border-[#EEDCA3] px-2.5 py-0.5 rounded-full shrink-0">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
                       Protected
                     </span>
@@ -100,12 +100,12 @@ export default function Home() {
 
                   <div>
                     <p className="text-xs text-[#7A7A82] mb-1.5">Total Escrowed Value</p>
-                    <p className="text-4xl font-bold font-mono tracking-tight text-[#0E0E10]">
+                    <p className="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-[#0E0E10]">
                       $124,500<span className="text-[#7A7A82]">.00</span>
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E5E5E0]">
+                  <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-[#E5E5E0]">
                     <div>
                       <p className="text-[11px] text-[#7A7A82] mb-1">Credit Line</p>
                       <p className="text-sm font-semibold font-mono text-[#0E0E10]">70% LTV</p>

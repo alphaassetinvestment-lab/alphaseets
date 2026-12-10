@@ -268,7 +268,7 @@ export default function DashboardPage() {
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <div className="h-9 px-3.5 rounded-lg bg-white border border-[#E7E5DF] flex items-center gap-2.5 text-xs">
               <span className="text-[#71717A]">Ref</span>
               <span className="font-mono font-semibold text-[#94741C]">

@@ -155,6 +155,15 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
         </div>
       </div>
 
+      {/* Mobile Drawer Backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/35 backdrop-blur-xs md:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* ── Crisp White Sidebar ── */}
       <aside className={`
         fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E5E5E0] flex flex-col flex-shrink-0 transition-transform duration-200 md:static md:translate-x-0 md:h-screen
@@ -286,7 +295,7 @@ export default function DashboardLayout({ children, userEmail: initialEmail }: D
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 top-full mt-2 w-80 bg-white border border-[#E5E5E0] rounded-xl shadow-xl p-3 z-50 space-y-2">
+                <div className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-80 bg-white border border-[#E5E5E0] rounded-xl shadow-xl p-3 z-50 space-y-2">
                   <div className="flex items-center justify-between pb-2 border-b border-[#EFEFEB]">
                     <span className="text-[13px] font-bold text-[#0E0E10]">Notifications</span>
                     <span className="text-[11px] text-[#8F6F12] hover:underline font-semibold cursor-pointer">Mark all read</span>

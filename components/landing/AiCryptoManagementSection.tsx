@@ -74,7 +74,7 @@ export default function AiCryptoManagementSection() {
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-white border border-[#E7E5DF] w-fit">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-white border border-[#E7E5DF] w-full sm:w-fit">
             {strategies.map((strat) => (
               <button
                 key={strat.id}

@@ -101,8 +101,8 @@ export default function AdminSupportPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-white border border-[#E5E5E0]">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-white border border-[#E5E5E0]">
             {(["all", "open", "replied", "closed"] as const).map((tab) => (
               <button
                 key={tab}

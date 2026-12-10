@@ -78,10 +78,10 @@ export default function CryptoPortfolioOverview({
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
           <button
             onClick={() => onOpenDeposit()}
-            className="h-10 px-5 rounded-lg bg-[#0E0E10] hover:bg-[#232329] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="flex-1 sm:flex-initial h-10 px-5 rounded-lg bg-[#0E0E10] hover:bg-[#232329] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <ArrowDownRight className="w-4 h-4 text-[#C9A227]" />
             <span>Deposit</span>
@@ -89,7 +89,7 @@ export default function CryptoPortfolioOverview({
 
           <button
             onClick={() => onOpenWithdraw()}
-            className="h-10 px-5 rounded-lg bg-white border border-[#E5E5E0] hover:border-[#0E0E10] text-[#0E0E10] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="flex-1 sm:flex-initial h-10 px-5 rounded-lg bg-white border border-[#E5E5E0] hover:border-[#0E0E10] text-[#0E0E10] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <ArrowUpRight className="w-4 h-4 text-[#C9A227]" />
             <span>Withdraw</span>
@@ -97,7 +97,7 @@ export default function CryptoPortfolioOverview({
 
           <button
             onClick={onViewHistory}
-            className="h-10 px-3.5 rounded-lg bg-white border border-[#E5E5E0] hover:border-[#0E0E10] text-[#4A4A52] hover:text-[#0E0E10] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-10 px-3.5 rounded-lg bg-white border border-[#E5E5E0] hover:border-[#0E0E10] text-[#4A4A52] hover:text-[#0E0E10] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             title="View Ledger"
           >
             <History className="w-4 h-4" />
