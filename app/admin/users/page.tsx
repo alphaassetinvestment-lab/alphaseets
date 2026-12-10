@@ -175,15 +175,27 @@ export default function AdminUsersPage() {
           <p className="text-xs text-[#4A4A52] mt-1">Manage investor accounts, freeze/unfreeze wallets, and inspect statements.</p>
         </div>
 
-        <div className="relative w-full sm:w-64">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-          <input
-            type="text"
-            placeholder="Search user, email..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white border border-[#E5E5E0] rounded-xl pl-9 pr-3 py-2 text-xs text-[#0E0E10] focus:outline-none focus:border-indigo-600 shadow-sm"
-          />
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="w-4 h-4 text-[#7A7A82] absolute left-3 top-2.5" />
+            <input
+              type="text"
+              placeholder="Search user, email..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full h-9 bg-white border border-[#E5E5E0] rounded-lg pl-9 pr-3 text-xs text-[#0E0E10] focus:outline-none focus:border-[#C9A227]"
+            />
+          </div>
+          {users.length > 0 && (
+            <button
+              type="button"
+              onClick={() => handleOpenBalanceModal(users[0])}
+              className="h-9 px-4 rounded-lg bg-[#0E0E10] hover:bg-[#232329] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+            >
+              <PlusCircle className="w-3.5 h-3.5 text-[#C9A227]" />
+              <span>Add Funds</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -273,9 +285,10 @@ export default function AdminUsersPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenBalanceModal(user)}
-                          className="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-[11px] font-bold transition-all cursor-pointer shadow-xs whitespace-nowrap"
+                          className="px-3 py-1 rounded-lg bg-[#0E0E10] hover:bg-[#232329] text-white text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
                         >
-                          Adjust
+                          <PlusCircle className="w-3 h-3 text-[#C9A227]" />
+                          <span>Add Funds</span>
                         </button>
                       </div>
                     </td>
@@ -303,8 +316,24 @@ export default function AdminUsersPage() {
               </button>
             </div>
 
-            <div className="text-xs text-[#4A4A52]">
-              Target User: <strong className="text-[#0E0E10]">{selectedUser.email}</strong>
+            <div>
+              <label className="block text-[11px] font-bold text-[#4A4A52] uppercase tracking-wider mb-1">
+                Select User
+              </label>
+              <select
+                value={selectedUser.id}
+                onChange={(e) => {
+                  const found = users.find((u) => u.id === e.target.value);
+                  if (found) handleOpenBalanceModal(found);
+                }}
+                className="w-full bg-[#F7F7F5] border border-[#E5E5E0] rounded-xl px-3 py-2 text-xs text-[#0E0E10] font-semibold focus:outline-none focus:border-[#C9A227]"
+              >
+                {users.map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.full_name || u.username || "User"} ({u.email})
+                  </option>
+                ))}
+              </select>
             </div>
 
             {msg && (

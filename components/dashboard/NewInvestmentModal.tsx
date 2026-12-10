@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, TrendingUp, AlertCircle, Loader2, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { getActiveUser } from "@/lib/auth/activeUser";
@@ -20,6 +20,7 @@ interface NewInvestmentModalProps {
   depositBalance: number;
   interestBalance?: number;
   plans: InvestmentPlan[];
+  initialPlanId?: string;
   onClose: () => void;
   onSuccess: () => void;
 }
@@ -29,6 +30,7 @@ export default function NewInvestmentModal({
   depositBalance,
   interestBalance = 0,
   plans,
+  initialPlanId,
   onClose,
   onSuccess,
 }: NewInvestmentModalProps) {
@@ -37,6 +39,20 @@ export default function NewInvestmentModal({
   const [amount, setAmount] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!plans || plans.length === 0) return;
+    if (initialPlanId) {
+      const match = plans.find((p) => p.id === initialPlanId);
+      if (match) {
+        setSelectedPlan(match);
+        return;
+      }
+    }
+    if (!selectedPlan || !plans.some((p) => p.id === selectedPlan.id)) {
+      setSelectedPlan(plans[0]);
+    }
+  }, [plans, initialPlanId, isOpen]);
 
   if (!isOpen) return null;
 

@@ -9,6 +9,8 @@ import CryptoHoldingsTable from "@/components/dashboard/CryptoHoldingsTable";
 import CryptoDepositModal from "@/components/dashboard/CryptoDepositModal";
 import CryptoWithdrawModal from "@/components/dashboard/CryptoWithdrawModal";
 import FundCryptoModal from "@/components/dashboard/FundCryptoModal";
+import DashboardInvestmentPlans, { DashboardPlanItem } from "@/components/dashboard/DashboardInvestmentPlans";
+import NewInvestmentModal from "@/components/dashboard/NewInvestmentModal";
 import { Copy, Check, Sparkles, RefreshCw } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { resolveUserCryptoBalances } from "@/lib/cryptoBalances";
@@ -89,6 +91,9 @@ export default function DashboardPage() {
   const [isDepositOpen, setIsDepositOpen] = useState(false);
   const [isWithdrawOpen, setIsWithdrawOpen] = useState(false);
   const [isFundOpen, setIsFundOpen] = useState(false);
+  const [isInvestOpen, setIsInvestOpen] = useState(false);
+  const [selectedPlanId, setSelectedPlanId] = useState<string | undefined>(undefined);
+  const [investmentPlans, setInvestmentPlans] = useState<DashboardPlanItem[]>([]);
   const [modalPreselectedSymbol, setModalPreselectedSymbol] = useState<string>("USDT");
   const [modalPreselectedFundSymbol, setModalPreselectedFundSymbol] = useState<string>("USDT");
 
@@ -104,15 +109,45 @@ export default function DashboardPage() {
     const impersonatedId = typeof window !== "undefined" ? sessionStorage.getItem("impersonate_user_id") : null;
     const targetUserId = impersonatedId || user.id;
 
-    // Fetch user profile, withdrawals, gateways, and deposits in parallel
-    const [profileRes, withdrawRes, balancesRes, currenciesRes, gatewaysRes, depositsRes] = await Promise.all([
+    // Fetch user profile, withdrawals, gateways, deposits, and active investment plans in parallel
+    const [profileRes, withdrawRes, balancesRes, currenciesRes, gatewaysRes, depositsRes, plansRes] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", targetUserId).single(),
       supabase.from("withdrawals").select("net_amount, method_name, account_details, status").eq("user_id", targetUserId),
       supabase.from("user_crypto_balances").select("*").eq("user_id", targetUserId),
       supabase.from("crypto_currencies").select("*").eq("is_active", true).order("sort_order", { ascending: true }),
       supabase.from("gateways").select("*").eq("status", true),
       supabase.from("deposits").select("*").eq("user_id", targetUserId).eq("status", "approved"),
+      supabase.from("investment_plans").select("*").eq("is_active", true).order("min_amount", { ascending: true }),
     ]);
+
+    // Populate live investment plans (with API fallback)
+    let rawPlans = plansRes.data;
+    if (!rawPlans || rawPlans.length === 0) {
+      try {
+        const apiPlansRes = await fetch("/api/admin/plans");
+        const apiPlansJson = await apiPlansRes.json();
+        if (apiPlansJson?.success && Array.isArray(apiPlansJson.data)) {
+          rawPlans = apiPlansJson.data.filter((p: any) => p.is_active !== false);
+        }
+      } catch {}
+    }
+    if (rawPlans && rawPlans.length > 0) {
+      setInvestmentPlans(
+        rawPlans.map((p: any) => ({
+          id: p.id,
+          name: p.name,
+          badge: p.badge,
+          description: p.description,
+          min_amount: Number(p.min_amount || 0),
+          max_amount: Number(p.max_amount || 0),
+          interest_rate: Number(p.roi_percentage || 0),
+          payout_interval_hours: Number(p.payout_interval_hours || 168),
+          return_type: Number(p.payout_interval_hours || 168) === 24 ? "daily" : "weekly",
+          repeat_time: Number(p.total_payout_periods || 8),
+          capital_back: p.capital_back ?? true,
+        }))
+      );
+    }
 
     // Fetch live prices from our API route
     let livePrices: Record<string, { usd: number; change24h: number }> = {};
@@ -305,11 +340,31 @@ export default function DashboardPage() {
           onViewHistory={() => router.push("/dashboard/transactions")}
         />
 
-        {/* 2. Dedicated Crypto Custody Accounts Grid: Shows ATFC, XRP, BTC, ETH, USDT, SOL */}
+        {/* 2. Dedicated Crypto Custody Accounts Grid */}
         <CryptoAssetCards
           assets={cryptoAssets}
           onDeposit={handleOpenDeposit}
           onWithdraw={handleOpenWithdraw}
+        />
+
+        {/* 3. Live Investment Plans Grid */}
+        <DashboardInvestmentPlans
+          plans={investmentPlans}
+          onSelectPlan={(planId) => {
+            setSelectedPlanId(planId);
+            setIsInvestOpen(true);
+          }}
+        />
+
+        {/* New Investment Modal */}
+        <NewInvestmentModal
+          isOpen={isInvestOpen}
+          depositBalance={profile?.deposit_wallet || 0}
+          interestBalance={profile?.interest_wallet || 0}
+          plans={investmentPlans}
+          initialPlanId={selectedPlanId}
+          onClose={() => setIsInvestOpen(false)}
+          onSuccess={fetchDashboardData}
         />
 
         {/* 4. Fund Crypto from Platform Wallet Modal */}

@@ -7,6 +7,7 @@ import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import InvestmentsTable from "@/components/dashboard/InvestmentsTable";
 import NewInvestmentModal from "@/components/dashboard/NewInvestmentModal";
 import InvestmentDetailsModal from "@/components/dashboard/InvestmentDetailsModal";
+import DashboardInvestmentPlans from "@/components/dashboard/DashboardInvestmentPlans";
 import { Plus, Calculator, TrendingUp, Sparkles, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { getActiveUser } from "@/lib/auth/activeUser";
@@ -78,16 +79,37 @@ export default function InvestmentsPage() {
         setInvestments(formattedInvs);
       }
 
-      const { data: livePlans } = await supabase.from("investment_plans").select("*").eq("is_active", true);
+      let livePlans: any[] | null = null;
+      const { data: directPlans } = await supabase
+        .from("investment_plans")
+        .select("*")
+        .eq("is_active", true)
+        .order("min_amount", { ascending: true });
+      livePlans = directPlans;
+
+      if (!livePlans || livePlans.length === 0) {
+        try {
+          const res = await fetch("/api/admin/plans");
+          const json = await res.json();
+          if (json?.success && Array.isArray(json.data)) {
+            livePlans = json.data.filter((p: any) => p.is_active !== false);
+          }
+        } catch {}
+      }
+
       if (livePlans && livePlans.length > 0) {
         const formattedPlans = livePlans.map((p: any) => ({
           id: p.id,
           name: p.name,
+          badge: p.badge,
+          description: p.description,
           min_amount: Number(p.min_amount),
           max_amount: Number(p.max_amount),
           interest_rate: Number(p.roi_percentage),
-          return_type: "weekly",
+          payout_interval_hours: Number(p.payout_interval_hours || 168),
+          return_type: Number(p.payout_interval_hours || 168) === 24 ? "daily" : "weekly",
           repeat_time: p.total_payout_periods,
+          capital_back: p.capital_back ?? true,
         }));
         setDbPlans(formattedPlans);
         if (formattedPlans[0]) setSelectedPlanId(formattedPlans[0].id);
@@ -147,6 +169,15 @@ export default function InvestmentsPage() {
             </button>
           </div>
         </div>
+
+        {/* Available Investment Plans Grid */}
+        <DashboardInvestmentPlans
+          plans={availablePlans}
+          onSelectPlan={(planId) => {
+            setSelectedPlanId(planId);
+            setIsInvestOpen(true);
+          }}
+        />
 
         {/* ROI Profit Simulator Card */}
         <div className="bg-white border border-[#E5E5E0] rounded-[10px] p-6 shadow-2xs space-y-6">
@@ -230,6 +261,7 @@ export default function InvestmentsPage() {
           depositBalance={depositWallet}
           interestBalance={interestWallet}
           plans={availablePlans}
+          initialPlanId={selectedPlanId}
           onSuccess={fetchInvestments}
         />
 
